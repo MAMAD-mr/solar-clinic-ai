@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیش‌فاکتور رسمی SLR-1405-0803 — مرکز تخصصی سولار</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+
+    :root {
+      --charcoal: #0F0E0D;
+      --charcoal-soft: #1E1C19;
+      --gold: #D4AF37;
+      --gold-dark: #9C7D1C;
+      --gold-tint: #FBF8EE;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --border: #DFD8CA;
+      --bg-screen: #EFECE5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Vazirmatn', 'IRANSans', 'Sahel', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: var(--bg-screen);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 20px 14px 36px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-print {
+      background: var(--charcoal);
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(15, 14, 13, 0.18);
+    }
+
+    .btn-print:hover {
+      background: var(--charcoal-soft);
+    }
+
+    .sheet {
+      width: 190mm;
+      max-width: 100%;
+      margin: 0 auto;
+      background: #FFFFFF;
+      border: 1px solid #D6CFC2;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 34px rgba(15, 14, 13, 0.12);
+      padding: 0 0 8mm 0;
+    }
+
+    /* Brand Header */
+    .inv-header {
+      background: var(--charcoal);
+      color: #F7F3EB;
+      padding: 7mm 8mm;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .seller-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: #181614;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .seller-title h1 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: #F7F3EB;
+      margin-bottom: 2px;
+    }
+
+    .seller-title .subtitle {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .doc-badge {
+      text-align: left;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 7px 14px;
+      flex-shrink: 0;
+    }
+
+    .doc-badge .doc-type {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .doc-badge .doc-num {
+      font-size: 0.82rem;
+      color: #F7F3EB;
+      direction: ltr;
+      text-align: left;
+      font-weight: 600;
+    }
+
+    .body-pad {
+      padding: 6mm 8mm 0;
+    }
+
+    /* Parties Grid */
+    .parties-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 5mm;
+      margin-bottom: 5.5mm;
+    }
+
+    .info-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3.8mm 4.5mm;
+      background: #FCFBF8;
+    }
+
+    .info-box h2 {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      border-bottom: 1.5px solid var(--gold);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .info-list {
+      list-style: none;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .info-list li {
+      margin-bottom: 3px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .info-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Items Table */
+    .items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 5mm;
+      font-size: 0.81rem;
+    }
+
+    .items-table thead th {
+      background: var(--charcoal);
+      color: var(--gold);
+      font-weight: 700;
+      padding: 8px 10px;
+      text-align: right;
+      border: 1px solid var(--charcoal);
+    }
+
+    .items-table thead th.center,
+    .items-table tbody td.center {
+      text-align: center;
+    }
+
+    .items-table thead th.num,
+    .items-table tbody td.num {
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .items-table tbody td {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    .items-table tbody tr:nth-child(even) {
+      background: #FAF8F4;
+    }
+
+    .svc-name {
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 3px;
+    }
+
+    .svc-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--gold-tint);
+      border: 1px solid rgba(156, 125, 28, 0.35);
+      color: #6B530D;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .svc-code {
+      font-family: 'Segoe UI', Tahoma, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--charcoal-soft);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Summary + Payment Grid */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm;
+      margin-bottom: 5mm;
+      align-items: start;
+    }
+
+    .terms-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4mm 4.5mm;
+      background: #FFFFFF;
+    }
+
+    .terms-box h3 {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--charcoal);
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .terms-list {
+      list-style: none;
+      padding-right: 0;
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+
+    .terms-list li {
+      margin-bottom: 4px;
+    }
+
+    .totals-box {
+      border: 1.5px solid var(--gold);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+
+    .totals-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      font-size: 0.81rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .totals-row .val {
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    .totals-row.discount {
+      color: #8F2D22;
+      background: #FFF8F7;
+    }
+
+    .totals-row.final {
+      background: var(--charcoal);
+      color: #F7F3EB;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .totals-row.final .val {
+      color: var(--gold);
+    }
+
+    .totals-row.split {
+      background: var(--gold-tint);
+      font-weight: 700;
+      color: var(--charcoal);
+    }
+
+    .totals-row.split:last-child {
+      border-bottom: none;
+    }
+
+    /* Signatures */
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8mm;
+      margin-top: 4mm;
+      margin-bottom: 5mm;
+    }
+
+    .sign-box {
+      border: 1px dashed #C7BFA9;
+      border-radius: 8px;
+      padding: 3.5mm 4mm;
+      min-height: 19mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .sign-box strong {
+      color: var(--charcoal);
+    }
+
+    /* Legal Footer */
+    .legal-footer {
+      border-top: 1.5px solid var(--charcoal);
+      padding-top: 3.5mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .legal-statement {
+      font-weight: 800;
+      color: var(--charcoal);
+      background: var(--gold-tint);
+      border: 1px solid var(--gold);
+      padding: 4px 12px;
+      border-radius: 6px;
+    }
+
+    .validity-note {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+        padding: 0;
+        margin: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .sheet {
+        width: 100%;
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <button type="button" class="btn-print" onclick="window.print()">
+      چاپ / ذخیره PDF
+    </button>
+  </div>
+
+  <main class="sheet">
+    <!-- Header -->
+    <header class="inv-header">
+      <div class="seller-brand">
+        <div class="logo-box">
+          <img
+            src="../assets/logo.png"
+            alt="لوگوی مرکز تخصصی سولار"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="logo-fallback" aria-label="سولار">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="18" stroke="#D4AF37" stroke-width="1.5"/>
+              <path d="M20 7L23 17L33 20L23 23L20 33L17 23L7 20L17 17L20 7Z" fill="#D4AF37"/>
+            </svg>
+          </div>
+        </div>
+        <div class="seller-title">
+          <h1>مرکز تخصصی پوست، مو و احیا سولار</h1>
+          <div class="subtitle">Solar Beauty &amp; Hair Clinic — تهران</div>
+        </div>
+      </div>
+
+      <div class="doc-badge">
+        <div class="doc-type">پیش‌فاکتور رسمی خدمات</div>
+        <div class="doc-num">SLR-1405-0803</div>
+      </div>
+    </header>
+
+    <div class="body-pad">
+      <!-- Seller & Buyer Info -->
+      <section class="parties-grid" aria-label="مشخصات فروشنده و خریدار">
+        <div class="info-box">
+          <h2>مشخصات فروشنده</h2>
+          <ul class="info-list">
+            <li><span class="info-label">نام مرکز:</span><span>مرکز تخصصی پوست، مو و احیا سولار</span></li>
+            <li><span class="info-label">نشانی:</span><span>تهران، جردن، بلوار ناهید شرقی، پلاک ۴۲، واحد ۳</span></li>
+            <li><span class="info-label">تلفن تماس:</span><span>۰۲۱-۲۲۰۴۸۹۱۰</span></li>
+            <li><span class="info-label">رزرو تلگرام:</span><span dir="ltr">@SolarClinic_Booking</span></li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h2>مشخصات خریدار و سند</h2>
+          <ul class="info-list">
+            <li><span class="info-label">نام خریدار:</span><span>سرکار خانم نیلوفر رادمنش</span></li>
+            <li><span class="info-label">شماره تماس:</span><span>۰۹۱۲-۴۸۵۹۱۲۰</span></li>
+            <li><span class="info-label">تاریخ صدور:</span><span>۱۴۰۵/۰۸/۰۳</span></li>
+            <li><span class="info-label">شماره پیش‌فاکتور:</span><span dir="ltr">SLR-1405-0803</span></li>
+            <li><span class="info-label">مدت اعتبار:</span><span>۷ روز کاری</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Items Table -->
+      <section aria-label="اقلام پیش‌فاکتور">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th class="center" style="width: 38px;">ردیف</th>
+              <th style="width: 92px;">کد خدمت</th>
+              <th>شرح خدمات و مشخصات</th>
+              <th class="center" style="width: 52px;">تعداد</th>
+              <th class="num" style="width: 112px;">مبلغ واحد (تومان)</th>
+              <th class="num" style="width: 112px;">مبلغ کل (تومان)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="center">۱</td>
+              <td><span class="svc-code">PK-BRD-02</span></td>
+              <td>
+                <div class="svc-name">پکیج تخصصی عروس (احیای مو + فشیال VIP)</div>
+                <span class="svc-tag">برآورد اولیه (بازه ۷٬۸۰۰٬۰۰۰ تا ۱۰٬۵۰۰٬۰۰۰ تومان — قطعی پس از معاینه حضوری و تست کشسانی)</span>
+              </td>
+              <td class="center">۱</td>
+              <td class="num">۸٬۸۰۰٬۰۰۰</td>
+              <td class="num">۸٬۸۰۰٬۰۰۰</td>
+            </tr>
+            <tr>
+              <td class="center">۲</td>
+              <td><span class="svc-code">PK-CNS-01</span></td>
+              <td>
+                <div class="svc-name">مشاوره تخصصی آنالیز پوست و مو</div>
+                <span class="svc-tag">تعرفه ثابت</span>
+              </td>
+              <td class="center">۱</td>
+              <td class="num">۵۰۰٬۰۰۰</td>
+              <td class="num">۵۰۰٬۰۰۰</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Terms & Financial Totals -->
+      <section class="bottom-grid" aria-label="شرایط و جمع مبالغ">
+        <div class="terms-box">
+          <h3>شرایط پرداخت و ضوابط نوبت‌دهی</h3>
+          <ol class="terms-list">
+            <li>۱. ثبت قطعی نوبت و قفل صندلی اختصاصی منوط به واریز <strong>بیعانه ۵۰٪</strong> مبلغ کل پیش‌فاکتور است.</li>
+            <li>۲. تسویه <strong>۵۰٪ مانده مبلغ</strong> در روز مراجعه و پس از تکمیل خدمات انجام می‌شود.</li>
+            <li>۳. هزینه نهایی لاین احیا و صافی مو تابع قد، حجم و وضعیت تار مو بوده و پس از معاینه حضوری و انجام تست کشسانی نهایی می‌گردد.</li>
+            <li>۴. در صورت نیاز به تغییر زمان نوبت، اطلاع‌رسانی حداقل ۲۴ ساعت پیش از موعد الزامی است.</li>
+          </ol>
+        </div>
+
+        <div class="totals-box">
+          <div class="totals-row">
+            <span>جمع کل ردیف‌ها</span>
+            <span class="val">۹٬۳۰۰٬۰۰۰ تومان</span>
+          </div>
+          <div class="totals-row discount">
+            <span>تخفیف پکیج عروس (۵٪)</span>
+            <span class="val">۴۶۵٬۰۰۰− تومان</span>
+          </div>
+          <div class="totals-row final">
+            <span>مبلغ قابل پرداخت نهایی</span>
+            <span class="val">۸٬۸۳۵٬۰۰۰ تومان</span>
+          </div>
+          <div class="totals-row split">
+            <span>مبلغ بیعانه ۵۰٪ برای قفل صندلی</span>
+            <span class="val">۴٬۴۱۷٬۵۰۰ تومان</span>
+          </div>
+          <div class="totals-row split">
+            <span>مبلغ ۵۰٪ مانده هنگام تحویل خدمات</span>
+            <span class="val">۴٬۴۱۷٬۵۰۰ تومان</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Area -->
+      <section class="sign-grid" aria-label="امضا و تأییدیه">
+        <div class="sign-box">
+          <strong>تأیید و مهر مرکز تخصصی پوست، مو و احیا سولار</strong>
+          <span>نام و امضای کارشناس پذیرش / مسئول فنی:</span>
+        </div>
+        <div class="sign-box">
+          <strong>تأیید مراجعه‌کننده (سرکار خانم نیلوفر رادمنش)</strong>
+          <span>امضا و تاریخ مطالعه شرایط برآورد اولیه و بیعانه:</span>
+        </div>
+      </section>
+
+      <!-- Legal Footer -->
+      <footer class="legal-footer">
+        <span class="legal-statement">این پیش‌فاکتور است، نه فاکتور رسمی.</span>
+        <span class="validity-note">مدت اعتبار این سند ۷ روز کاری از تاریخ ۱۴۰۵/۰۸/۰۳ است.</span>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

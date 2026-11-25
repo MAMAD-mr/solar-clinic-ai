@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <g fill="none" stroke="#D4AF37" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Minimalist Solar Rays (Crown) -->
+    <line x1="512" y1="262" x2="512" y2="206" stroke-width="10"/>
+    <line x1="409" y1="290" x2="381" y2="242" stroke-width="10"/>
+    <line x1="615" y1="290" x2="643" y2="242" stroke-width="10"/>
+    <line x1="334" y1="365" x2="294" y2="342" stroke-width="9"/>
+    <line x1="690" y1="365" x2="730" y2="342" stroke-width="9"/>
+
+    <!-- Rising Sun Semicircle + Inner Solar Halo -->
+    <path d="M 342 468 A 170 170 0 0 1 682 468" stroke-width="14"/>
+    <path d="M 392 468 A 120 120 0 0 1 632 468" stroke-width="9"/>
+
+    <!-- Flowing Silky Hair Strands (Horizon Curves) -->
+    <path d="M 228 498 C 340 442, 434 522, 542 484 C 632 453, 712 468, 796 498" stroke-width="14"/>
+    <path d="M 274 538 C 374 492, 464 560, 568 524 C 648 497, 712 508, 762 528" stroke-width="9.5"/>
+    <path d="M 348 572 C 438 540, 518 588, 622 556 C 674 540, 712 544, 738 552" stroke-width="6.5"/>
+  </g>
+
+  <!-- Latin Wordmark: Solar (Refined Modern Serif, Open Tracking) -->
+  <text
+    x="512"
+    y="742"
+    text-anchor="middle"
+    fill="#D4AF37"
+    font-family="Didot, 'Bodoni MT', 'Playfair Display', Georgia, 'Times New Roman', serif"
+    font-size="144"
+    font-weight="500"
+    letter-spacing="20">Solar</text>
+</svg>

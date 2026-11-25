@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحلیل درونی و کارت مقایسه ۳ رقیب واقعی تهران — مرکز تخصصی سولار</title>
+  <style>
+    :root {
+      --bg-base: #0F0E0D;
+      --bg-card: #181614;
+      --bg-elevated: #211E1B;
+      --bg-row: #141210;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.26);
+      --gold-faint: rgba(212, 175, 55, 0.08);
+      --text-primary: #F7F3EB;
+      --text-muted: #B8B0A2;
+      --text-dim: #857D70;
+      --ok: #6FBF8E;
+      --ok-bg: rgba(111, 191, 142, 0.11);
+      --ok-border: rgba(111, 191, 142, 0.34);
+      --warn: #E2A952;
+      --warn-bg: rgba(226, 169, 82, 0.12);
+      --warn-border: rgba(226, 169, 82, 0.38);
+      --danger: #E06C5A;
+      --danger-bg: rgba(224, 108, 90, 0.13);
+      --danger-border: rgba(224, 108, 90, 0.42);
+      --info: #8BB8E8;
+      --info-bg: rgba(139, 184, 232, 0.10);
+      --info-border: rgba(139, 184, 232, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Vazirmatn', 'IRANSans', 'Sahel', 'Segoe UI', Tahoma, Arial, sans-serif;
+      line-height: 1.72;
+      padding: 24px 20px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1340px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1A1714 0%, #12100E 100%);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 20px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      background: #12100E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-titles h1 {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-titles p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-pill {
+      background: var(--gold-faint);
+      border: 1px solid var(--gold-soft);
+      color: var(--text-primary);
+      font-size: 0.81rem;
+      padding: 6px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .meta-pill strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    .section-block {
+      margin-bottom: 34px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .section-note {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    /* Section A: Top 4 KPI Bar */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.72;
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .kpi-value .unit {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--gold);
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .kpi-sub .ok-txt { color: var(--ok); font-weight: 600; }
+    .kpi-sub .danger-txt { color: var(--danger); font-weight: 600; }
+
+    /* Section A: 2x2 Internal Diagnosis Grid */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .swot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 15px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .swot-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(247, 243, 235, 0.08);
+    }
+
+    .swot-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .swot-tag {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-ok { color: var(--ok); background: var(--ok-bg); border: 1px solid var(--ok-border); }
+    .tag-danger { color: var(--danger); background: var(--danger-bg); border: 1px solid var(--danger-border); }
+    .tag-info { color: var(--info); background: var(--info-bg); border: 1px solid var(--info-border); }
+    .tag-warn { color: var(--warn); background: var(--warn-bg); border: 1px solid var(--warn-border); }
+
+    .swot-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .swot-list li {
+      position: relative;
+      padding-right: 16px;
+      font-size: 0.87rem;
+      color: var(--text-muted);
+    }
+
+    .swot-list li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .swot-list li strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Section B: 3-Column Competitor Comparison */
+    .competitors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .comp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+    }
+
+    .comp-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comp-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .comp-index {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--gold-faint);
+      border: 1px solid var(--gold-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .comp-zone {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+    }
+
+    .comp-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comp-row {
+      background: var(--bg-row);
+      border: 1px solid rgba(247, 243, 235, 0.06);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .comp-row.highlight-gap {
+      border-color: var(--gold-soft);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, #141210 100%);
+    }
+
+    .row-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .row-value {
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    .row-value.muted {
+      color: var(--text-muted);
+    }
+
+    .not-found-badge {
+      display: inline-block;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-radius: 6px;
+      padding: 1px 8px;
+      margin-left: 6px;
+    }
+
+    .comp-sources {
+      border-top: 1px solid rgba(212, 175, 55, 0.20);
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sources-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .check-date {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ok);
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      padding: 1px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .source-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .source-links li a {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--gold);
+      text-decoration: none;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-radius: 7px;
+      padding: 5px 9px;
+      word-break: break-word;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .source-links li a:hover {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    /* Section C: Exactly 4 Priority Action Cards */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .action-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      position: relative;
+    }
+
+    .action-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .action-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--gold-faint);
+      border: 1px solid var(--gold-soft);
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .action-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: var(--gold-faint);
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+
+    .action-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .action-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 28px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-dim);
+    }
+
+    .footer strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .competitors-grid { grid-template-columns: 1fr; }
+      .actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 14px 12px 36px; }
+      .header { padding: 16px; }
+      .kpi-grid,
+      .swot-grid,
+      .actions-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Unified Navigation Bar */
+    .solar-nav {
+      flex-basis: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.24s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--gold-soft);
+      background: var(--gold-faint);
+    }
+
+    .nav-pill.active {
+      color: var(--gold);
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(212, 175, 55, 0.48);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.14);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="brand-group">
+        <div class="logo-wrap">
+          <img
+            src="../assets/logo.png"
+            alt="لوگوی مرکز تخصصی سولار"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="logo-fallback" aria-label="سولار">
+            <svg width="38" height="38" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="18" stroke="#D4AF37" stroke-width="1.5"/>
+              <path d="M20 7L23 17L33 20L23 23L20 33L17 23L7 20L17 17L20 7Z" fill="#D4AF37"/>
+            </svg>
+          </div>
+        </div>
+        <div class="brand-titles">
+          <h1>مرکز تخصصی پوست، مو و احیا سولار</h1>
+          <p>تحلیل درونی کلینیک و کارت مقایسه ۳ رقیب واقعی در تهران — بررسی‌شده در ۴ آذر ۱۴۰۵</p>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <div class="meta-pill">لاین‌های فعال: <strong>احیا مو • فشیال • پکیج ترکیبی</strong></div>
+        <div class="meta-pill">پایگاه رصد: <strong>صفحات عمومی وب (بدون حدس)</strong></div>
+      </div>
+
+      <nav class="solar-nav" aria-label="منوی اصلی صفحات">
+        <a href="index.html" class="nav-pill">صفحه اصلی</a>
+        <a href="booking.html" class="nav-pill">نوبت‌دهی زنده</a>
+        <a href="clinic-report.html" class="nav-pill">داشبورد مالی</a>
+        <a href="competitors.html" class="nav-pill active" aria-current="page">تحلیل رقبا</a>
+        <a href="portal.html" class="nav-pill">پنل مدیریت</a>
+      </nav>
+    </header>
+
+    <!-- Section A: Internal Dissection -->
+    <section class="section-block" aria-label="کالبدشکافی درونی کلینیک سولار">
+      <div class="section-header">
+        <h2 class="section-title">بخش الف — کالبدشکافی درونی کلینیک سولار</h2>
+        <span class="section-note">یادداشت: آمار درونی برگرفته از داده‌های دوره مهر ۱۴۰۵ کلینیک است.</span>
+      </div>
+
+      <!-- 4 Macro KPIs -->
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">درآمد ناخالص ماه</div>
+          <div class="kpi-value">۱۱۴٬۸۰۰٬۰۰۰ <span class="unit">تومان</span></div>
+          <div class="kpi-sub">حاصل از <span class="ok-txt">۳۰ خدمت انجام‌شده</span> در ۸۳ ساعت صندلی</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">سود خالص کلینیک</div>
+          <div class="kpi-value">۵۰٬۴۷۵٬۰۰۰ <span class="unit">تومان</span></div>
+          <div class="kpi-sub">حاشیه سود خالص: <span class="ok-txt">۴۳٫۹۷٪</span> (پس از کسر مواد و پورسانت)</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">درآمد ازدست‌رفته عدم حضور (No-Show)</div>
+          <div class="kpi-value">۱۷٬۸۰۰٬۰۰۰ <span class="unit">تومان</span></div>
+          <div class="kpi-sub"><span class="danger-txt">۶ نوبت عدم حضور</span> معادل <span class="danger-txt">۱۵٪</span> از کل ۴۰ نوبت</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">سود خالص به ازای هر ساعت صندلی</div>
+          <div class="kpi-value">۶۰۸٬۱۳۳ <span class="unit">تومان/ساعت</span></div>
+          <div class="kpi-sub">پربازده‌ترین لاین: <span class="ok-txt">فشیال پوست (۱٬۰۸۵٬۱۶۱ تومان/ساعت)</span></div>
+        </article>
+      </div>
+
+      <!-- 2x2 Grid -->
+      <div class="swot-grid">
+        <article class="swot-card">
+          <div class="swot-head">
+            <h3 class="swot-title">نقاط قوت</h3>
+            <span class="swot-tag tag-ok">مزیت رقابتی فعلی</span>
+          </div>
+          <ul class="swot-list">
+            <li><strong>تمرکز ۳ لاین هم‌افزا:</strong> پوشش هم‌زمان احیای مو، فشیال تخصصی و پکیج‌های ترکیبی (مانند عروس) برای بانوان شاغل تهران.</li>
+            <li><strong>بهره‌وری درخشان لاین فشیال:</strong> میانگین سود خالص <strong>۱٬۰۸۵٬۱۶۱ تومان/ساعت</strong> که ستون اصلی سودآوری کلینیک است.</li>
+            <li><strong>اخلاق حرفه‌ای و ایمنی فنی:</strong> ممنوعیت وعده «۱۰۰٪ صافی بدون آسیب»، شفافیت «برآورد اولیه» برای مو و بازبینی انسانی موارد حساس پیش از پاسخ نهایی.</li>
+          </ul>
+        </article>
+
+        <article class="swot-card">
+          <div class="swot-head">
+            <h3 class="swot-title">نقاط ضعف</h3>
+            <span class="swot-tag tag-danger">گلوگاه عملیاتی</span>
+          </div>
+          <ul class="swot-list">
+            <li><strong>نشت جدی درآمد از محل عدم حضور:</strong> ثبت ۶ نوبت No-Show در مهر ۱۴۰۵ (۱۵٪ نوبت‌ها) و از دست رفتن <strong>۱۷٬۸۰۰٬۰۰۰ تومان</strong> درآمد بالقوه.</li>
+            <li><strong>اصطکاک در برآورد قیمت پیش از مراجعه:</strong> وابستگی قیمت مو به معاینه حضوری بدون ابزار برآوردگر آنلاین سریع در نقطه تماس اول.</li>
+            <li><strong>تک‌شعبه‌ای و نبود فروش مکمل خانگی:</strong> در مقایسه با رقبای فعال تهران، هنوز سبد روتین خانگی پس از کراتین و فشیال در سایت کلینیک عرضه نشده است.</li>
+          </ul>
+        </article>
+
+        <article class="swot-card">
+          <div class="swot-head">
+            <h3 class="swot-title">موارد قابل اضافه شدن</h3>
+            <span class="swot-tag tag-info">فرصت ارزش‌آفرینی</span>
+          </div>
+          <ul class="swot-list">
+            <li><strong>قفل آنلاین بیعانه ۳۰٪ تا ۵۰٪ در لحظه رزرو:</strong> اجرای خودکار اصل بیعانه پیش از تثبیت صندلی جهت به صفر رساندن زیان عدم حضور.</li>
+            <li><strong>سبد مراقبت خانگی استاندارد:</strong> عرضه شامپو، ماسک بدون سولفات و سرم تخصصی متناسب با خدمات مو و پوست بدون اشغال ساعت صندلی.</li>
+            <li><strong>برآوردگر قد و حجم مو + پکیج ترکیبی بانوان شاغل:</strong> اعلام بازه «برآورد اولیه» آنلاین و ترکیب فشیال پربازده با احیای مو در یک مراجعه منظم.</li>
+          </ul>
+        </article>
+
+        <article class="swot-card">
+          <div class="swot-head">
+            <h3 class="swot-title">موارد قابل حذف یا اصلاح</h3>
+            <span class="swot-tag tag-warn">بهینه‌سازی فوری</span>
+          </div>
+          <ul class="swot-list">
+            <li><strong>حذف ثبت نوبت بدون بیعانه قطعی:</strong> توقف کامل رزروهای شفاهی یا معلق تا پیش از تسویه ۳۰٪ تا ۵۰٪ مبلغ پیش‌پرداخت.</li>
+            <li><strong>اصلاح ترکیب زمان صندلی به نفع خدمات پربازده:</strong> هدایت تقاضای عمومی به سمت پکیج‌های ترکیبی و فشیال پوست با سود ساعتی بالاتر.</li>
+            <li><strong>حذف ابهام در تفکیک تعرفه‌ها:</strong> جداسازی روشن خدمات با قیمت ثابت (فشیال) از خدمات نیازمند «برآورد اولیه» (احیای مو) در کانال‌های معرفی کلینیک.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section B: 3 Real Tehran Competitors -->
+    <section class="section-block" aria-label="کارت مقایسه ۳ رقیب واقعی تهران">
+      <div class="section-header">
+        <h2 class="section-title">بخش ب — کارت مقایسه ۳ رقیب واقعی در تهران</h2>
+        <span class="section-note">قانون ضدتوهم: هر داده ناموجود در صفحات عمومی با برچسب «پیدا نشد» ثبت شده است.</span>
+      </div>
+
+      <div class="competitors-grid">
+
+        <!-- Competitor 1: Keratin Salimi -->
+        <article class="comp-card">
+          <div class="comp-top">
+            <div class="comp-badge-row">
+              <span class="comp-index">رقیب ۱</span>
+              <span class="comp-zone">غرب (آیت‌الله کاشانی) و شرق (تهرانپارس)</span>
+            </div>
+
+            <div class="comp-rows">
+              <div class="comp-row">
+                <span class="row-label">نام مرکز</span>
+                <div class="row-value"><strong>مرکز تخصصی کراتین و احیا مو سلیمی</strong></div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">پیشنهاد اصلی</span>
+                <div class="row-value muted">خدمات کراتین، پروتئین و بوتاکس مو با طرح «کراتین موی رایگان (فقط پرداخت هزینه مواد)»، فروشگاه آنلاین محصولات مراقبت مو (برندهای TipTop و KS) و خدمات ناخن/مژه/کپ در شعبه کاشانی.</div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">قیمت</span>
+                <div class="row-value">
+                  <span class="not-found-badge">پیدا نشد</span>
+                  تعرفه یا بازه قیمت خدمات کراتین و احیا در صفحات عمومی وب‌سایت درج نشده است. تنها مبلغ <strong>بیعانه ثابت رزرو آنلاین</strong> (کراتین مو: ۵۰۰٬۰۰۰ تومان؛ ناخن/مژه/کپ: ۲۰۰٬۰۰۰ تومان) و قیمت محصولات فروشگاهی (مانند شامپو تیپ‌تاپ ۵۰۰ میل ۱٬۰۵۰٬۰۰۰ تومان و ماسک تیپ‌تاپ ۵۰۰ میل ۱٬۲۵۰٬۰۰۰ تومان) در سایت ثبت شده است.
+                </div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">کانال فروش و رزرو</span>
+                <div class="row-value muted">سامانه رزرو آنلاین مرحله‌به‌مرحله در وب‌سایت (انتخاب خدمت، شعبه، تاریخ/ساعت و پرداخت بیعانه)، فروش آنلاین محصول، تلفن پشتیبانی (۰۲۱-۴۵۶۴۲ و ۰۹۱۲۱۰۹۹۵۶۳)، اینستاگرام و تلگرام.</div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">نقطه قوت</span>
+                <div class="row-value muted">زیرساخت کامل نوبت‌دهی آنلاین با پرداخت بیعانه اینترنتی، پوشش هم‌زمان غرب و شرق تهران (۲ شعبه) و یکپارچه‌سازی خدمات با فروشگاه آنلاین محصولات مراقبتی.</div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">نقطه ضعف</span>
+                <div class="row-value muted">نبود شفافیت قیمت نهایی خدمت پیش از مراجعه، عدم ارائه لاین تخصصی فشیال و مراقبت پوست، و استفاده از پیام تبلیغاتی «کراتین رایگان» که با انتظار مخاطب لوکس‌پسند فاصله دارد.</div>
+              </div>
+
+              <div class="comp-row highlight-gap">
+                <span class="row-label">جای خالی (فرصت برای کلینیک سولار)</span>
+                <div class="row-value">جذب بانوان شاغل متقاضی <strong>شفافیت «برآورد اولیه» بدون ترفند «فقط هزینه مواد»</strong>، همراه با تجربه لوکس، ایمن و هم‌زمان فشیال پوست و احیای مو در یک کلینیک تخصصی.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comp-sources">
+            <div class="sources-title">
+              <span>منابع عمومی و لینک بررسی</span>
+              <span class="check-date">تاریخ بررسی: ۴ آذر ۱۴۰۵</span>
+            </div>
+            <ul class="source-links">
+              <li><a href="https://keratinsalimi.com/" target="_blank" rel="noopener noreferrer">صفحه اصلی و فروشگاه محصولات — keratinsalimi.com</a></li>
+              <li><a href="https://keratinsalimi.com/Reservation/SelectServiceAndBranch" target="_blank" rel="noopener noreferrer">سامانه رزرو آنلاین و مبالغ بیعانه — Reservation/SelectServiceAndBranch</a></li>
+              <li><a href="https://instagram.com/keratinsalimi" target="_blank" rel="noopener noreferrer">صفحه رسمی اینستاگرام درج‌شده در سایت — @keratinsalimi</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Competitor 2: Shikama -->
+        <article class="comp-card">
+          <div class="comp-top">
+            <div class="comp-badge-row">
+              <span class="comp-index">رقیب ۲</span>
+              <span class="comp-zone">میرداماد (میدان محسنی، خیابان شاه‌نظری)</span>
+            </div>
+
+            <div class="comp-rows">
+              <div class="comp-row">
+                <span class="row-label">نام مرکز</span>
+                <div class="row-value"><strong>مرکز تخصصی مو شیکاما</strong></div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">پیشنهاد اصلی</span>
+                <div class="row-value muted">نانو کراتین، پکیج VIP صافی و احیای موی دکلره‌شده (ZD همراه با پروتئین، بوتاکس و ازن‌تراپی رایگان)، اسکراب و پاکسازی کف سر (اسکالپ)، خدمات ویژه کودکان و بانوان باردار، آکادمی آموزشی و فروشگاه محصولات اسکالپ.</div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">قیمت</span>
+                <div class="row-value">
+                  <span class="not-found-badge">پیدا نشد</span>
+                  برای کراتین، نانو کراتین، پروتئین و بوتاکس مو تعرفه ثابت در صفحات عمومی پیدا نشد (اعلام قیمت منوط به ارسال عکس مو در واتساپ، همراه با شرط افزایش ۲۰ درصدی برای موی حجیم؛ تنها در بخش دیدگاه‌های کاربران به‌صورت موردی حدود ۷ میلیون تومان ذکر شده است). نرخ بیعانه نیز <strong>پیدا نشد</strong>.<br>
+                  <span class="muted">تنها قیمت رسمی درج‌شده در صفحه ۱۴۰۵: <strong>اسکراب اسکالپ سر ۴٬۵۰۰٬۰۰۰ تومان</strong>.</span>
+                </div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">کانال فروش و رزرو</span>
+                <div class="row-value muted">ارسال عکس مو به واتساپ یا تلگرام (۰۹۱۲۵۵۴۹۷۸۶) جهت مشاوره و برآورد هزینه، فرم تماس و رزرو تلفنی؛ سامانه رزرو آنلاین خودکار و انتخاب ساعت در وب‌سایت <strong>پیدا نشد</strong>.</div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">نقطه قوت</span>
+                <div class="row-value muted">تخصص‌گرایی متمرکز در سلامت مو و کف سر (آنالیز رایگان اسکالپ، تفکیک پکیج موی دکلره و تمرکز بر مواد بدون گاز و بو برای مادران باردار) در لوکیشن میرداماد.</div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">نقطه ضعف</span>
+                <div class="row-value muted">طرح ادعای مطلق <strong>«صافی ۱۰۰٪ و احیا ۱۰۰٪»</strong> روی موی دکلره در صفحه پکیج ZD، نبود سیستم رزرو آنلاین خودکار، نبود شفافیت تعرفه کراتین و غیبت کامل لاین فشیال و پوست.</div>
+              </div>
+
+              <div class="comp-row highlight-gap">
+                <span class="row-label">جای خالی (فرصت برای کلینیک سولار)</span>
+                <div class="row-value">پاسخ به دغدغه مشتریان محتاطی که به‌جای وعده غیرواقعی «۱۰۰٪ صافی روی موی دکلره»، <strong>مشاوره صادقانه و علمی</strong> به‌علاوه <strong>خدمات مکمل فشیال پوست</strong> و نوبت‌دهی دقیق را می‌خواهند.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comp-sources">
+            <div class="sources-title">
+              <span>منابع عمومی و لینک بررسی</span>
+              <span class="check-date">تاریخ بررسی: ۴ آذر ۱۴۰۵</span>
+            </div>
+            <ul class="source-links">
+              <li><a href="https://shikam-care.com/%DA%A9%D8%B1%D8%A7%D8%AA%DB%8C%D9%86-%D9%85%D9%88%DB%8C-%D8%AF%DA%A9%D9%84%D8%B1%D9%87/" target="_blank" rel="noopener noreferrer">صفحه پکیج ZD موی دکلره و وعده ۱۰۰٪ — shikam-care.com</a></li>
+              <li><a href="https://shikam-care.com/%D9%86%D8%A7%D9%86%D9%88-%DA%A9%D8%B1%D8%A7%D8%AA%DB%8C%D9%86/" target="_blank" rel="noopener noreferrer">صفحه نانو کراتین و شرایط برآورد — shikam-care.com</a></li>
+              <li><a href="https://shikam-care.com/%D8%A7%D8%B3%DA%A9%D8%B1%D8%A7%D8%A8-%D8%A7%D8%B3%DA%A9%D8%A7%D9%84%D9%BE-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA/" target="_blank" rel="noopener noreferrer">صفحه هزینه اسکراب اسکالپ ۱۴۰۵ — shikam-care.com</a></li>
+              <li><a href="https://shikam-care.com/contact-us/" target="_blank" rel="noopener noreferrer">تماس با ما (میرداماد و واتساپ) — contact-us</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Competitor 3: Dr. Fakhteh Aliakbari -->
+        <article class="comp-card">
+          <div class="comp-top">
+            <div class="comp-badge-row">
+              <span class="comp-index">رقیب ۳</span>
+              <span class="comp-zone">سعادت‌آباد (انتهای بخشایش)</span>
+            </div>
+
+            <div class="comp-rows">
+              <div class="comp-row">
+                <span class="row-label">نام مرکز</span>
+                <div class="row-value"><strong>کلینیک و آکادمی زیبایی دکتر فاخته علی‌اکبری</strong></div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">پیشنهاد اصلی</span>
+                <div class="row-value muted">فیشیال و پاکسازی صورت، اسکراب اسکالپ سر، هایفوتراپی و مزوتراپی، در کنار محوریت پررنگ دوره‌های آموزشگاه فنی‌حرفه‌ای زیبایی (با سابقه فعالیت از ۱۳۹۰).</div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">قیمت</span>
+                <div class="row-value">
+                  <span class="not-found-badge">پیدا نشد</span>
+                  تعرفه شفاف و به‌روز ۱۴۰۵ برای خدمات فیشیال، اسکالپ و بیعانه در صفحات زنده کلینیک پیدا نشد. در صفحه خدمات فیشیال تنها یک جدول قدیمی و مبهم بدون ذکر واحد («فیشیال کلاسیک ۷۰۰–۹۵۰ تومان» و «فیشیال VIP ۹۰۰–۱۶۰۰ تومان») درج شده و صفحه ارجاع می‌دهد به تماس تلفنی (همچنین لینک قدیمی‌تر «مرکز فیشیال در تهران» در بررسی مستقیم فاقد جدول تعرفه بود).
+                </div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">کانال فروش و رزرو</span>
+                <div class="row-value muted">تماس تلفنی (۰۲۱-۲۲۱۴۶۷۷۸ و ۰۹۱۲۷۳۹۱۶۷۰)، واتساپ، اینستاگرام و فرم «درخواست مشاوره»؛ سامانه رزرو آنلاین تقویم‌دار و پرداخت بیعانه در سایت <strong>پیدا نشد</strong>.</div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">نقطه قوت</span>
+                <div class="row-value muted">اعتبار علمی و برند شخصی مؤسس (دکترای بیوشیمی)، سابقه طولانی در غرب/شمال‌غرب تهران (سعادت‌آباد) و پوشش هم‌زمان فیشیال و پاکسازی کف سر.</div>
+              </div>
+
+              <div class="comp-row">
+                <span class="row-label">نقطه ضعف</span>
+                <div class="row-value muted">غلبه هویت «آموزشگاه و جذب هنرجو» بر تجربه مراجعه‌کننده لوکس کلینیک، جدول قیمت مبهم و به‌روزنشده، نبود رزرو آنلاین و غیبت کامل لاین تخصصی کراتین و احیای مو.</div>
+              </div>
+
+              <div class="comp-row highlight-gap">
+                <span class="row-label">جای خالی (فرصت برای کلینیک سولار)</span>
+                <div class="row-value">جذب مراجعه‌کنندگان سعادت‌آباد و شمال‌غرب تهران که به جای فضای آموزشگاهی و تعرفه مبهم، دنبال <strong>کلینیک اختصاصی، آرام و لوکس با قیمت شفاف فشیال و خدمات هم‌زمان احیای مو</strong> هستند.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="comp-sources">
+            <div class="sources-title">
+              <span>منابع عمومی و لینک بررسی</span>
+              <span class="check-date">تاریخ بررسی: ۴ آذر ۱۴۰۵</span>
+            </div>
+            <ul class="source-links">
+              <li><a href="https://drfakhteh.com/" target="_blank" rel="noopener noreferrer">صفحه اصلی آکادمی و خدمات — drfakhteh.com</a></li>
+              <li><a href="https://drfakhteh.com/services/facial/" target="_blank" rel="noopener noreferrer">صفحه خدمات فیشیال و جدول تعرفه مبهم — services/facial</a></li>
+              <li><a href="https://drfakhteh.com/services/" target="_blank" rel="noopener noreferrer">فهرست کلی خدمات زیبایی — drfakhteh.com/services</a></li>
+              <li><a href="https://drfakhteh.com/%D8%AA%D9%85%D8%A7%D8%B3-%D8%A8%D8%A7-%D9%85%D8%A7/" target="_blank" rel="noopener noreferrer">تماس با ما (سعادت‌آباد و ساعات کاری) — drfakhteh.com</a></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Section C: Exactly 4 Priority Differentiating Actions -->
+    <section class="section-block" aria-label="۴ اقدام اولویت‌دار برای متمایز شدن سولار">
+      <div class="section-header">
+        <h2 class="section-title">بخش ج — ۴ اقدام اولویت‌دار برای متمایز شدن کلینیک سولار</h2>
+        <span class="section-note">تلفیق یافته‌های درونی کلینیک با جای خالی رقبای تهران</span>
+      </div>
+
+      <div class="actions-grid">
+        <article class="action-card">
+          <div class="action-head">
+            <span class="action-num">۱</span>
+            <span class="action-tag">اولویت اول • درآمدی</span>
+          </div>
+          <h3 class="action-title">الزام بیعانه آنلاین ۳۰٪ تا ۵۰٪ در لحظه رزرو</h3>
+          <p class="action-desc">الگوبرداری از زیرساخت رزرو آنلاین رقیب (سلیمی) با قفل ۳۰٪ تا ۵۰٪ در نوبت‌دهی سولار برای مهار زیان ۱۷٬۸۰۰٬۰۰۰ تومانی عدم حضور و صیانت از ساعت صندلی.</p>
+        </article>
+
+        <article class="action-card">
+          <div class="action-head">
+            <span class="action-num">۲</span>
+            <span class="action-tag">اولویت دوم • شفافیت</span>
+          </div>
+          <h3 class="action-title">منوی دوگانه قیمت: ثابت برای فشیال + برآوردگر قد و حجم مو</h3>
+          <p class="action-desc">پاسخ مستقیم به ابهام تعرفه در هر سه رقیب با انتشار جدول شفاف فشیال و درج بازه «برآورد اولیه» خدمات مو پیش از معاینه حضوری.</p>
+        </article>
+
+        <article class="action-card">
+          <div class="action-head">
+            <span class="action-num">۳</span>
+            <span class="action-tag">اولویت سوم • جایگاه‌یابی</span>
+          </div>
+          <h3 class="action-title">برندینگ «صداقت علمی» در فضای اختصاصی غیرآموزشگاهی</h3>
+          <p class="action-desc">تمایز شفاف از وعده «۱۰۰٪ صافی» شیکاما، شعار «کراتین رایگان» سلیمی و فضای آموزشگاهی فاخته با تکیه بر ایمنی موی آسیب‌دیده و تایید کارشناس.</p>
+        </article>
+
+        <article class="action-card">
+          <div class="action-head">
+            <span class="action-num">۴</span>
+            <span class="action-tag">اولویت چهارم • سبد خرید</span>
+          </div>
+          <h3 class="action-title">پکیج ترکیبی «یک‌روزه بانوان شاغل» + روتین خانگی</h3>
+          <p class="action-desc">ترکیب لاین پربازده فشیال (۱٬۰۸۵٬۱۶۱ تومان/ساعت) با احیای مو و افزودن کیت مراقبت خانگی برای افزایش سود هر مراجعه بدون اشغال ساعت اضافه صندلی.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>مرکز تخصصی پوست، مو و احیا سولار — تحلیل رقبا و موقعیت‌یابی بازار تهران</div>
+      <div>آمار درونی برگرفته از داده‌های دوره <strong>مهر ۱۴۰۵</strong> • اطلاعات رقبا از <strong>صفحات عمومی وب (۴ آذر ۱۴۰۵)</strong></div>
+    </footer>
+
+  </div>
+</body>
+</html>

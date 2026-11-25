@@ -1,0 +1,11 @@
+# Environment & Secrets
+.env
+
+# Telegram runtime logs & offset (personal / session data)
+data/telegram_offset.txt
+data/telegram_inbox.json
+data/bookings_inbox.json
+
+# Python cache
+__pycache__/
+*.pyc

@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>داشبورد حسابرسی مالی و عملیاتی — مرکز تخصصی سولار</title>
+  <style>
+    :root {
+      --bg-base: #0F0E0D;
+      --bg-card: #181614;
+      --bg-elevated: #211E1B;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.24);
+      --gold-faint: rgba(212, 175, 55, 0.08);
+      --text-primary: #F7F3EB;
+      --text-muted: #B8B0A2;
+      --text-dim: #857D70;
+      --danger: #E06C5A;
+      --danger-bg: rgba(224, 108, 90, 0.14);
+      --danger-border: rgba(224, 108, 90, 0.45);
+      --ok: #6FBF8E;
+      --ok-bg: rgba(111, 191, 142, 0.12);
+      --ok-border: rgba(111, 191, 142, 0.35);
+      --bar-muted: #5A5247;
+      --bar-mid: #9D8130;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Vazirmatn', 'IRANSans', 'Sahel', 'Segoe UI', Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+      padding: 24px 20px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1A1714 0%, #12100E 100%);
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      padding: 20px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-wrap {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      background: #12100E;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-titles h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-titles p {
+      font-size: 0.9rem;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    .audit-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .meta-pill {
+      background: var(--gold-faint);
+      border: 1px solid var(--gold-soft);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-pill strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 18px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.65;
+    }
+
+    .kpi-label {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value span.unit {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-right: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 8px;
+    }
+
+    .kpi-sub .highlight {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .kpi-sub .alert-text {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chart-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .chart-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chart-badge {
+      font-size: 0.74rem;
+      color: var(--gold);
+      background: var(--gold-faint);
+      border: 1px solid var(--gold-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+    }
+
+    .chart-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Action Recommendations (Exactly 3 Cards) */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .action-card {
+      background: linear-gradient(180deg, #1B1815 0%, #151311 100%);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .action-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #0F0E0D;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .action-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .action-row {
+      background: rgba(255, 255, 255, 0.025);
+      border-right: 2px solid var(--gold);
+      padding: 8px 11px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .action-row strong {
+      color: var(--gold);
+      display: block;
+      font-size: 0.78rem;
+      margin-bottom: 2px;
+    }
+
+    .action-row span.num-highlight {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* Tables */
+    .table-section {
+      margin-bottom: 26px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      min-width: 780px;
+    }
+
+    thead th {
+      background: var(--bg-elevated);
+      color: var(--gold);
+      font-weight: 700;
+      text-align: right;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--gold-soft);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.row-urgent {
+      background: var(--danger-bg);
+    }
+
+    tbody tr.row-urgent td:first-child {
+      border-right: 3px solid var(--danger);
+    }
+
+    tbody tr.row-total {
+      background: var(--gold-faint);
+      font-weight: 700;
+    }
+
+    tbody tr.row-total td {
+      color: var(--gold);
+      border-top: 1px solid var(--gold-soft);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-urgent {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .badge-ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .charts-grid { grid-template-columns: 1fr; }
+      .actions-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .header { padding: 16px; }
+    }
+
+    /* Unified Navigation Bar */
+    .solar-nav {
+      flex-basis: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.24s ease;
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--gold-soft);
+      background: var(--gold-faint);
+    }
+
+    .nav-pill.active {
+      color: var(--gold);
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(212, 175, 55, 0.48);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.14);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand-group">
+        <div class="logo-wrap">
+          <img
+            src="../assets/logo.png"
+            alt="لوگوی مرکز تخصصی سولار"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="logo-fallback" aria-label="سولار">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="18" stroke="#D4AF37" stroke-width="1.5"/>
+              <path d="M20 7L23 17L33 20L23 23L20 33L17 23L7 20L17 17L20 7Z" fill="#D4AF37"/>
+            </svg>
+          </div>
+        </div>
+        <div class="brand-titles">
+          <h1>مرکز تخصصی پوست، مو و احیا سولار</h1>
+          <p>داشبورد حسابرسی مالی و بهره‌وری عملیاتی — دوره مهر ۱۴۰۵</p>
+        </div>
+      </div>
+
+      <div class="audit-meta">
+        <div class="meta-pill">تعداد نوبت‌ها: <strong>۴۰ نوبت</strong> (۳۰ انجام‌شده / ۴ لغو / ۶ عدم حضور)</div>
+        <div class="meta-pill">مغایرت انبار و فروش: <strong>۰ تومان</strong></div>
+        <div class="meta-pill">تطبیق با تعرفه‌ها: <strong>۱۰۰٪ منطبق</strong></div>
+      </div>
+
+      <nav class="solar-nav" aria-label="منوی اصلی صفحات">
+        <a href="index.html" class="nav-pill">صفحه اصلی</a>
+        <a href="booking.html" class="nav-pill">نوبت‌دهی زنده</a>
+        <a href="clinic-report.html" class="nav-pill active" aria-current="page">داشبورد مالی</a>
+        <a href="competitors.html" class="nav-pill">تحلیل رقبا</a>
+        <a href="portal.html" class="nav-pill">پنل مدیریت</a>
+      </nav>
+    </header>
+
+    <!-- 4 KPI Cards -->
+    <section aria-label="شاخص‌های کلیدی عملکرد">
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-label">درآمد ناخالص ماه</div>
+          <div class="kpi-value">۱۱۴٬۸۰۰٬۰۰۰ <span class="unit">تومان</span></div>
+          <div class="kpi-sub">
+            حاصل از <span class="highlight">۳۰ خدمت انجام‌شده</span> در ۸۳ ساعت اشغال صندلی
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">سود خالص کلینیک</div>
+          <div class="kpi-value">۵۰٬۴۷۵٬۰۰۰ <span class="unit">تومان</span></div>
+          <div class="kpi-sub">
+            حاشیه سود: <span class="highlight">۴۳٫۹۷٪</span> | کسر ۲۶٬۴۷۰٬۰۰۰ مواد + ۳۷٬۸۵۵٬۰۰۰ پورسانت
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">درآمد ازدست‌رفته No-Show</div>
+          <div class="kpi-value">۱۷٬۸۰۰٬۰۰۰ <span class="unit">تومان</span></div>
+          <div class="kpi-sub">
+            <span class="alert-text">۶ نوبت عدم حضور</span> معادل <span class="alert-text">۱۵٪</span> از کل ۴۰ نوبت ماه
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">میانگین سود خالص هر ساعت صندلی</div>
+          <div class="kpi-value">۶۰۸٬۱۳۳ <span class="unit">تومان/ساعت</span></div>
+          <div class="kpi-sub">
+            بیشترین بازده: <span class="highlight">فشیال پوست (۱٬۰۸۵٬۱۶۱ تومان/ساعت)</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3 Pure SVG Charts -->
+    <section aria-label="نمودارهای تحلیلی">
+      <div class="section-title">تحلیل بصری سودآوری، بهره‌وری صندلی و نشت عدم حضور</div>
+      <div class="charts-grid">
+
+        <!-- Chart 1: Gross vs Net by Line -->
+        <article class="card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">درآمد ناخالص در برابر سود خالص (به تفکیک لاین)</div>
+              <div class="chart-subtitle">ارقام بر حسب میلیون تومان</div>
+            </div>
+            <span class="chart-badge">۳ لاین</span>
+          </div>
+          <div class="chart-svg-wrap">
+            <svg viewBox="0 0 380 235" role="img" aria-label="نمودار مقایسه درآمد ناخالص و سود خالص">
+              <!-- Gridlines (0 to 70M, plot y: 185 down to 25 -> height 160) -->
+              <line x1="25" y1="185" x2="365" y2="185" stroke="#36312B" stroke-width="1"/>
+              <line x1="25" y1="139" x2="365" y2="139" stroke="#26221E" stroke-dasharray="3 3" stroke-width="1"/>
+              <line x1="25" y1="93" x2="365" y2="93" stroke="#26221E" stroke-dasharray="3 3" stroke-width="1"/>
+              <line x1="25" y1="48" x2="365" y2="48" stroke="#26221E" stroke-dasharray="3 3" stroke-width="1"/>
+
+              <!-- Axis numbers -->
+              <text x="20" y="188" fill="#857D70" font-size="10" text-anchor="start">۰</text>
+              <text x="20" y="142" fill="#857D70" font-size="10" text-anchor="start">۲۰</text>
+              <text x="20" y="96" fill="#857D70" font-size="10" text-anchor="start">۴۰</text>
+              <text x="20" y="51" fill="#857D70" font-size="10" text-anchor="start">۶۰</text>
+
+              <!-- Line 1: احیا و صافی مو (rightmost in RTL) Gross 64.1M (h=146.5), Net 24.565M (h=56.1) -->
+              <rect x="295" y="38.5" width="32" height="146.5" rx="4" fill="#5A5247"/>
+              <text x="311" y="32" fill="#B8B0A2" font-size="10.5" font-weight="600" text-anchor="middle">۶۴٫۱</text>
+              <rect x="257" y="128.9" width="32" height="56.1" rx="4" fill="#D4AF37"/>
+              <text x="273" y="122" fill="#D4AF37" font-size="10.5" font-weight="700" text-anchor="middle">۲۴٫۶</text>
+              <text x="292" y="205" fill="#F7F3EB" font-size="11" font-weight="600" text-anchor="middle">احیا و صافی مو</text>
+              <text x="292" y="220" fill="#857D70" font-size="9.5" text-anchor="middle">حاشیه ۳۸٫۳٪</text>
+
+              <!-- Line 2: فشیال و مراقبت پوست Gross 31.2M (h=71.3), Net 16.82M (h=38.4) -->
+              <rect x="188" y="113.7" width="32" height="71.3" rx="4" fill="#5A5247"/>
+              <text x="204" y="107" fill="#B8B0A2" font-size="10.5" font-weight="600" text-anchor="middle">۳۱٫۲</text>
+              <rect x="150" y="146.6" width="32" height="38.4" rx="4" fill="#9D8130"/>
+              <text x="166" y="140" fill="#E6C96A" font-size="10.5" font-weight="700" text-anchor="middle">۱۶٫۸</text>
+              <text x="185" y="205" fill="#F7F3EB" font-size="11" font-weight="600" text-anchor="middle">فشیال پوست</text>
+              <text x="185" y="220" fill="#D4AF37" font-size="9.5" text-anchor="middle">حاشیه ۵۳٫۹٪</text>
+
+              <!-- Line 3: مشاوره و پکیج ترکیبی Gross 19.5M (h=44.6), Net 9.09M (h=20.8) -->
+              <rect x="81" y="140.4" width="32" height="44.6" rx="4" fill="#5A5247"/>
+              <text x="97" y="134" fill="#B8B0A2" font-size="10.5" font-weight="600" text-anchor="middle">۱۹٫۵</text>
+              <rect x="43" y="164.2" width="32" height="20.8" rx="4" fill="#9D8130"/>
+              <text x="59" y="158" fill="#E6C96A" font-size="10.5" font-weight="700" text-anchor="middle">۹٫۱</text>
+              <text x="78" y="205" fill="#F7F3EB" font-size="11" font-weight="600" text-anchor="middle">مشاوره و پکیج</text>
+              <text x="78" y="220" fill="#857D70" font-size="9.5" text-anchor="middle">حاشیه ۴۶٫۶٪</text>
+            </svg>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><i class="legend-dot" style="background:#5A5247;"></i> درآمد ناخالص</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#D4AF37;"></i> بالاترین سود خالص (مو)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#9D8130;"></i> سود خالص سایر لاین‌ها</span>
+          </div>
+        </article>
+
+        <!-- Chart 2: Net Profit per Chair-Hour -->
+        <article class="card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">سود خالص به ازای هر ساعت اشغال صندلی</div>
+              <div class="chart-subtitle">شاخص بهره‌وری صندلی (هزار تومان / ساعت)</div>
+            </div>
+            <span class="chart-badge">برتری فشیال</span>
+          </div>
+          <div class="chart-svg-wrap">
+            <svg viewBox="0 0 380 235" role="img" aria-label="نمودار سود خالص به ازای هر ساعت صندلی">
+              <!-- Max scale = 1,200,000 toman/hr; plot y: 185 down to 25 (height 160) -->
+              <line x1="25" y1="185" x2="365" y2="185" stroke="#36312B" stroke-width="1"/>
+              <line x1="25" y1="145" x2="365" y2="145" stroke="#26221E" stroke-dasharray="3 3" stroke-width="1"/>
+              <line x1="25" y1="105" x2="365" y2="105" stroke="#26221E" stroke-dasharray="3 3" stroke-width="1"/>
+              <line x1="25" y1="65" x2="365" y2="65" stroke="#26221E" stroke-dasharray="3 3" stroke-width="1"/>
+
+              <!-- Clinic Average Reference Line: 608,133 -> y = 185 - (608133/1200000)*160 = 103.9 -->
+              <line x1="25" y1="104" x2="365" y2="104" stroke="#D4AF37" stroke-opacity="0.5" stroke-dasharray="5 4" stroke-width="1.2"/>
+              <text x="86" y="96" fill="#D4AF37" font-size="9.5" font-weight="600" text-anchor="middle">میانگین کل: ۶۰۸ هزار</text>
+
+              <!-- Bar 1 (Right): فشیال و مراقبت پوست = 1,085,161 -> h=144.7, y=40.3 (HERO GOLD) -->
+              <rect x="268" y="40.3" width="52" height="144.7" rx="6" fill="#D4AF37"/>
+              <text x="294" y="32" fill="#D4AF37" font-size="11" font-weight="800" text-anchor="middle">۱٬۰۸۵٬۱۶۱</text>
+              <text x="294" y="205" fill="#D4AF37" font-size="11" font-weight="700" text-anchor="middle">فشیال پوست</text>
+              <text x="294" y="220" fill="#B8B0A2" font-size="9.5" text-anchor="middle">۱۵٫۵ ساعت صندلی</text>
+
+              <!-- Bar 2 (Middle): مشاوره و پکیج = 727,200 -> h=97.0, y=88.0 -->
+              <rect x="164" y="88" width="52" height="97" rx="6" fill="#7D6B35"/>
+              <text x="190" y="80" fill="#E6C96A" font-size="10.5" font-weight="700" text-anchor="middle">۷۲۷٬۲۰۰</text>
+              <text x="190" y="205" fill="#F7F3EB" font-size="11" font-weight="600" text-anchor="middle">مشاوره و پکیج</text>
+              <text x="190" y="220" fill="#857D70" font-size="9.5" text-anchor="middle">۱۲٫۵ ساعت صندلی</text>
+
+              <!-- Bar 3 (Left): احیا و صافی مو = 446,636 -> h=59.6, y=125.4 -->
+              <rect x="60" y="125.4" width="52" height="59.6" rx="6" fill="#5A5247"/>
+              <text x="86" y="117" fill="#B8B0A2" font-size="10.5" font-weight="600" text-anchor="middle">۴۴۶٬۶۳۶</text>
+              <text x="86" y="205" fill="#F7F3EB" font-size="11" font-weight="600" text-anchor="middle">احیا و صافی مو</text>
+              <text x="86" y="220" fill="#857D70" font-size="9.5" text-anchor="middle">۵۵٫۰ ساعت صندلی</text>
+            </svg>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><i class="legend-dot" style="background:#D4AF37;"></i> بالاترین بهره‌وری (۲٫۴۳× لاین مو)</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#5A5247;"></i> بیشترین اشغال زمانی</span>
+          </div>
+        </article>
+
+        <!-- Chart 3: No-Show by Channel & Deposit -->
+        <article class="card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">تفکیک No-Show بر اساس کانال رزرو و بیعانه</div>
+              <div class="chart-subtitle">مجموع ۶ عدم حضور (۱۷٬۸۰۰٬۰۰۰ تومان زیان)</div>
+            </div>
+            <span class="chart-badge">۸۳٪ بدون بیعانه</span>
+          </div>
+          <div class="chart-svg-wrap">
+            <svg viewBox="0 0 380 235" role="img" aria-label="نمودار عدم حضور بر اساس کانال رزرو و وضعیت بیعانه">
+              <!-- Max count = 4; plot y: 165 down to 35 (height 130 => 32.5px per appointment) -->
+              <line x1="25" y1="165" x2="365" y2="165" stroke="#36312B" stroke-width="1"/>
+              <line x1="25" y1="132.5" x2="365" y2="132.5" stroke="#26221E" stroke-dasharray="3 3" stroke-width="1"/>
+              <line x1="25" y1="100" x2="365" y2="100" stroke="#26221E" stroke-dasharray="3 3" stroke-width="1"/>
+              <line x1="25" y1="67.5" x2="365" y2="67.5" stroke="#26221E" stroke-dasharray="3 3" stroke-width="1"/>
+
+              <text x="20" y="168" fill="#857D70" font-size="10" text-anchor="start">۰</text>
+              <text x="20" y="135" fill="#857D70" font-size="10" text-anchor="start">۱</text>
+              <text x="20" y="103" fill="#857D70" font-size="10" text-anchor="start">۲</text>
+              <text x="20" y="70" fill="#857D70" font-size="10" text-anchor="start">۳</text>
+
+              <!-- Instagram: 3 No-Show (ALL 3 without deposit = 10.6M lost) -> h=97.5, y=67.5 (GOLD ALERT) -->
+              <rect x="268" y="67.5" width="52" height="97.5" rx="6" fill="#D4AF37"/>
+              <text x="294" y="59" fill="#D4AF37" font-size="11" font-weight="800" text-anchor="middle">۳ نوبت</text>
+              <text x="294" y="120" fill="#0F0E0D" font-size="9.5" font-weight="800" text-anchor="middle">۱۰٫۶ م</text>
+              <text x="294" y="183" fill="#D4AF37" font-size="11" font-weight="700" text-anchor="middle">اینستاگرام</text>
+              <text x="294" y="197" fill="#B8B0A2" font-size="9" text-anchor="middle">۳ بدون بیعانه</text>
+
+              <!-- Telegram: 2 No-Show (ALL 2 without deposit = 5.7M lost) -> h=65, y=100 -->
+              <rect x="164" y="100" width="52" height="65" rx="6" fill="#B5922E"/>
+              <text x="190" y="92" fill="#E6C96A" font-size="11" font-weight="700" text-anchor="middle">۲ نوبت</text>
+              <text x="190" y="136" fill="#0F0E0D" font-size="9.5" font-weight="800" text-anchor="middle">۵٫۷ م</text>
+              <text x="190" y="183" fill="#F7F3EB" font-size="11" font-weight="600" text-anchor="middle">تلگرام</text>
+              <text x="190" y="197" fill="#B8B0A2" font-size="9" text-anchor="middle">۲ بدون بیعانه</text>
+
+              <!-- In-person: 1 No-Show (WITH deposit = 1.5M lost) -> h=32.5, y=132.5 -->
+              <rect x="60" y="132.5" width="52" height="32.5" rx="6" fill="#5A5247"/>
+              <text x="86" y="124" fill="#B8B0A2" font-size="11" font-weight="600" text-anchor="middle">۱ نوبت</text>
+              <text x="86" y="152" fill="#F7F3EB" font-size="9" font-weight="600" text-anchor="middle">۱٫۵ م</text>
+              <text x="86" y="183" fill="#F7F3EB" font-size="11" font-weight="600" text-anchor="middle">حضوری</text>
+              <text x="86" y="197" fill="#857D70" font-size="9" text-anchor="middle">۱ با بیعانه</text>
+
+              <!-- Bottom summary strip inside SVG -->
+              <rect x="25" y="210" width="340" height="22" rx="6" fill="#211E1B" stroke="#3A342B" stroke-width="1"/>
+              <text x="195" y="224" fill="#F7F3EB" font-size="9.5" text-anchor="middle">
+                بدون بیعانه: ۵ نوبت (۱۶٬۳۰۰٬۰۰۰ ت) | با بیعانه: ۱ نوبت (۱٬۵۰۰٬۰۰۰ ت)
+              </text>
+            </svg>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><i class="legend-dot" style="background:#D4AF37;"></i> بدون بیعانه — کانون بحران</span>
+            <span class="legend-item"><i class="legend-dot" style="background:#5A5247;"></i> با بیعانه</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Exactly 3 Actionable Recommendations for Next Month -->
+    <section aria-label="پیشنهادهای عملیاتی ماه آینده">
+      <div class="section-title">۳ پیشنهاد عملیاتی برای ماه بعد (آبان ۱۴۰۵)</div>
+      <div class="actions-grid">
+        <article class="action-card">
+          <div class="action-top">
+            <span class="action-num">۱</span>
+            <h3 class="action-title">الزام بیعانه در رزرواسیون اینستاگرام و تلگرام</h3>
+          </div>
+          <div class="action-row">
+            <strong>عدد دقیق از گزارش:</strong>
+            <span class="num-highlight">۱۶٬۳۰۰٬۰۰۰ تومان</span> زیان ناشی از <span class="num-highlight">۵ نوبت بدون بیعانه</span> (۳ مورد اینستاگرام معادل ۱۰٬۶۰۰٬۰۰۰ تومان و ۲ مورد تلگرام معادل ۵٬۷۰۰٬۰۰۰ تومان؛ ۱۰۰٪ نوبت‌های بدون بیعانه به عدم حضور منجر شده‌اند).
+          </div>
+          <div class="action-row">
+            <strong>اقدام اجرایی مشخص:</strong>
+            حذف کامل ثبت نوبت بدون پیش‌پرداخت در دایرکت اینستاگرام و بات تلگرام و ارسال لینک واریز بیعانه ۳۰٪ تا ۵۰٪ پیش از قفل شدن صندلی.
+          </div>
+          <div class="action-row">
+            <strong>بازه زمانی مشخص:</strong>
+            اجرای کامل از <span class="num-highlight">روز ۱ تا ۳ آبان ۱۴۰۵</span> (۴۸ ساعت نخست ماه جدید).
+          </div>
+        </article>
+
+        <article class="action-card">
+          <div class="action-top">
+            <span class="action-num">۲</span>
+            <h3 class="action-title">توسعه ظرفیت اسلات‌های لاین فشیال و پوست</h3>
+          </div>
+          <div class="action-row">
+            <strong>عدد دقیق از گزارش:</strong>
+            بهره‌وری صندلی لاین فشیال برابر <span class="num-highlight">۱٬۰۸۵٬۱۶۱ تومان/ساعت</span> با حاشیه سود <span class="num-highlight">۵۳٫۹۱٪</span> است (در برابر ۴۴۶٬۶۳۶ تومان/ساعت در لاین مو)، اما سهم اشغال آن تنها <span class="num-highlight">۱۵٫۵ ساعت</span> بوده است.
+          </div>
+          <div class="action-row">
+            <strong>اقدام اجرایی مشخص:</strong>
+            افزودن ۴ ساعت ظرفیت عصرگاهی اختصاصی فشیال آبرسان و VIP در هفته و پیشنهاد مکمل فشیال به مراجعه‌کنندگان نوبت‌های کراتین و پروتئین.
+          </div>
+          <div class="action-row">
+            <strong>بازه زمانی مشخص:</strong>
+            در طول <span class="num-highlight">۴ هفته آبان ۱۴۰۵</span> (روزهای سه‌شنبه و پنج‌شنبه هر هفته).
+          </div>
+        </article>
+
+        <article class="action-card">
+          <div class="action-top">
+            <span class="action-num">۳</span>
+            <h3 class="action-title">شارژ فوری ۳ قلم بحرانی انبار پیش از توقف خدمات</h3>
+          </div>
+          <div class="action-row">
+            <strong>عدد دقیق از گزارش:</strong>
+            کد <span class="num-highlight">INV-001</span> (مانده ۱۵۰ گرم در برابر کف ۲۵۰ گرم)، کد <span class="num-highlight">INV-003</span> (مانده ۱۰۰ گرم در برابر کف ۱۵۰ گرم) و کد <span class="num-highlight">INV-004</span> (مانده ۸۰ میلی‌لیتر در برابر کف ۱۰۰ میلی‌لیتر) به سطح قرمز رسیده‌اند.
+          </div>
+          <div class="action-row">
+            <strong>اقدام اجرایی مشخص:</strong>
+            ثبت سفارش خرید فوری برای تأمین دست‌کم ۱٬۲۰۰ گرم کراتین برزیلی، ۵۵۰ گرم ماسک بوتاکس و ۴۲۰ میلی‌لیتر سرم هیالورونیک اسید جهت پوشش تقاضای ماه آینده.
+          </div>
+          <div class="action-row">
+            <strong>بازه زمانی مشخص:</strong>
+            سفارش و تحویل حداکثر تا <span class="num-highlight">۷۲ ساعت آینده (پایان هفته اول آبان ۱۴۰۵)</span>.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Inventory Alert Table -->
+    <section class="table-section" aria-label="جدول هشدار انبار و مصرف مواد">
+      <div class="section-title">جدول هشدار انبار و مصرف مواد (تطبیق کامل با شیت فروش: ۲۶٬۴۷۰٬۰۰۰ تومان)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>کد کالا</th>
+              <th>نام قلم مصرفی</th>
+              <th>لاین مرتبط</th>
+              <th>موجودی اول دوره</th>
+              <th>مصرف دوره</th>
+              <th>مانده پایان دوره</th>
+              <th>آستانه حداقل</th>
+              <th>ارزش مصرف (تومان)</th>
+              <th>وضعیت انبار</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-urgent">
+              <td>INV-001</td>
+              <td>مواد کراتین برزیلی اصل (فاقد فرمالدهید)</td>
+              <td>احیا و صافی مو</td>
+              <td>۱٬۲۰۰ گرم</td>
+              <td>۱٬۰۵۰ گرم</td>
+              <td><strong>۱۵۰ گرم</strong></td>
+              <td>۲۵۰ گرم</td>
+              <td>۱۰٬۵۰۰٬۰۰۰</td>
+              <td><span class="badge badge-urgent">نیاز به شارژ فوری</span></td>
+            </tr>
+            <tr>
+              <td>INV-002</td>
+              <td>کوکتل پروتئین و احیای عمیق ساقه مو</td>
+              <td>احیا و صافی مو</td>
+              <td>۹۰۰ میلی‌لیتر</td>
+              <td>۶۰۰ میلی‌لیتر</td>
+              <td>۳۰۰ میلی‌لیتر</td>
+              <td>۲۰۰ میلی‌لیتر</td>
+              <td>۶٬۰۰۰٬۰۰۰</td>
+              <td><span class="badge badge-ok">عادی</span></td>
+            </tr>
+            <tr class="row-urgent">
+              <td>INV-003</td>
+              <td>ماسک بوتاکس و پلکس ترمیم موی دکلره</td>
+              <td>احیا و صافی مو</td>
+              <td>۵۵۰ گرم</td>
+              <td>۴۵۰ گرم</td>
+              <td><strong>۱۰۰ گرم</strong></td>
+              <td>۱۵۰ گرم</td>
+              <td>۳٬۶۰۰٬۰۰۰</td>
+              <td><span class="badge badge-urgent">نیاز به شارژ فوری</span></td>
+            </tr>
+            <tr class="row-urgent">
+              <td>INV-004</td>
+              <td>سرم هیالورونیک اسید و آبرسان تخصصی</td>
+              <td>فشیال و مراقبت پوست</td>
+              <td>۴۲۰ میلی‌لیتر</td>
+              <td>۳۴۰ میلی‌لیتر</td>
+              <td><strong>۸۰ میلی‌لیتر</strong></td>
+              <td>۱۰۰ میلی‌لیتر</td>
+              <td>۲٬۷۲۰٬۰۰۰</td>
+              <td><span class="badge badge-urgent">نیاز به شارژ فوری</span></td>
+            </tr>
+            <tr>
+              <td>INV-005</td>
+              <td>ویال جوان‌ساز و تغذیه عمقی VIP</td>
+              <td>فشیال و مراقبت پوست</td>
+              <td>۴۵ عدد</td>
+              <td>۲۵ عدد</td>
+              <td>۲۰ عدد</td>
+              <td>۱۰ عدد</td>
+              <td>۲٬۵۰۰٬۰۰۰</td>
+              <td><span class="badge badge-ok">عادی</span></td>
+            </tr>
+            <tr>
+              <td>INV-006</td>
+              <td>ژل لایه‌بردار و ماسک هیدروژلی پاکسازی</td>
+              <td>فشیال و مراقبت پوست</td>
+              <td>۳۵ بسته</td>
+              <td>۲۰ بسته</td>
+              <td>۱۵ بسته</td>
+              <td>۸ بسته</td>
+              <td>۱٬۰۰۰٬۰۰۰</td>
+              <td><span class="badge badge-ok">عادی</span></td>
+            </tr>
+            <tr>
+              <td>INV-007</td>
+              <td>پک استریل یک‌بارمصرف و کیت آنالیز</td>
+              <td>مشاوره و پکیج ترکیبی</td>
+              <td>۳۰ بسته</td>
+              <td>۱۵ بسته</td>
+              <td>۱۵ بسته</td>
+              <td>۱۰ بسته</td>
+              <td>۱۵۰٬۰۰۰</td>
+              <td><span class="badge badge-ok">عادی</span></td>
+            </tr>
+            <tr class="row-total">
+              <td colspan="7">جمع کل ارزش ریالی مصرف مواد در دوره مهر ۱۴۰۵</td>
+              <td>۲۶٬۴۷۰٬۰۰۰ تومان</td>
+              <td>۳ قلم بحرانی</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Line Summary Audit Table -->
+    <section class="table-section" aria-label="تراز تفکیکی لاین‌های خدماتی">
+      <div class="section-title">تراز تفکیکی درآمد، هزینه، نوبت‌ها و بهره‌وری به تفکیک لاین</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>لاین خدمت</th>
+              <th>کل نوبت‌ها</th>
+              <th>انجام‌شده</th>
+              <th>لغو با اطلاع</th>
+              <th>عدم حضور</th>
+              <th>درآمد ناخالص (تومان)</th>
+              <th>هزینه مواد (تومان)</th>
+              <th>پورسانت (تومان)</th>
+              <th>سود خالص (تومان)</th>
+              <th>حاشیه سود</th>
+              <th>ساعت صندلی</th>
+              <th>سود ساعتی (تومان)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>احیا و صافی مو</td>
+              <td>۱۸</td>
+              <td>۱۳</td>
+              <td>۲</td>
+              <td>۳ (۱۶٫۶۷٪)</td>
+              <td>۶۴٬۱۰۰٬۰۰۰</td>
+              <td>۱۷٬۱۰۰٬۰۰۰</td>
+              <td>۲۲٬۴۳۵٬۰۰۰</td>
+              <td>۲۴٬۵۶۵٬۰۰۰</td>
+              <td>۳۸٫۳۲٪</td>
+              <td>۵۵٫۰</td>
+              <td>۴۴۶٬۶۳۶</td>
+            </tr>
+            <tr>
+              <td>فشیال و مراقبت پوست</td>
+              <td>۱۷</td>
+              <td>۱۲</td>
+              <td>۲</td>
+              <td>۳ (۱۷٫۶۵٪)</td>
+              <td>۳۱٬۲۰۰٬۰۰۰</td>
+              <td>۵٬۰۲۰٬۰۰۰</td>
+              <td>۹٬۳۶۰٬۰۰۰</td>
+              <td>۱۶٬۸۲۰٬۰۰۰</td>
+              <td>۵۳٫۹۱٪</td>
+              <td>۱۵٫۵</td>
+              <td><strong>۱٬۰۸۵٬۱۶۱</strong></td>
+            </tr>
+            <tr>
+              <td>مشاوره و پکیج ترکیبی</td>
+              <td>۵</td>
+              <td>۵</td>
+              <td>۰</td>
+              <td>۰ (۰٪)</td>
+              <td>۱۹٬۵۰۰٬۰۰۰</td>
+              <td>۴٬۳۵۰٬۰۰۰</td>
+              <td>۶٬۰۶۰٬۰۰۰</td>
+              <td>۹٬۰۹۰٬۰۰۰</td>
+              <td>۴۶٫۶۲٪</td>
+              <td>۱۲٫۵</td>
+              <td>۷۲۷٬۲۰۰</td>
+            </tr>
+            <tr class="row-total">
+              <td>جمع کل کلینیک</td>
+              <td>۴۰</td>
+              <td>۳۰</td>
+              <td>۴</td>
+              <td>۶ (۱۵٫۰۰٪)</td>
+              <td>۱۱۴٬۸۰۰٬۰۰۰</td>
+              <td>۲۶٬۴۷۰٬۰۰۰</td>
+              <td>۳۷٬۸۵۵٬۰۰۰</td>
+              <td>۵۰٬۴۷۵٬۰۰۰</td>
+              <td>۴۳٫۹۷٪</td>
+              <td>۸۳٫۰</td>
+              <td>۶۰۸٬۱۳۳</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer">
+      مرکز تخصصی پوست، مو و احیا سولار — گزارش حسابرسی داخلی مبتنی بر داده‌های خام مهر ۱۴۰۵ (تولید و راستی‌آزمایی‌شده ۱۰۰٪ آفلاین)
+    </footer>
+  </div>
+</body>
+</html>

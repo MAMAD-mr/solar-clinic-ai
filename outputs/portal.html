@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل مدیریت و پیشخوان یکپارچه | مرکز تخصصی سولار</title>
+  <meta name="description" content="پیشخوان مدیریت کلینیک تخصصی پوست، مو و احیا سولار؛ دسترسی سریع به ماژول‌ها، کارتابل زنده ترمز ایمنی و پایش لحظه‌ای نوبت‌ها و انبار بحرانی." />
+  <style>
+    :root {
+      --bg-primary: #0F0E0D;
+      --bg-secondary: #141210;
+      --card-bg: #181614;
+      --card-elevated: #211E1B;
+      --gold: #D4AF37;
+      --gold-light: #E8CF7A;
+      --gold-dim: rgba(212, 175, 55, 0.24);
+      --gold-border: rgba(212, 175, 55, 0.48);
+      --gold-glow: rgba(212, 175, 55, 0.14);
+      --text-primary: #F7F3EB;
+      --text-secondary: #BDB5A7;
+      --text-muted: #8C8478;
+      --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.46);
+      --ok: #6FBF8E;
+      --ok-bg: rgba(111, 191, 142, 0.12);
+      --ok-border: rgba(111, 191, 142, 0.4);
+      --danger: #E06C5A;
+      --danger-bg: rgba(224, 108, 90, 0.13);
+      --danger-border: rgba(224, 108, 90, 0.42);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.45);
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      --font-sans: Vazirmatn, 'IRANSans', 'Sahel', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.76;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 86% 6%, rgba(212, 175, 55, 0.09), transparent 36%),
+        radial-gradient(circle at 12% 48%, rgba(212, 175, 55, 0.05), transparent 40%),
+        radial-gradient(circle at 75% 88%, rgba(212, 175, 55, 0.06), transparent 38%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ================= SHARED HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 14, 13, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px 20px;
+      min-height: 76px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .brand-logo-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-dim);
+      background: linear-gradient(145deg, #211D18, #12100E);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .logo-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.25), #141210 75%);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.35;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      opacity: 0.9;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .nav-pill {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: color var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--gold-dim);
+      background: rgba(212, 175, 55, 0.06);
+    }
+
+    .nav-pill.active {
+      color: var(--gold);
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.14);
+      border-color: var(--gold-border);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.14);
+    }
+
+    /* ================= INTRO ================= */
+    .portal-intro {
+      padding: 38px 0 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-dim);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .intro-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .intro-top h1 {
+      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .intro-top h1 .gold-accent {
+      color: var(--gold);
+    }
+
+    .intro-desc {
+      max-width: 760px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .intro-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-pill {
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid var(--gold-dim);
+      color: var(--text-primary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .meta-pill strong {
+      color: var(--gold);
+    }
+
+    /* ================= SECTION HEADERS ================= */
+    .portal-section {
+      padding: 20px 0 26px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 19px;
+      border-radius: 4px;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    .section-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= LIVE STATUS SUMMARY GRID ================= */
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .status-card {
+      background: var(--card-bg);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .status-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.7;
+    }
+
+    .status-card.is-danger-card::after {
+      background: linear-gradient(90deg, transparent, var(--danger), transparent);
+    }
+
+    .status-card.is-amber-card::after {
+      background: linear-gradient(90deg, transparent, var(--amber), transparent);
+    }
+
+    .status-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-kicker {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .status-big-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.3;
+      color: var(--gold);
+    }
+
+    .status-big-num.ok-color { color: var(--ok); }
+    .status-big-num.danger-color { color: var(--danger); }
+    .status-big-num.amber-color { color: var(--amber); }
+
+    .status-big-unit {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .status-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .pill-ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+    }
+
+    .pill-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .pill-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .mini-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mini-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mini-list li.inv-alert-item {
+      border-color: rgba(224, 108, 90, 0.28);
+      background: rgba(224, 108, 90, 0.06);
+    }
+
+    .inv-code {
+      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--danger);
+      background: rgba(224, 108, 90, 0.14);
+      border: 1px solid var(--danger-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      direction: ltr;
+      flex-shrink: 0;
+    }
+
+    .inv-name {
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.8rem;
+      flex: 1;
+    }
+
+    .inv-qty {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .status-footer-row {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .status-footer-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      transition: color var(--transition);
+    }
+
+    .status-card > .status-footer-link {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .status-footer-link:hover {
+      color: var(--gold);
+    }
+
+    .demo-sync-note {
+      font-size: 0.76rem;
+      color: var(--ok);
+      margin-top: 4px;
+    }
+
+    .case-study-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #D4AF37 0%, #F1DA89 50%, #B89124 100%);
+      color: #12100E;
+      font-weight: 800;
+      font-size: 0.83rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.24);
+      transition: transform var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+
+    .case-study-pill-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.36);
+    }
+
+    /* ================= 6 MODULE QUICK-ACCESS CARDS ================= */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .module-card {
+      background: linear-gradient(155deg, #1B1815, #141210);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
+      cursor: pointer;
+    }
+
+    .module-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      background: linear-gradient(155deg, #231F1A, #181614);
+      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.16);
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .module-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .module-tag {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      color: var(--gold-light);
+    }
+
+    .module-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .module-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .module-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--gold);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .module-file {
+      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    /* ================= SAFETY BRAKE INBOX (approvals/) ================= */
+    .approvals-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      background: var(--card-bg);
+      border: 1px solid var(--amber-border);
+    }
+
+    .approvals-toolbar-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .approvals-toolbar-info strong {
+      color: var(--amber);
+    }
+
+    .approvals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .approval-card {
+      background: var(--card-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: border-color var(--transition);
+    }
+
+    .approval-card.state-approved {
+      border-color: var(--ok-border);
+    }
+
+    .approval-card.state-revision {
+      border-color: var(--danger-border);
+    }
+
+    .approval-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .approval-file {
+      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--gold-light);
+      direction: ltr;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    .approval-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+
+    .status-badge-lg {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-pending {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .badge-approved {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+    }
+
+    .badge-revision {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+    }
+
+    .approval-reason {
+      background: var(--amber-bg);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    .approval-reason strong {
+      color: var(--amber);
+    }
+
+    .approval-content-box {
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      line-height: 1.82;
+      max-height: 350px;
+      overflow-y: auto;
+    }
+
+    .approval-content-box h4 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin: 10px 0 6px;
+    }
+
+    .approval-content-box h4:first-child {
+      margin-top: 0;
+    }
+
+    .approval-content-box p {
+      margin-bottom: 8px;
+    }
+
+    .approval-content-box ul,
+    .approval-content-box ol {
+      padding-right: 18px;
+      margin-bottom: 8px;
+    }
+
+    .approval-content-box li {
+      margin-bottom: 5px;
+    }
+
+    .approval-content-box strong {
+      color: var(--text-primary);
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 10px;
+      font-size: 0.78rem;
+    }
+
+    .mini-table th,
+    .mini-table td {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 6px 8px;
+      text-align: right;
+    }
+
+    .mini-table th {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .fact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin: 8px 0 10px;
+    }
+
+    .fact-chip {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.77rem;
+    }
+
+    .fact-chip strong {
+      color: var(--gold-light);
+    }
+
+    .expert-note-input {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .expert-note-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .approval-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+    }
+
+    .btn-approve {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .btn-approve:hover {
+      background: rgba(111, 191, 142, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .btn-revise {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .btn-revise:hover {
+      background: rgba(224, 108, 90, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .btn-reset-card {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--text-secondary);
+    }
+
+    .btn-reset-card:hover {
+      border-color: var(--gold-dim);
+      color: var(--text-primary);
+    }
+
+    .decision-log {
+      display: none;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      line-height: 1.65;
+    }
+
+    .decision-log.visible {
+      display: block;
+    }
+
+    .decision-log.approved {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: #DDF5E6;
+    }
+
+    .decision-log.revision {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #FADAD5;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      margin-top: 34px;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      padding: 30px 0 40px;
+      background: #0B0A09;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      max-width: 580px;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1150px) {
+      .modules-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .status-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .approvals-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .modules-grid,
+      .status-grid {
+        grid-template-columns: 1fr;
+      }
+      .fact-grid {
+        grid-template-columns: 1fr;
+      }
+      .container {
+        padding: 0 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SHARED HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="صفحه اصلی کلینیک تخصصی سولار">
+        <div class="brand-logo-wrap">
+          <img
+            src="../assets/logo.png"
+            alt="لوگوی مرکز تخصصی پوست، مو و احیا سولار"
+            onerror="handleLogoError(this)"
+          />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">مرکز تخصصی پوست، مو و احیا سولار</span>
+          <span class="brand-sub">Solar Beauty &amp; Hair Clinic • تهران</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="منوی اصلی صفحات">
+        <a href="index.html" class="nav-pill">صفحه اصلی</a>
+        <a href="booking.html" class="nav-pill">نوبت‌دهی زنده</a>
+        <a href="clinic-report.html" class="nav-pill">داشبورد مالی</a>
+        <a href="competitors.html" class="nav-pill">تحلیل رقبا</a>
+        <a href="portal.html" class="nav-pill active" aria-current="page">پنل مدیریت</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= PORTAL INTRO ================= -->
+    <section class="portal-intro">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span>پیشخوان یکپارچه دمو و مدیریت کلینیک تخصصی سولار</span>
+        </div>
+
+        <div class="intro-top">
+          <div>
+            <h1>پنل مدیریت، <span class="gold-accent">ترمز ایمنی AI</span> و دسترسی به کل پروژه</h1>
+            <p class="intro-desc">
+              این پیشخوان برای ارائه کامل معماری پروژه سولار به مدیر کلینیک و ارزیاب فنی طراحی شده است: دسترسی یک‌کلیکی به هر ۶ خروجی، پایش زنده ظرفیت نوبت‌های هفته آینده، هشدار ۳ قلم بحرانی انبار و تست تعاملی کارتابل تأیید انسانی در پوشه <code dir="ltr" style="display:inline-block;color:var(--gold-light);">approvals/</code>.
+            </p>
+          </div>
+          <div class="intro-badges">
+            <a href="case-study.html" class="case-study-pill-btn">
+              <span>سند ارائه و کیس‌استادی پروژه</span>
+              <span>←</span>
+            </a>
+            <span class="meta-pill">حالت اجرا: <strong>۱۰۰٪ آفلاین (بدون CDN)</strong></span>
+            <span class="meta-pill">منبع تعرفه: <strong>۱۵ خدمت <span dir="ltr" style="display:inline-block;">offers.csv</span></strong></span>
+            <span class="meta-pill">شرط قفل صندلی: <strong>بیعانه ۳۰٪ تا ۵۰٪</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 1. QUICK-ACCESS MODULES BAR ================= -->
+    <section class="portal-section" aria-label="دسترسی سریع به ماژول‌های کلینیک">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">نوار دسترسی سریع به تمام ماژول‌های کلینیک</h2>
+          <span class="section-note">تمامی کارت‌ها مستقیماً به صفحات عملیاتی پروژه متصل هستند</span>
+        </div>
+
+        <div class="modules-grid">
+          <a href="index.html" class="module-card">
+            <div class="module-top">
+              <div class="module-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </div>
+              <span class="module-tag">وب‌سایت اصلی</span>
+            </div>
+            <h3 class="module-title">سایت مشتریان و تخمینگر هوشمند</h3>
+            <p class="module-desc">
+              معرفی ۳ لاین تخصصی، برآورد لحظه‌ای هزینه و ساعت صندلی از <span dir="ltr" style="display:inline-block;color:var(--gold-light);">offers.csv</span> و ساخت لینک پیام تلگرام.
+            </p>
+            <div class="module-cta">
+              <span class="module-file">index.html</span>
+              <span>ورود به ماژول ←</span>
+            </div>
+          </a>
+
+          <a href="booking.html" class="module-card">
+            <div class="module-top">
+              <div class="module-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <span class="module-tag">تقویم زنده</span>
+            </div>
+            <h3 class="module-title">نوبت‌دهی زنده و راهنمای مراقبت‌ها</h3>
+            <p class="module-desc">
+              فیلتر روز و لاین بر اساس <span dir="ltr" style="display:inline-block;color:var(--gold-light);">availability.json</span>، ثبت آزمایشی در مرورگر و آکاردئون ۶ پرسش علمی مراقبت‌ها.
+            </p>
+            <div class="module-cta">
+              <span class="module-file">booking.html</span>
+              <span>ورود به ماژول ←</span>
+            </div>
+          </a>
+
+          <a href="clinic-report.html" class="module-card">
+            <div class="module-top">
+              <div class="module-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <span class="module-tag">حسابرسی مالی</span>
+            </div>
+            <h3 class="module-title">داشبورد حسابرسی مالی و انبار</h3>
+            <p class="module-desc">
+              تحلیل درآمد ناخالص در برابر سود خالص، سود هر ساعت صندلی، خسارت No-Show و هشدار انبار.
+            </p>
+            <div class="module-cta">
+              <span class="module-file">clinic-report.html</span>
+              <span>ورود به ماژول ←</span>
+            </div>
+          </a>
+
+          <a href="competitors.html" class="module-card">
+            <div class="module-top">
+              <div class="module-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <span class="module-tag">تحقیق بازار</span>
+            </div>
+            <h3 class="module-title">تحلیل ۳ رقیب واقعی تهران</h3>
+            <p class="module-desc">
+              کالبدشکافی درونی کلینیک سولار و کارت مقایسه مزیت رقابتی با ۳ کلینیک فعال تهران.
+            </p>
+            <div class="module-cta">
+              <span class="module-file">competitors.html</span>
+              <span>ورود به ماژول ←</span>
+            </div>
+          </a>
+
+          <a href="pish-factor.html" target="_blank" rel="noopener noreferrer" class="module-card">
+            <div class="module-top">
+              <div class="module-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <span class="module-tag">چاپ A4 (تب جدید)</span>
+            </div>
+            <h3 class="module-title">پیش‌فاکتور رسمی پکیج عروس</h3>
+            <p class="module-desc">
+              نسخه چاپی تک‌صفحه‌ای A4 پیش‌فاکتور شماره SLR-1405-0803؛ بازشدن مستقیم در تب جدید مرورگر.
+            </p>
+            <div class="module-cta">
+              <span class="module-file">pish-factor.html ↗</span>
+              <span>باز کردن در تب جدید ←</span>
+            </div>
+          </a>
+
+          <a href="case-study.html" class="module-card" style="border-color:var(--gold-border);">
+            <div class="module-top">
+              <div class="module-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <span class="module-tag">ارائه نهایی</span>
+            </div>
+            <h3 class="module-title">سند ارائه و کیس‌استادی پروژه</h3>
+            <p class="module-desc">
+              خلاصه اجرایی برای مدیر کلینیک، معماری مهندسی AI، دسترسی به ۶ خروجی و نقشه فاز ۲ (n8n Ready).
+            </p>
+            <div class="module-cta">
+              <span class="module-file">case-study.html</span>
+              <span>مشاهده کیس‌استادی ←</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. LIVE STATUS SUMMARY ================= -->
+    <section class="portal-section" aria-label="نمای خلاصه وضعیت زنده کلینیک">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">نمای خلاصه وضعیت زنده (نوبت‌های هفته، انبار بحرانی و کارتابل ایمنی)</h2>
+          <span class="section-note">داده‌های همگام با availability.json، گزارش مالی و پوشه approvals/</span>
+        </div>
+
+        <div class="status-grid">
+          <!-- Card A: Availability Summary -->
+          <article class="status-card">
+            <div class="status-top">
+              <div>
+                <div class="status-kicker">ظرفیت هفته آینده (شنبه ۵ تا جمعه ۱۱ آبان ۱۴۰۵)</div>
+                <div class="status-big-num ok-color" id="portal-avail-num">۱۴ <span class="status-big-unit">اسلات خالی از ۲۴</span></div>
+                <div class="demo-sync-note" id="portal-demo-sync-note" style="display:none;"></div>
+              </div>
+              <span class="status-pill pill-ok" id="portal-avail-pct">۵۸٪ آزاد</span>
+            </div>
+
+            <ul class="mini-list" id="portal-line-breakdown"></ul>
+
+            <div class="status-footer-row">
+              <a href="booking.html" class="status-footer-link">
+                <span>مدیریت نوبت‌ها در تقویم زنده ←</span>
+              </a>
+              <button type="button" class="btn-action btn-reset-card" id="portal-reset-demo-btn" style="display:none;padding:5px 12px;font-size:0.76rem;">
+                بازنشانی دمو
+              </button>
+            </div>
+          </article>
+
+          <!-- Card B: 3 Critical Inventory Items -->
+          <article class="status-card is-danger-card">
+            <div class="status-top">
+              <div>
+                <div class="status-kicker">پایش موجودی مواد مصرفی کلینیک</div>
+                <div class="status-big-num danger-color">۳ قلم <span class="status-big-unit">در وضعیت بحرانی</span></div>
+              </div>
+              <span class="status-pill pill-danger">نیاز به شارژ فوری</span>
+            </div>
+
+            <ul class="mini-list" aria-label="۳ قلم بحرانی انبار">
+              <li class="inv-alert-item">
+                <span class="inv-code">INV-001</span>
+                <span class="inv-name">مواد کراتین برزیلی اصل</span>
+                <span class="inv-qty">مانده ۱۵۰ گرم / کف ۲۵۰</span>
+              </li>
+              <li class="inv-alert-item">
+                <span class="inv-code">INV-003</span>
+                <span class="inv-name">ماسک بوتاکس و پلکس دکلره</span>
+                <span class="inv-qty">مانده ۱۰۰ گرم / کف ۱۵۰</span>
+              </li>
+              <li class="inv-alert-item">
+                <span class="inv-code">INV-004</span>
+                <span class="inv-name">سرم هیالورونیک اسید آبرسان</span>
+                <span class="inv-qty">مانده ۸۰ میل / کف ۱۰۰</span>
+              </li>
+            </ul>
+
+            <a href="clinic-report.html" class="status-footer-link">
+              <span>مشاهده جدول کامل انبار در داشبورد مالی</span>
+              <span>←</span>
+            </a>
+          </article>
+
+          <!-- Card C: Safety Brake Live Counter -->
+          <article class="status-card is-amber-card">
+            <div class="status-top">
+              <div>
+                <div class="status-kicker">صندوق ترمز ایمنی انسانی (approvals/)</div>
+                <div class="status-big-num amber-color" id="portal-pending-count">۲ پرونده <span class="status-big-unit">در انتظار تأیید</span></div>
+              </div>
+              <span class="status-pill pill-amber" id="portal-pending-pill">توقف پیش از ارسال</span>
+            </div>
+
+            <ul class="mini-list" id="portal-approvals-summary"></ul>
+
+            <a href="#safety-inbox" class="status-footer-link">
+              <span>بررسی و شبیه‌سازی تأیید در کارتابل پایین</span>
+              <span>↓</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. LIVE SAFETY BRAKE INBOX (approvals/) ================= -->
+    <section class="portal-section" id="safety-inbox" aria-label="کارتابل زنده ترمز ایمنی">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">کارتابل زنده ترمز ایمنی (<span dir="ltr" style="display:inline-block;color:var(--gold-light);">approvals/</span>) — پیش‌نویس‌های واقعی</h2>
+          <span class="section-note">تست تعاملی مکانیزم Human-in-the-Loop پیش از ارسال پیام یا پیش‌فاکتور به مشتری</span>
+        </div>
+
+        <div class="approvals-toolbar">
+          <div class="approvals-toolbar-info">
+            <span>قانون عملیاتی سولار:</span>
+            <strong>پرونده‌های حساس (موی دکلره آسیب‌دیده / پکیج نیازمند تأیید) بدون کلیک کارشناس ارسال نمی‌شوند.</strong>
+          </div>
+          <button type="button" class="btn-action btn-reset-card" id="reset-all-approvals-btn">
+            بازنشانی کل کارتابل به حالت انتظار
+          </button>
+        </div>
+
+        <div class="approvals-grid">
+
+          <!-- CARD 1: telegram-keratin-bleached-hair.md -->
+          <article class="approval-card" id="card-bleached" data-draft-id="bleached">
+            <div class="approval-header">
+              <div>
+                <span class="approval-file">approvals/telegram-keratin-bleached-hair.md</span>
+                <h3 class="approval-title">پیش‌نویس پاسخ تلگرام — مشاوره کراتین موی دکلره و آسیب‌دیده (قد تا کمر)</h3>
+              </div>
+              <span class="status-badge-lg badge-pending" id="badge-bleached">[در انتظار تأیید کارشناس]</span>
+            </div>
+
+            <div class="approval-reason">
+              <strong>علت توقف پیش از ارسال:</strong> پرونده مشاوره‌ای حساس (موی دکلره و آسیب‌دیده) + عدم وجود فایل <code style="direction:ltr;display:inline-block;">data/offers.csv</code> در زمان پیش‌نویس اولیه برای درج برآورد اولیه قیمت.
+            </div>
+
+            <div class="approval-content-box">
+              <h4>متن پیشنهادی پاسخ به مشتری</h4>
+              <p>سلام و وقت بخیر خدمت شما همراه گرامی کلینیک تخصصی سولار 🌸</p>
+              <p>بابت پیام و اعتماد شما سپاسگزاریم. در خصوص درخواست شما برای کراتین موی دکلره‌شده و آسیب‌دیده با قد تا کمر، لازم است دو نکته مهم را با شفافیت کامل خدمت شما عرض کنیم:</p>
+              <ol>
+                <li>
+                  <strong>در خصوص تضمین صافی ۱۰۰ درصدی:</strong> در کلینیک سولار، سلامت ساقه مو اولویت نخست ماست. از آنجا که موهای دکلره و آسیب‌دیده ساختار حساس‌تری دارند، متأسفانه <strong>امکان ارائه تضمین «۱۰۰٪ صافی بدون آسیب» وجود ندارد</strong> و ارائه چنین وعده‌ای از نظر حرفه‌ای صحیح نیست. میزان صافی و نوع متریال مناسب (احیا محور، پروتئین‌تراپی، بوتاکس مو یا کراتین تخصصی متناسب با جنس مو) تنها پس از بررسی سلامت ساقه و انجام تست کشسانی در معاینه حضوری مشخص می‌شود.
+                </li>
+                <li>
+                  <strong>در خصوص قیمت خدمات:</strong> هزینه خدمات احیا و صافی مو به قد، حجم و میزان آسیب‌دیدگی مو بستگی دارد؛ بنابراین پیش از معاینه حضوری امکان اعلام «قیمت قطعی» وجود ندارد.
+                  <ul>
+                    <li><strong>برآورد اولیه برای قد تا کمر:</strong> [نیازمند تکمیل توسط کارشناس پس از ارائه تعرفه یا فایل data/offers.csv]</li>
+                    <li>قیمت نهایی دقیقاً پس از ارزیابی حضوری و پیش از شروع کار به شما اعلام خواهد شد.</li>
+                  </ul>
+                </li>
+              </ol>
+              <h4>نحوه هماهنگی و رزرو نوبت</h4>
+              <p>
+                پیشنهاد می‌کنیم برای یک جلسه مشاوره و معاینه حضوری تشریف بیاورید تا بهترین و ایمن‌ترین روش برای موهای شما انتخاب شود. همچنین جهت اطلاع شما همراه گرامی، ثبت و قفل کردن نوبت نهایی منوط به پرداخت <strong>بیعانه ۳۰٪ تا ۵۰٪</strong> است.
+              </p>
+            </div>
+
+            <input
+              type="text"
+              class="expert-note-input"
+              id="note-bleached"
+              placeholder="یادداشت کارشناس (مثلاً: درج بازه ۴٬۲۰۰٬۰۰۰ تا ۶٬۸۰۰٬۰۰۰ برای HR-BLC-R پیش از ارسال)"
+            />
+
+            <div class="approval-actions">
+              <button type="button" class="btn-action btn-approve" data-action="approve" data-target="bleached">
+                ✓ تأیید کارشناس
+              </button>
+              <button type="button" class="btn-action btn-revise" data-action="revise" data-target="bleached">
+                ↺ بازگشت برای اصلاح
+              </button>
+              <button type="button" class="btn-action btn-reset-card" data-action="reset" data-target="bleached" style="display:none;">
+                بازگردانی به انتظار
+              </button>
+            </div>
+
+            <div class="decision-log" id="log-bleached" role="status"></div>
+          </article>
+
+          <!-- CARD 2: pish-factor-bridal-review.md -->
+          <article class="approval-card" id="card-bridal" data-draft-id="bridal">
+            <div class="approval-header">
+              <div>
+                <span class="approval-file">approvals/pish-factor-bridal-review.md</span>
+                <h3 class="approval-title">پیش‌نویس بررسی پیش‌فاکتور پکیج عروس (SLR-1405-0803)</h3>
+              </div>
+              <span class="status-badge-lg badge-pending" id="badge-bridal">[در انتظار تأیید کارشناس]</span>
+            </div>
+
+            <div class="approval-reason">
+              <strong>علت توقف و ثبت در صندوق تأیید:</strong> وجود خدمت <code style="direction:ltr;display:inline-block;">PK-BRD-02</code> با شرط <code style="direction:ltr;display:inline-block;">requires_approval = بله</code> در <code style="direction:ltr;display:inline-block;">data/offers.csv</code> و وابستگی قیمت نهایی احیای مو به وضعیت ساقه مو.
+            </div>
+
+            <div class="approval-content-box">
+              <div class="fact-grid">
+                <div class="fact-chip">مراجعه‌کننده: <strong>خانم نیلوفر رادمنش (۰۹۱۲-۴۸۵۹۱۲۰)</strong></div>
+                <div class="fact-chip">تاریخ صدور: <strong>۱۴۰۵/۰۸/۰۳ (اعتبار ۷ روز کاری)</strong></div>
+                <div class="fact-chip">مبلغ قابل پرداخت: <strong>۸٬۸۳۵٬۰۰۰ تومان</strong></div>
+                <div class="fact-chip">بیعانه ۵۰٪ قفل صندلی: <strong>۴٬۴۱۷٬۵۰۰ تومان</strong></div>
+              </div>
+
+              <h4>خلاصه اقلام و محاسبات (محاسبه‌شده از data/offers.csv)</h4>
+              <table class="mini-table">
+                <thead>
+                  <tr>
+                    <th>کد خدمت</th>
+                    <th>شرح خدمت</th>
+                    <th>نوع تعرفه</th>
+                    <th>مبلغ پایه</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>PK-BRD-02</td>
+                    <td>پکیج تخصصی عروس (احیای مو + فشیال VIP)</td>
+                    <td>برآورد اولیه (۷٬۸۰۰٬۰۰۰ تا ۱۰٬۵۰۰٬۰۰۰)</td>
+                    <td>۸٬۸۰۰٬۰۰۰ تومان</td>
+                  </tr>
+                  <tr>
+                    <td>PK-CNS-01</td>
+                    <td>مشاوره تخصصی آنالیز پوست و مو</td>
+                    <td>ثابت</td>
+                    <td>۵۰۰٬۰۰۰ تومان</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>جمع کل:</strong> ۹٬۳۰۰٬۰۰۰ تومان • <strong>تخفیف عروس (۵٪):</strong> ۴۶۵٬۰۰۰ تومان • <strong>نهایی:</strong> ۸٬۸۳۵٬۰۰۰ تومان (۵۰٪ بیعانه: ۴٬۴۱۷٬۵۰۰ + ۵۰٪ مانده: ۴٬۴۱۷٬۵۰۰ تومان).
+              </p>
+
+              <h4>الزامات فنی و ترمز ایمنی پیش از ارسال</h4>
+              <ol>
+                <li><strong>الزام معاینه حضوری و تست کشسانی:</strong> بررسی ساقه مو توسط متخصص پیش از قطعی‌سازی مبلغ پکیج عروس.</li>
+                <li><strong>ممنوعیت وعده قطعی غیرواقعی:</strong> تأکید بر «برآورد اولیه» برای بازه ۷٬۸۰۰٬۰۰۰ تا ۱۰٬۵۰۰٬۰۰۰ تومان و پرهیز از وعده ۱۰۰٪ صافی.</li>
+                <li><strong>شرط قفل صندلی:</strong> ثبت قطعی نوبت صرفاً پس از دریافت بیعانه ۵۰٪ (۴٬۴۱۷٬۵۰۰ تومان).</li>
+              </ol>
+              <p style="margin-top:8px;">
+                <a href="pish-factor.html" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:700;text-decoration:underline;">
+                  مشاهده نسخه چاپی A4 این پیش‌فاکتور (pish-factor.html) در تب جدید ↗
+                </a>
+              </p>
+            </div>
+
+            <input
+              type="text"
+              class="expert-note-input"
+              id="note-bridal"
+              placeholder="یادداشت کارشناس (مثلاً: تست کشسانی انجام شود؛ بیعانه ۵۰٪ پس از معاینه ثبت گردد)"
+            />
+
+            <div class="approval-actions">
+              <button type="button" class="btn-action btn-approve" data-action="approve" data-target="bridal">
+                ✓ تأیید کارشناس
+              </button>
+              <button type="button" class="btn-action btn-revise" data-action="revise" data-target="bridal">
+                ↺ بازگشت برای اصلاح
+              </button>
+              <button type="button" class="btn-action btn-reset-card" data-action="reset" data-target="bridal" style="display:none;">
+                بازگردانی به انتظار
+              </button>
+            </div>
+
+            <div class="decision-log" id="log-bridal" role="status"></div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <div class="brand-logo-wrap">
+          <img
+            src="../assets/logo.png"
+            alt="لوگوی کلینیک سولار"
+            onerror="handleLogoError(this)"
+          />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">مرکز تخصصی پوست، مو و احیا سولار</span>
+          <span class="brand-sub">تهران • پیشخوان یکپارچه مدیریت و دمو</span>
+        </div>
+      </div>
+      <p class="footer-note">
+        تمامی داده‌های این پیشخوان از فایل‌های واقعی پروژه (<code style="color:var(--gold-light);direction:ltr;display:inline-block;">data/availability.json</code>، <code style="color:var(--gold-light);direction:ltr;display:inline-block;">approvals/</code> و گزارش حسابرسی مالی) همگام‌سازی شده‌اند.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. LOGO FALLBACK & HELPERS
+    // =========================================================================
+    function handleLogoError(imgEl) {
+      const wrap = imgEl.parentElement;
+      if (!wrap) return;
+      wrap.innerHTML = '<div class="logo-fallback" aria-label="سولار">S</div>';
+    }
+
+    const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    function toPersianDigits(value) {
+      return String(value).replace(/\d/g, d => PERSIAN_DIGITS[Number(d)]);
+    }
+
+    // =========================================================================
+    // 2. EMBEDDED AVAILABILITY SUMMARY (SYNCED WITH data/availability.json)
+    // =========================================================================
+    const AVAILABILITY_DATA = {
+      period_label: "شنبه ۵ آبان ۱۴۰۵ تا جمعه ۱۱ آبان ۱۴۰۵",
+      slots: [
+        { slot_id: "SLR-0805-1000", line: "احیا و صافی مو", status: "booked" },
+        { slot_id: "SLR-0805-1230", line: "فشیال و مراقبت پوست", status: "available" },
+        { slot_id: "SLR-0805-1530", line: "احیا و صافی مو", status: "available" },
+        { slot_id: "SLR-0805-1800", line: "مشاوره و پکیج ترکیبی", status: "booked" },
+        { slot_id: "SLR-0806-1000", line: "فشیال و مراقبت پوست", status: "booked" },
+        { slot_id: "SLR-0806-1230", line: "احیا و صافی مو", status: "available" },
+        { slot_id: "SLR-0806-1530", line: "مشاوره و پکیج ترکیبی", status: "available" },
+        { slot_id: "SLR-0806-1800", line: "فشیال و مراقبت پوست", status: "available" },
+        { slot_id: "SLR-0807-1000", line: "احیا و صافی مو", status: "available" },
+        { slot_id: "SLR-0807-1230", line: "مشاوره و پکیج ترکیبی", status: "booked" },
+        { slot_id: "SLR-0807-1530", line: "فشیال و مراقبت پوست", status: "booked" },
+        { slot_id: "SLR-0807-1800", line: "احیا و صافی مو", status: "available" },
+        { slot_id: "SLR-0808-1000", line: "فشیال و مراقبت پوست", status: "available" },
+        { slot_id: "SLR-0808-1230", line: "احیا و صافی مو", status: "booked" },
+        { slot_id: "SLR-0808-1530", line: "فشیال و مراقبت پوست", status: "available" },
+        { slot_id: "SLR-0808-1800", line: "مشاوره و پکیج ترکیبی", status: "available" },
+        { slot_id: "SLR-0809-1000", line: "احیا و صافی مو", status: "available" },
+        { slot_id: "SLR-0809-1230", line: "فشیال و مراقبت پوست", status: "booked" },
+        { slot_id: "SLR-0809-1530", line: "احیا و صافی مو", status: "booked" },
+        { slot_id: "SLR-0809-1800", line: "فشیال و مراقبت پوست", status: "available" },
+        { slot_id: "SLR-0810-1000", line: "مشاوره و پکیج ترکیبی", status: "available" },
+        { slot_id: "SLR-0810-1230", line: "احیا و صافی مو", status: "booked" },
+        { slot_id: "SLR-0810-1530", line: "فشیال و مراقبت پوست", status: "booked" },
+        { slot_id: "SLR-0810-1800", line: "احیا و صافی مو", status: "available" }
+      ]
+    };
+
+    const DEMO_STORAGE_KEY = 'solar_demo_booked_slots';
+
+    function loadDemoBookedIds() {
+      try {
+        const raw = localStorage.getItem(DEMO_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed.filter(id => typeof id === 'string') : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function clearDemoBookedIds() {
+      try {
+        localStorage.removeItem(DEMO_STORAGE_KEY);
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function renderAvailabilitySummary() {
+      const demoIds = new Set(loadDemoBookedIds());
+      const effectiveSlots = AVAILABILITY_DATA.slots.map(s => {
+        const isDemoBooked = s.status === 'available' && demoIds.has(s.slot_id);
+        return {
+          ...s,
+          effectiveStatus: isDemoBooked ? 'booked' : s.status,
+          demoBooked: isDemoBooked
+        };
+      });
+
+      const total = effectiveSlots.length;
+      const available = effectiveSlots.filter(s => s.effectiveStatus === 'available').length;
+      const demoBookedCount = effectiveSlots.filter(s => s.demoBooked).length;
+      const pct = Math.round((available / total) * 100);
+
+      const availNumEl = document.getElementById('portal-avail-num');
+      availNumEl.replaceChildren();
+      availNumEl.appendChild(document.createTextNode(`${toPersianDigits(available)} `));
+      const unitSpan = document.createElement('span');
+      unitSpan.className = 'status-big-unit';
+      unitSpan.textContent = `اسلات خالی از ${toPersianDigits(total)}`;
+      availNumEl.appendChild(unitSpan);
+
+      document.getElementById('portal-avail-pct').textContent = `${toPersianDigits(pct)}٪ آزاد`;
+
+      const demoNoteEl = document.getElementById('portal-demo-sync-note');
+      const resetDemoBtn = document.getElementById('portal-reset-demo-btn');
+      if (demoBookedCount > 0) {
+        demoNoteEl.textContent = `همگام با تقویم: ${toPersianDigits(demoBookedCount)} رزرو آزمایشی در مرورگر`;
+        demoNoteEl.style.display = 'block';
+        resetDemoBtn.style.display = 'inline-flex';
+      } else {
+        demoNoteEl.textContent = '';
+        demoNoteEl.style.display = 'none';
+        resetDemoBtn.style.display = 'none';
+      }
+
+      const lines = ['احیا و صافی مو', 'فشیال و مراقبت پوست', 'مشاوره و پکیج ترکیبی'];
+      const breakdownEl = document.getElementById('portal-line-breakdown');
+      breakdownEl.innerHTML = lines.map(line => {
+        const lineSlots = effectiveSlots.filter(s => s.line === line);
+        const lineAvail = lineSlots.filter(s => s.effectiveStatus === 'available').length;
+        return `
+          <li>
+            <span style="color:var(--text-primary);font-weight:600;">${line}</span>
+            <span style="color:var(--gold-light);font-weight:700;">${toPersianDigits(lineAvail)} خالی از ${toPersianDigits(lineSlots.length)}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 3. SAFETY BRAKE INTERACTIVE WORKFLOW (approvals/)
+    // =========================================================================
+    const draftsState = {
+      bleached: {
+        title: 'پاسخ تلگرام موی دکلره و آسیب‌دیده',
+        status: 'pending', // 'pending' | 'approved' | 'revision'
+        note: '',
+        updatedAt: ''
+      },
+      bridal: {
+        title: 'بررسی پیش‌فاکتور عروس (SLR-1405-0803)',
+        status: 'pending',
+        note: '',
+        updatedAt: ''
+      }
+    };
+
+    function renderApprovalsUI() {
+      let pendingCount = 0;
+
+      Object.keys(draftsState).forEach(key => {
+        const item = draftsState[key];
+        const card = document.getElementById(`card-${key}`);
+        const badge = document.getElementById(`badge-${key}`);
+        const log = document.getElementById(`log-${key}`);
+        const resetBtn = card.querySelector('[data-action="reset"]');
+
+        card.classList.remove('state-approved', 'state-revision');
+
+        if (item.status === 'pending') {
+          pendingCount += 1;
+          badge.className = 'status-badge-lg badge-pending';
+          badge.textContent = '[در انتظار تأیید کارشناس]';
+          log.className = 'decision-log';
+          log.replaceChildren();
+          resetBtn.style.display = 'none';
+        } else if (item.status === 'approved') {
+          card.classList.add('state-approved');
+          badge.className = 'status-badge-lg badge-approved';
+          badge.textContent = '[تأیید‌شده توسط کارشناس]';
+          log.className = 'decision-log visible approved';
+          log.replaceChildren();
+          const strongEl = document.createElement('strong');
+          strongEl.textContent = `تأیید کارشناس ثبت شد (${item.updatedAt}):`;
+          log.appendChild(strongEl);
+          log.appendChild(document.createTextNode(' این پیش‌نویس از ترمز ایمنی عبور کرد و مجاز به ارسال برای مراجعه‌کننده است.'));
+          if (item.note) {
+            log.appendChild(document.createElement('br'));
+            const noteSpan = document.createElement('span');
+            noteSpan.textContent = `یادداشت کارشناس: ${item.note}`;
+            log.appendChild(noteSpan);
+          }
+          resetBtn.style.display = 'inline-flex';
+        } else if (item.status === 'revision') {
+          card.classList.add('state-revision');
+          badge.className = 'status-badge-lg badge-revision';
+          badge.textContent = '[بازگشت برای اصلاح]';
+          log.className = 'decision-log visible revision';
+          const fallbackReason = key === 'bleached'
+            ? 'درج بازه برآورد اولیه قد تا کمر مطابق offers.csv پیش از ارسال نهایی.'
+            : 'تکمیل نتیجه تست کشسانی مو و هماهنگی مبلغ بیعانه ۵۰٪ با مشتری.';
+          log.replaceChildren();
+          const strongEl = document.createElement('strong');
+          strongEl.textContent = `بازگشت جهت بازبینی (${item.updatedAt}):`;
+          log.appendChild(strongEl);
+          log.appendChild(document.createTextNode(` ارسال متوقف شد. علت / دستور اصلاح: ${item.note || fallbackReason}`));
+          resetBtn.style.display = 'inline-flex';
+        }
+      });
+
+      const pendingCountEl = document.getElementById('portal-pending-count');
+      const pendingPillEl = document.getElementById('portal-pending-pill');
+      const summaryListEl = document.getElementById('portal-approvals-summary');
+
+      pendingCountEl.innerHTML = `${toPersianDigits(pendingCount)} پرونده <span class="status-big-unit">در انتظار تأیید</span>`;
+      if (pendingCount === 0) {
+        pendingPillEl.className = 'status-pill pill-ok';
+        pendingPillEl.textContent = 'کارتابل بررسی شد';
+      } else {
+        pendingPillEl.className = 'status-pill pill-amber';
+        pendingPillEl.textContent = 'توقف پیش از ارسال';
+      }
+
+      summaryListEl.innerHTML = Object.keys(draftsState).map(key => {
+        const item = draftsState[key];
+        let tag = 'در انتظار تأیید';
+        let color = 'var(--amber)';
+        if (item.status === 'approved') { tag = 'تأیید کارشناس'; color = 'var(--ok)'; }
+        if (item.status === 'revision') { tag = 'نیاز به اصلاح'; color = 'var(--danger)'; }
+        return `
+          <li>
+            <span style="color:var(--text-primary);font-weight:600;">${item.title}</span>
+            <span style="color:${color};font-weight:700;white-space:nowrap;">${tag}</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.approval-actions button[data-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.action;
+        const target = btn.dataset.target;
+        const noteInput = document.getElementById(`note-${target}`);
+        const nowTime = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+
+        if (action === 'approve') {
+          draftsState[target].status = 'approved';
+          draftsState[target].note = noteInput.value.trim();
+          draftsState[target].updatedAt = `ساعت ${nowTime}`;
+        } else if (action === 'revise') {
+          draftsState[target].status = 'revision';
+          draftsState[target].note = noteInput.value.trim();
+          draftsState[target].updatedAt = `ساعت ${nowTime}`;
+        } else if (action === 'reset') {
+          draftsState[target].status = 'pending';
+          draftsState[target].note = '';
+          draftsState[target].updatedAt = '';
+          noteInput.value = '';
+        }
+        renderApprovalsUI();
+      });
+    });
+
+    document.getElementById('reset-all-approvals-btn').addEventListener('click', () => {
+      Object.keys(draftsState).forEach(key => {
+        draftsState[key].status = 'pending';
+        draftsState[key].note = '';
+        draftsState[key].updatedAt = '';
+        const input = document.getElementById(`note-${key}`);
+        if (input) input.value = '';
+      });
+      renderApprovalsUI();
+    });
+
+    document.getElementById('portal-reset-demo-btn').addEventListener('click', () => {
+      clearDemoBookedIds();
+      renderAvailabilitySummary();
+    });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === DEMO_STORAGE_KEY) {
+        renderAvailabilitySummary();
+      }
+    });
+
+    window.addEventListener('pageshow', () => {
+      renderAvailabilitySummary();
+    });
+
+    // Boot
+    renderAvailabilitySummary();
+    renderApprovalsUI();
+  </script>
+</body>
+</html>
