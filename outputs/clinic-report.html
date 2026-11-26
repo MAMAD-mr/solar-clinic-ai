@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>داشبورد حسابرسی مالی و عملیاتی — مرکز تخصصی سولار</title>
+  <link rel="stylesheet" href="solar-theme.css" />
+  <script>
+    function handleLogoError(imgEl) {
+      const wrap = imgEl && imgEl.parentElement;
+      if (!wrap) return;
+      wrap.innerHTML = '<div class="logo-fallback" aria-label="سولار">S</div>';
+    }
+  </script>
   <style>
     :root {
       --bg-base: #0F0E0D;
@@ -34,10 +42,19 @@
     body {
       background-color: var(--bg-base);
       color: var(--text-primary);
-      font-family: 'Vazirmatn', 'IRANSans', 'Sahel', 'Segoe UI', Tahoma, Arial, sans-serif;
+      font-family: var(--font-sans);
       line-height: 1.7;
-      padding: 24px 20px 48px;
+      padding: 0;
       -webkit-font-smoothing: antialiased;
+    }
+
+    .site-header .container {
+      max-width: 1280px;
+      padding: 0 28px;
+    }
+
+    .report-body-wrap {
+      padding: 24px 20px 48px;
     }
 
     .container {
@@ -86,7 +103,7 @@
       display: block;
     }
 
-    .logo-fallback {
+    .header .logo-fallback {
       display: none;
       width: 100%;
       height: 100%;
@@ -502,6 +519,69 @@
   </style>
 </head>
 <body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="solar-scroll-progress"></div>
+  </div>
+
+  <!-- Unified Admin Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="portal.html" class="brand" aria-label="پنل مدیریت کلینیک تخصصی سولار">
+        <div class="brand-logo-wrap">
+          <img
+            src="../assets/logo.png"
+            alt="لوگوی مرکز تخصصی پوست، مو و احیا سولار"
+            onerror="handleLogoError(this)"
+          />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">مرکز تخصصی سولار</span>
+          <span class="brand-sub">بخش مدیریت • داشبورد حسابرسی مالی</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="منوی یکدست بخش مدیریت">
+        <a href="portal.html" class="nav-link">پنل مدیریت</a>
+        <a href="clinic-report.html" class="nav-link active" aria-current="page">داشبورد مالی</a>
+        <a href="competitors.html" class="nav-link">تحلیل رقبا</a>
+        <a href="case-study.html" class="nav-link">کیس‌استادی</a>
+        <a href="pish-factor.html" target="_blank" rel="noopener noreferrer" class="nav-link">پیش‌فاکتور A4 ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn-admin-ghost">
+          <span>سایت مشتریان ←</span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="باز و بسته کردن منوی مدیریت"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-nav" aria-hidden="true">
+      <nav class="mobile-nav-list" aria-label="منوی موبایل بخش مدیریت">
+        <a href="portal.html" class="nav-link">پنل مدیریت</a>
+        <a href="clinic-report.html" class="nav-link active" aria-current="page">داشبورد مالی</a>
+        <a href="competitors.html" class="nav-link">تحلیل رقبا</a>
+        <a href="case-study.html" class="nav-link">کیس‌استادی</a>
+        <a href="pish-factor.html" target="_blank" rel="noopener noreferrer" class="nav-link">پیش‌فاکتور A4 ↗</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="index.html" class="btn-admin-ghost">سایت مشتریان ←</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="report-body-wrap">
   <div class="container">
     <!-- Header -->
     <header class="header">
@@ -530,14 +610,6 @@
         <div class="meta-pill">مغایرت انبار و فروش: <strong>۰ تومان</strong></div>
         <div class="meta-pill">تطبیق با تعرفه‌ها: <strong>۱۰۰٪ منطبق</strong></div>
       </div>
-
-      <nav class="solar-nav" aria-label="منوی اصلی صفحات">
-        <a href="index.html" class="nav-pill">صفحه اصلی</a>
-        <a href="booking.html" class="nav-pill">نوبت‌دهی زنده</a>
-        <a href="clinic-report.html" class="nav-pill active" aria-current="page">داشبورد مالی</a>
-        <a href="competitors.html" class="nav-pill">تحلیل رقبا</a>
-        <a href="portal.html" class="nav-pill">پنل مدیریت</a>
-      </nav>
     </header>
 
     <!-- 4 KPI Cards -->
@@ -997,5 +1069,7 @@
       مرکز تخصصی پوست، مو و احیا سولار — گزارش حسابرسی داخلی مبتنی بر داده‌های خام مهر ۱۴۰۵ (تولید و راستی‌آزمایی‌شده ۱۰۰٪ آفلاین)
     </footer>
   </div>
+  </div>
+  <script src="solar-motion.js" defer></script>
 </body>
 </html>

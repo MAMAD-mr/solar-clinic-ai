@@ -3,370 +3,397 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نوبت‌دهی زنده و راهنمای مراقبت‌ها | مرکز تخصصی سولار</title>
-  <meta name="description" content="مشاهده وقت‌های خالی و رزروشده مرکز تخصصی پوست، مو و احیا سولار، ثبت نوبت تلگرامی با بیعانه ۳۰٪ تا ۵۰٪ و راهنمای علمی مراقبت‌های قبل و بعد از خدمات." />
+  <title>نوبت‌دهی زنده، پیگیری رزرو و راهنمای مراقبت‌ها | مرکز تخصصی سولار</title>
+  <meta name="description" content="مشاهده زمان‌های پذیرش مرکز تخصصی پوست، مو و احیا سولار در تهران، پیگیری وضعیت نوبت با کد رزرو، ارسال درخواست در تلگرام و راهنمای علمی مراقبت‌های قبل و بعد از خدمات." />
+  <link rel="stylesheet" href="solar-theme.css" />
+  <script>
+    function handleLogoError(imgEl) {
+      const wrap = imgEl && imgEl.parentElement;
+      if (!wrap) return;
+      wrap.innerHTML = '<div class="logo-fallback" aria-label="سولار">S</div>';
+    }
+  </script>
   <style>
-    :root {
-      --bg-primary: #0F0E0D;
-      --bg-secondary: #141210;
-      --card-bg: #181614;
-      --card-elevated: #211E1B;
-      --gold: #D4AF37;
-      --gold-light: #E8CF7A;
-      --gold-dim: rgba(212, 175, 55, 0.24);
-      --gold-border: rgba(212, 175, 55, 0.45);
-      --gold-glow: rgba(212, 175, 55, 0.14);
-      --text-primary: #F7F3EB;
-      --text-secondary: #BDB5A7;
-      --text-muted: #8C8478;
-      --amber: #F59E0B;
-      --amber-bg: rgba(245, 158, 11, 0.11);
-      --amber-border: rgba(245, 158, 11, 0.42);
-      --ok: #6FBF8E;
-      --ok-bg: rgba(111, 191, 142, 0.12);
-      --ok-border: rgba(111, 191, 142, 0.38);
-      --danger: #E06C5A;
-      --danger-bg: rgba(224, 108, 90, 0.12);
-      --danger-border: rgba(224, 108, 90, 0.38);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.45);
-      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      --font-sans: Vazirmatn, 'IRANSans', 'Sahel', 'Segoe UI', Tahoma, sans-serif;
+    /* ================= ATMOSPHERIC BANNER INTRO ================= */
+    .booking-hero {
+      padding: 36px 0 28px;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.78;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 86% 6%, rgba(212, 175, 55, 0.09), transparent 36%),
-        radial-gradient(circle at 12% 52%, rgba(212, 175, 55, 0.05), transparent 40%),
-        radial-gradient(circle at 75% 90%, rgba(212, 175, 55, 0.06), transparent 38%);
-      min-height: 100vh;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, select {
-      font-family: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ================= SHARED HEADER ================= */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15, 14, 13, 0.9);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px 20px;
-      min-height: 76px;
-      padding: 12px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-width: 0;
-    }
-
-    .brand-logo-wrap {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-dim);
-      background: linear-gradient(145deg, #211D18, #12100E);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .ambiance-banner {
+      position: relative;
+      border-radius: var(--radius-xl);
       overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .brand-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 4px;
-    }
-
-    .logo-fallback {
+      min-height: 280px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.25), #141210 75%);
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.35;
-    }
-
-    .brand-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--gold-light);
-      opacity: 0.9;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .nav-pill {
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      transition: color var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
-      white-space: nowrap;
-    }
-
-    .nav-pill:hover {
-      color: var(--text-primary);
-      border-color: var(--gold-dim);
-      background: rgba(212, 175, 55, 0.06);
-    }
-
-    .nav-pill.active {
-      color: var(--gold);
-      font-weight: 700;
-      background: rgba(212, 175, 55, 0.14);
-      border-color: var(--gold-border);
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.14);
-    }
-
-    /* ================= BUTTONS ================= */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition), opacity var(--transition);
-      white-space: nowrap;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #D4AF37 0%, #F1DA89 50%, #B89124 100%);
-      color: #12100E;
-      box-shadow: 0 8px 26px rgba(212, 175, 55, 0.24);
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.38);
-    }
-
-    .btn-outline {
-      background: rgba(24, 22, 20, 0.8);
-      color: var(--text-primary);
-      border-color: var(--gold-dim);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.09);
-      transform: translateY(-1px);
-    }
-
-    .btn-sm {
-      padding: 8px 15px;
-      font-size: 0.82rem;
-    }
-
-    .btn:disabled,
-    .btn.is-disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-      transform: none;
-      box-shadow: none;
-    }
-
-    /* ================= PAGE INTRO & KPI BAR ================= */
-    .page-intro {
-      padding: 40px 0 26px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(212, 175, 55, 0.08);
-      color: var(--gold-light);
-      font-size: 0.8rem;
-      margin-bottom: 14px;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
-    }
-
-    .intro-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       align-items: flex-end;
-      gap: 18px;
+      background: var(--bg-secondary);
+      box-shadow: var(--shadow-soft);
       margin-bottom: 24px;
     }
 
-    .intro-head h1 {
-      font-size: clamp(1.55rem, 2.8vw, 2.25rem);
-      font-weight: 800;
+    .ambiance-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px rgba(245, 239, 230, 0.08);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .ambiance-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.46) saturate(0.88);
+      z-index: 0;
+    }
+
+    .ambiance-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to left, rgba(13, 12, 11, 0.92) 0%, rgba(13, 12, 11, 0.68) 54%, rgba(13, 12, 11, 0.32) 100%),
+        linear-gradient(to top, rgba(13, 12, 11, 0.88) 0%, transparent 65%);
+      z-index: 1;
+    }
+
+    .ambiance-banner-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 40px 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .banner-copy {
+      max-width: 660px;
+    }
+
+    .banner-copy h1 {
+      font-size: clamp(1.65rem, 2.9vw, 2.35rem);
+      font-weight: 700;
       line-height: 1.35;
       color: var(--text-primary);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .intro-head h1 .gold-accent {
-      color: var(--gold);
-    }
-
-    .intro-desc {
-      max-width: 720px;
+    .banner-copy p {
       font-size: 0.94rem;
       color: var(--text-secondary);
+      line-height: 1.85;
     }
 
-    .intro-actions {
+    .banner-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
+    /* Minimal Editorial KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
 
     .kpi-card {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-dim);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      position: relative;
-      overflow: hidden;
+      background: var(--bg-secondary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      transition: border-color var(--transition);
     }
 
-    .kpi-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      left: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-      opacity: 0.65;
+    .kpi-card:hover {
+      border-color: var(--hairline-strong);
     }
 
     .kpi-label {
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .kpi-value {
+      font-family: var(--font-display);
       font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--gold);
+      font-weight: 700;
+      color: var(--gold-light);
       line-height: 1.35;
     }
 
     .kpi-value.ok-val { color: var(--ok); }
     .kpi-value.muted-val { color: var(--text-secondary); }
 
+    .kpi-unit {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
     .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    /* ================= BOOKING STATUS TRACKER ================= */
+    .tracker-section {
+      padding: 12px 0 36px;
+    }
+
+    .tracker-card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-xl);
+      padding: 30px 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tracker-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.65;
+    }
+
+    .tracker-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .tracker-heading h2 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .tracker-heading p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .tracker-form {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      max-width: 520px;
+    }
+
+    .tracker-input {
+      flex: 1;
+      min-width: 210px;
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      direction: ltr;
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: 0.04em;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .tracker-input::placeholder {
+      font-family: var(--font-sans);
+      direction: rtl;
+      letter-spacing: 0;
+      color: var(--text-muted);
+    }
+
+    .tracker-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+    }
+
+    .tracker-samples {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
       font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 4px;
+    }
+
+    .sample-chip {
+      background: rgba(245, 239, 230, 0.035);
+      border: 1px solid var(--hairline);
+      color: var(--gold-light);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      direction: ltr;
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .sample-chip:hover {
+      border-color: var(--gold-hairline);
+      background: var(--gold-soft);
+    }
+
+    .sample-chip.is-user-demo {
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .tracker-result {
+      display: none;
+      margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      animation: fadeSlideIn 0.28s var(--ease-out);
+    }
+
+    .tracker-result.visible {
+      display: block;
+    }
+
+    .status-result-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+    }
+
+    .status-result-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .status-code-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.77rem;
+      font-weight: 600;
+    }
+
+    .status-pill.confirmed {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok);
+    }
+
+    .status-pill.pending {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #F6CF7D;
+    }
+
+    .status-pill.open {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-hairline);
+      color: var(--gold-light);
+    }
+
+    .status-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .status-meta-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(245, 239, 230, 0.025);
+      border: 1px solid var(--hairline);
+    }
+
+    .status-meta-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .status-meta-val {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .status-result-foot {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+    }
+
+    .tracker-not-found {
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      font-size: 0.85rem;
+      color: #EFE0BE;
+      line-height: 1.8;
     }
 
     /* ================= BOOKING WORKSPACE ================= */
     .booking-section {
-      padding: 18px 0 56px;
+      padding: 10px 0 80px;
     }
 
     .booking-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(320px, 0.88fr);
-      gap: 24px;
+      grid-template-columns: minmax(0, 1.36fr) minmax(330px, 0.88fr);
+      gap: 28px;
       align-items: start;
     }
 
     .panel {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-dim);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-card);
+      background: var(--bg-secondary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      padding: 30px;
     }
 
     .panel-title {
+      font-family: var(--font-display);
       font-size: 1.08rem;
       font-weight: 700;
       color: var(--text-primary);
@@ -375,9 +402,9 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
     }
 
     .panel-title-left {
@@ -388,11 +415,19 @@
 
     .panel-title-left svg {
       color: var(--gold);
+      opacity: 0.9;
+    }
+
+    .panel-subtitle-badge {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--text-muted);
     }
 
     /* Filters */
     .filter-block {
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .filter-label {
@@ -404,6 +439,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+    }
+
+    .form-hint {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--text-muted);
     }
 
     .filter-row {
@@ -418,26 +459,25 @@
       gap: 7px;
       padding: 8px 14px;
       border-radius: 999px;
-      background: var(--bg-secondary);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline);
       color: var(--text-secondary);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       font-weight: 500;
       cursor: pointer;
-      transition: all var(--transition);
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
     }
 
     .filter-chip:hover {
-      border-color: var(--gold-border);
+      border-color: var(--hairline-strong);
       color: var(--text-primary);
     }
 
     .filter-chip.active {
-      background: rgba(212, 175, 55, 0.15);
+      background: var(--gold-soft);
       border-color: var(--gold);
       color: var(--gold-light);
-      font-weight: 700;
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.14);
+      font-weight: 600;
     }
 
     .filter-chip.closed-day {
@@ -446,15 +486,15 @@
     }
 
     .chip-count {
-      font-size: 0.74rem;
-      padding: 1px 7px;
+      font-size: 0.72rem;
+      padding: 1px 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-secondary);
+      background: rgba(245, 239, 230, 0.05);
+      color: var(--text-muted);
     }
 
     .filter-chip.active .chip-count {
-      background: rgba(212, 175, 55, 0.22);
+      background: rgba(212, 175, 55, 0.2);
       color: var(--gold-light);
     }
 
@@ -465,19 +505,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-secondary);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      margin-bottom: 20px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline);
+      margin-bottom: 22px;
     }
 
     .legend-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px;
-      font-size: 0.79rem;
+      gap: 16px;
+      font-size: 0.78rem;
       color: var(--text-secondary);
     }
 
@@ -488,20 +528,20 @@
     }
 
     .legend-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
       display: inline-block;
     }
 
     .dot-available {
       border: 1.5px solid var(--gold);
-      background: rgba(212, 175, 55, 0.18);
+      background: rgba(212, 175, 55, 0.2);
     }
 
     .dot-booked {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(245, 239, 230, 0.16);
+      background: rgba(245, 239, 230, 0.06);
     }
 
     .dot-selected {
@@ -513,7 +553,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .toggle-label {
@@ -541,16 +581,15 @@
     }
 
     .day-group {
-      background: rgba(20, 18, 16, 0.82);
-      border: 1px solid rgba(212, 175, 55, 0.16);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px;
     }
 
     .day-group.is-closed {
       border-style: dashed;
-      border-color: rgba(255, 255, 255, 0.14);
-      background: rgba(20, 18, 16, 0.48);
+      background: rgba(13, 12, 11, 0.55);
     }
 
     .day-header {
@@ -559,7 +598,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .day-title-wrap {
@@ -569,33 +608,31 @@
     }
 
     .day-name {
+      font-family: var(--font-display);
       font-size: 0.98rem;
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .day-date-code {
-      font-size: 0.79rem;
+      font-size: 0.77rem;
       color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 2px 9px;
+      background: rgba(245, 239, 230, 0.04);
+      padding: 2px 10px;
       border-radius: 999px;
     }
 
     .day-badge {
-      font-size: 0.77rem;
-      font-weight: 600;
-      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid var(--gold-dim);
+      background: var(--gold-soft);
       color: var(--gold-light);
     }
 
     .day-badge.closed {
-      background: rgba(255, 255, 255, 0.05);
-      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(245, 239, 230, 0.05);
       color: var(--text-muted);
     }
 
@@ -608,40 +645,39 @@
     .slot-card {
       text-align: right;
       width: 100%;
-      border-radius: var(--radius-sm);
-      padding: 14px 15px;
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       transition: transform var(--transition), border-color var(--transition), background var(--transition), box-shadow var(--transition);
-      position: relative;
     }
 
     .slot-card.is-available {
-      background: linear-gradient(150deg, #1E1B17, #161412);
-      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      background: var(--bg-secondary);
+      border: 1px solid var(--gold-hairline);
       color: var(--text-primary);
       cursor: pointer;
     }
 
     .slot-card.is-available:hover {
       border-color: var(--gold);
-      background: linear-gradient(150deg, #25211B, #1A1714);
+      background: var(--surface-elevated);
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.14);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
 
     .slot-card.is-selected {
-      background: linear-gradient(150deg, rgba(212, 175, 55, 0.2), rgba(24, 22, 20, 0.96));
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18), 0 10px 28px rgba(212, 175, 55, 0.22);
+      background: linear-gradient(155deg, rgba(212, 175, 55, 0.16), var(--bg-secondary));
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
     }
 
     .slot-card.is-booked {
-      background: rgba(18, 17, 16, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(21, 19, 17, 0.45);
+      border: 1px solid var(--hairline);
       color: var(--text-muted);
-      opacity: 0.58;
+      opacity: 0.56;
       cursor: not-allowed;
     }
 
@@ -655,12 +691,13 @@
     .slot-time-wrap {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
     .slot-time {
+      font-family: var(--font-display);
       font-size: 1.04rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-primary);
     }
 
@@ -670,47 +707,43 @@
     }
 
     .slot-shift {
-      font-size: 0.72rem;
-      padding: 2px 7px;
+      font-size: 0.71rem;
+      padding: 2px 8px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(245, 239, 230, 0.05);
       color: var(--text-secondary);
     }
 
     .slot-status-pill {
-      font-size: 0.73rem;
-      font-weight: 700;
-      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
     .pill-available {
-      background: rgba(212, 175, 55, 0.16);
-      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: var(--gold-soft);
       color: var(--gold-light);
     }
 
     .pill-selected {
       background: var(--gold);
-      border: 1px solid var(--gold-light);
-      color: #12100E;
+      color: #100F0D;
     }
 
     .pill-booked {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(245, 239, 230, 0.05);
       color: var(--text-muted);
     }
 
     .pill-demo {
       background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
       color: var(--ok);
     }
 
     .slot-line {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       font-weight: 600;
       color: var(--text-primary);
     }
@@ -719,22 +752,31 @@
       color: var(--text-muted);
     }
 
+    .slot-specialist {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+    }
+
+    .slot-card.is-booked .slot-specialist {
+      color: var(--text-muted);
+    }
+
     .slot-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      padding-top: 7px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--hairline);
+      padding-top: 8px;
       margin-top: 2px;
     }
 
     .slot-id-code {
-      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
       font-size: 0.73rem;
-      color: var(--gold);
+      color: var(--gold-light);
       direction: ltr;
     }
 
@@ -743,9 +785,9 @@
     }
 
     .closed-notice {
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--text-muted);
-      padding: 10px 4px;
+      padding: 8px 2px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -754,7 +796,7 @@
     .empty-state {
       text-align: center;
       padding: 36px 20px;
-      border: 1px dashed var(--gold-dim);
+      border: 1px dashed var(--hairline-strong);
       border-radius: var(--radius-md);
       color: var(--text-secondary);
       font-size: 0.9rem;
@@ -763,30 +805,32 @@
     /* ================= RIGHT STICKY BOOKING PANEL ================= */
     .booking-panel {
       position: sticky;
-      top: 96px;
+      top: 90px;
+      background: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-soft);
     }
 
     .selected-box {
       border-radius: var(--radius-md);
-      padding: 16px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--gold-dim);
-      margin-bottom: 18px;
+      padding: 18px;
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline);
+      margin-bottom: 20px;
     }
 
     .selected-empty {
       text-align: center;
-      padding: 16px 10px;
+      padding: 18px 12px;
       color: var(--text-muted);
-      font-size: 0.86rem;
-      border: 1px dashed rgba(212, 175, 55, 0.32);
-      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      line-height: 1.75;
     }
 
     .selected-details {
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .selected-details.visible {
@@ -802,13 +846,13 @@
 
     .code-badge {
       display: inline-block;
-      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
-      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.77rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 8px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--gold-border);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-hairline);
       color: var(--gold-light);
       direction: ltr;
     }
@@ -820,47 +864,42 @@
     }
 
     .detail-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 9px;
-      padding: 8px 10px;
+      background: rgba(245, 239, 230, 0.025);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
     }
 
     .detail-item-label {
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
     }
 
     .detail-item-val {
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-primary);
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .form-label {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-
-    .form-hint {
-      font-size: 0.74rem;
-      font-weight: 400;
-      color: var(--text-muted);
+      margin-bottom: 7px;
     }
 
     .text-input {
       width: 100%;
-      background: var(--bg-secondary);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline-strong);
       border-radius: var(--radius-sm);
       padding: 11px 14px;
       font-size: 0.9rem;
@@ -871,22 +910,22 @@
     .text-input:focus {
       outline: none;
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
     }
 
     .deposit-box {
       background: var(--amber-bg);
       border: 1px solid var(--amber-border);
       border-radius: var(--radius-sm);
-      padding: 12px 14px;
+      padding: 13px 15px;
       font-size: 0.81rem;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-      line-height: 1.72;
+      color: #EFE0BE;
+      margin-bottom: 18px;
+      line-height: 1.75;
     }
 
     .deposit-box strong {
-      color: var(--amber);
+      color: #F6CF7D;
     }
 
     .action-stack {
@@ -901,11 +940,11 @@
 
     .inline-feedback {
       display: none;
-      margin-top: 12px;
-      padding: 12px 14px;
+      margin-top: 14px;
+      padding: 13px 15px;
       border-radius: var(--radius-sm);
       font-size: 0.82rem;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .inline-feedback.visible {
@@ -921,15 +960,15 @@
     .inline-feedback.warn {
       background: var(--amber-bg);
       border: 1px solid var(--amber-border);
-      color: #FCE9C5;
+      color: #F6CF7D;
     }
 
     .msg-preview-box {
-      margin-top: 14px;
-      background: #12100E;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 16px;
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline);
       border-radius: var(--radius-sm);
-      padding: 12px;
+      padding: 13px;
     }
 
     .msg-preview-head {
@@ -946,79 +985,45 @@
       font-size: 0.78rem;
       color: var(--text-secondary);
       white-space: pre-line;
-      line-height: 1.7;
-      max-height: 165px;
+      line-height: 1.72;
+      max-height: 160px;
       overflow-y: auto;
     }
 
     .copy-mini-btn {
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid var(--gold-dim);
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
       color: var(--gold-light);
       border-radius: 999px;
-      padding: 3px 10px;
+      padding: 4px 11px;
       font-size: 0.73rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color var(--transition), background var(--transition);
     }
 
     .copy-mini-btn:hover {
-      border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-hairline);
+      background: var(--gold-soft);
     }
 
     /* ================= CARE GUIDE ACCORDION ================= */
-    .care-section {
-      padding: 20px 0 70px;
-    }
-
-    .section-header {
-      margin-bottom: 24px;
-    }
-
-    .section-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--gold);
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid var(--gold-dim);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-
-    .section-subtitle {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      max-width: 760px;
-    }
-
     .accordion-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
       align-items: start;
     }
 
     .accordion-item {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-dim);
-      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
       overflow: hidden;
-      transition: border-color var(--transition), box-shadow var(--transition);
+      transition: border-color var(--transition);
     }
 
     .accordion-item.is-open {
-      border-color: var(--gold-border);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+      border-color: var(--gold-hairline);
     }
 
     .accordion-trigger {
@@ -1026,45 +1031,45 @@
       background: transparent;
       border: none;
       color: var(--text-primary);
-      padding: 17px 18px;
+      padding: 20px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
       text-align: right;
       cursor: pointer;
+      font-family: var(--font-display);
       font-size: 0.95rem;
-      font-weight: 700;
-      line-height: 1.55;
+      font-weight: 600;
+      line-height: 1.6;
     }
 
     .accordion-trigger:hover {
-      background: rgba(212, 175, 55, 0.04);
+      background: rgba(245, 239, 230, 0.025);
     }
 
     .accordion-q-wrap {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
     }
 
     .accordion-num {
       width: 28px;
       height: 28px;
-      border-radius: 8px;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid var(--gold-dim);
-      color: var(--gold);
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold-light);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.8rem;
-      font-weight: 800;
+      font-size: 0.78rem;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
     .accordion-chevron {
-      color: var(--gold);
+      color: var(--gold-light);
       flex-shrink: 0;
       transition: transform var(--transition);
     }
@@ -1075,8 +1080,8 @@
 
     .accordion-panel {
       display: none;
-      padding: 0 18px 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0 22px 20px;
+      border-top: 1px solid var(--hairline);
     }
 
     .accordion-item.is-open .accordion-panel {
@@ -1084,46 +1089,29 @@
     }
 
     .accordion-body {
-      padding-top: 13px;
+      padding-top: 14px;
       font-size: 0.87rem;
       color: var(--text-secondary);
-      line-height: 1.85;
+      line-height: 1.88;
     }
 
     .accordion-tag-note {
       display: inline-block;
-      margin-top: 10px;
-      font-size: 0.76rem;
+      margin-top: 12px;
+      font-size: 0.74rem;
       color: var(--gold-light);
-      background: rgba(212, 175, 55, 0.09);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      padding: 3px 10px;
+      background: var(--gold-soft);
+      padding: 3px 11px;
       border-radius: 999px;
     }
 
-    /* ================= FOOTER ================= */
-    .site-footer {
-      border-top: 1px solid rgba(212, 175, 55, 0.16);
-      padding: 32px 0 40px;
-      background: #0B0A09;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-    }
-
-    .footer-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      max-width: 560px;
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* ================= RESPONSIVE ================= */
-    @media (max-width: 1040px) {
+    @media (max-width: 1080px) {
       .booking-layout {
         grid-template-columns: 1fr;
       }
@@ -1133,37 +1121,44 @@
       .kpi-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      .status-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 780px) {
+      .ambiance-banner-content {
+        padding: 28px 22px;
+      }
+      .tracker-card,
+      .panel {
+        padding: 22px 18px;
+      }
       .accordion-list,
       .slots-grid {
         grid-template-columns: 1fr;
       }
-      .panel {
-        padding: 18px 15px;
-      }
-      .container {
-        padding: 0 16px;
-      }
     }
 
     @media (max-width: 520px) {
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
-      .detail-grid {
+      .kpi-grid,
+      .detail-grid,
+      .status-meta-grid {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="solar-scroll-progress"></div>
+  </div>
 
-  <!-- ================= SHARED HEADER ================= -->
+  <!-- ================= PURE CUSTOMER HEADER ================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="صفحه اصلی کلینیک تخصصی سولار">
+      <a href="index.html" class="brand" aria-label="صفحه اصلی مرکز تخصصی پوست، مو و احیا سولار">
         <div class="brand-logo-wrap">
           <img
             src="../assets/logo.png"
@@ -1172,64 +1167,138 @@
           />
         </div>
         <div class="brand-text">
-          <span class="brand-title">مرکز تخصصی پوست، مو و احیا سولار</span>
+          <span class="brand-title">مرکز تخصصی سولار</span>
           <span class="brand-sub">Solar Beauty &amp; Hair Clinic • تهران</span>
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="منوی اصلی صفحات">
-        <a href="index.html" class="nav-pill">صفحه اصلی</a>
-        <a href="booking.html" class="nav-pill active" aria-current="page">نوبت‌دهی زنده</a>
-        <a href="clinic-report.html" class="nav-pill">داشبورد مالی</a>
-        <a href="competitors.html" class="nav-pill">تحلیل رقبا</a>
-        <a href="portal.html" class="nav-pill">پنل مدیریت</a>
+      <nav class="nav-links" aria-label="منوی اصلی مراجعه‌کنندگان">
+        <a href="index.html#services" class="nav-link">لاین‌های خدمات</a>
+        <a href="index.html#estimator" class="nav-link">تخمین‌گر هوشمند</a>
+        <a href="booking.html" class="nav-link active" aria-current="page">نوبت‌دهی زنده</a>
+        <a href="index.html#specialists" class="nav-link">متخصصان و تماس</a>
       </nav>
+
+      <div class="header-actions">
+        <a href="portal.html" class="btn-admin-ghost" title="ورود به بخش مدیریت کلینیک (دمو)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>ورود مدیر کلینیک (دمو)</span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="باز و بسته کردن منو"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-nav" aria-hidden="true">
+      <nav class="mobile-nav-list" aria-label="منوی موبایل مراجعه‌کنندگان">
+        <a href="index.html#services" class="nav-link">لاین‌های خدمات</a>
+        <a href="index.html#estimator" class="nav-link">تخمین‌گر هوشمند</a>
+        <a href="booking.html" class="nav-link active" aria-current="page">نوبت‌دهی زنده</a>
+        <a href="index.html#specialists" class="nav-link">متخصصان و تماس</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="portal.html" class="btn-admin-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>ورود مدیر کلینیک (دمو)</span>
+        </a>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- ================= PAGE INTRO & KPI STRIP ================= -->
-    <section class="page-intro">
+    <!-- ================= AMBIANCE BANNER & KPI SUMMARY ================= -->
+    <section class="booking-hero">
       <div class="container">
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          <span id="period-badge">برنامه پذیرش ۷ روز آینده • شنبه ۵ آبان تا جمعه ۱۱ آبان ۱۴۰۵</span>
+        <div class="ambiance-banner reveal-up">
+          <img
+            src="../assets/clinic-ambiance.webp"
+            alt="فضای آرام و مدرن پذیرش کلینیک تخصصی سولار"
+            class="ambiance-banner-bg"
+            onerror="this.style.display='none'"
+          />
+          <div class="ambiance-banner-overlay" aria-hidden="true"></div>
+          <div class="ambiance-banner-content">
+            <div class="banner-copy">
+              <span class="eyebrow-label" id="period-badge">برنامه پذیرش ۷ روز آینده • شنبه ۵ آبان تا جمعه ۱۱ آبان ۱۴۰۵</span>
+              <h1>نوبت‌دهی <span class="gold-accent">زنده</span> و پیگیری وضعیت رزرو</h1>
+              <p>
+                روز و ساعت دلخواه خود را بر اساس لاین تخصصی و نام متخصص انتخاب کنید. ثبت نهایی صندلی پس از هماهنگی در پذیرش تلگرام و پرداخت بیعانه ۳۰٪ تا ۵۰٪ انجام می‌گیرد.
+              </p>
+            </div>
+            <div class="banner-actions">
+              <a href="#track-booking" class="btn btn-gold btn-sm">پیگیری کد نوبت</a>
+              <a href="index.html#estimator" class="btn btn-outline btn-sm">تخمین‌گر هزینه</a>
+              <a href="#care-guide" class="btn btn-outline btn-sm">راهنمای مراقبت‌ها</a>
+            </div>
+          </div>
         </div>
 
-        <div class="intro-head">
-          <div>
-            <h1>نوبت‌دهی <span class="gold-accent">زنده</span> و راهنمای مراقبت‌های تخصصی</h1>
-            <p class="intro-desc">
-              ساعت و روز دلخواه خود را بر اساس لاین تخصصی انتخاب کنید. اسلات‌های دارای حاشیه طلایی آماده رزرو هستند و تثبیت نهایی نوبت با ارسال درخواست به پذیرش تلگرام و پرداخت بیعانه ۳۰٪ تا ۵۰٪ انجام می‌شود.
-            </p>
-          </div>
-          <div class="intro-actions">
-            <a href="index.html#estimator" class="btn btn-outline btn-sm">محاسبه برآورد قیمت در تخمینگر</a>
-            <a href="#care-guide" class="btn btn-outline btn-sm">راهنمای مراقبت‌ها</a>
-          </div>
-        </div>
-
-        <div class="kpi-grid" aria-label="آمار نوبت‌های هفته آینده">
+        <div class="kpi-grid reveal-up reveal-delay-1" aria-label="خلاصه ظرفیت پذیرش هفته آینده">
           <article class="kpi-card">
-            <div class="kpi-label">کل نوبت‌های فعال هفته</div>
-            <div class="kpi-value" id="kpi-total">۲۴ <span style="font-size:0.85rem;font-weight:500;color:var(--text-primary)">اسلات</span></div>
+            <div class="kpi-label">کل زمان‌های پذیرش هفته</div>
+            <div class="kpi-value" id="kpi-total">۲۴ <span class="kpi-unit">نوبت</span></div>
             <div class="kpi-sub">۶ روز کاری (صبح ۱۰:۰۰ و ۱۲:۳۰ • عصر ۱۵:۳۰ و ۱۸:۰۰)</div>
           </article>
           <article class="kpi-card">
-            <div class="kpi-label">نوبت‌های خالی قابل رزرو</div>
-            <div class="kpi-value ok-val" id="kpi-available">۱۴ <span style="font-size:0.85rem;font-weight:500;color:var(--text-primary)">اسلات</span></div>
-            <div class="kpi-sub" id="kpi-available-pct">۵۸٪ ظرفیت هفته آماده انتخاب</div>
+            <div class="kpi-label">نوبت‌های خالی قابل انتخاب</div>
+            <div class="kpi-value ok-val" id="kpi-available">۱۳ <span class="kpi-unit">نوبت</span></div>
+            <div class="kpi-sub" id="kpi-available-pct">۵۴٪ ظرفیت هفته آماده رزرو</div>
           </article>
           <article class="kpi-card">
-            <div class="kpi-label">نوبت‌های رزروشده / تکمیل‌شده</div>
-            <div class="kpi-value muted-val" id="kpi-booked">۱۰ <span style="font-size:0.85rem;font-weight:500;color:var(--text-primary)">اسلات</span></div>
-            <div class="kpi-sub" id="kpi-demo-note">شامل ثبت‌های قطعی و آزمایشی دمو</div>
+            <div class="kpi-label">نوبت‌های تکمیل‌شده</div>
+            <div class="kpi-value muted-val" id="kpi-booked">۱۱ <span class="kpi-unit">نوبت</span></div>
+            <div class="kpi-sub" id="kpi-booked-note">ظرفیت‌های رزروشده در تقویم هفته</div>
           </article>
           <article class="kpi-card">
-            <div class="kpi-label">روز تعطیل کلینیک</div>
+            <div class="kpi-label">تعطیل هفتگی کلینیک</div>
             <div class="kpi-value" style="font-size:1.25rem">جمعه ۱۱ آبان</div>
-            <div class="kpi-sub">کلینیک روزهای جمعه تعطیل است</div>
+            <div class="kpi-sub">پذیرش شنبه تا پنج‌شنبه ۹:۳۰ تا ۱۹:۳۰</div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOOKING STATUS TRACKER ================= -->
+    <section class="tracker-section" id="track-booking">
+      <div class="container">
+        <div class="tracker-card reveal-up">
+          <div class="tracker-top">
+            <div class="tracker-heading">
+              <h2>پیگیری وضعیت نوبت با کد رزرو</h2>
+              <p>کد نوبت خود را وارد کنید تا تاریخ، ساعت، نام متخصص و وضعیت بیعانه آن نمایش داده شود.</p>
+            </div>
+
+            <form class="tracker-form" id="tracker-form" novalidate>
+              <input
+                type="text"
+                id="track-code-input"
+                class="tracker-input"
+                placeholder="کد نوبت را وارد کنید (مثلاً SLR-0806-1230)"
+                aria-label="کد رزرو نوبت"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-gold btn-sm">جستجوی نوبت</button>
+            </form>
+          </div>
+
+          <div class="tracker-samples" id="tracker-samples">
+            <span>کدهای نمونه برای استعلام سریع:</span>
+            <button type="button" class="sample-chip" data-sample-code="SLR-0806-1230">SLR-0806-1230</button>
+            <button type="button" class="sample-chip" data-sample-code="SLR-0807-1530">SLR-0807-1530</button>
+            <span id="user-demo-samples"></span>
+          </div>
+
+          <div class="tracker-result" id="tracker-result" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -1239,21 +1308,21 @@
       <div class="container">
         <div class="booking-layout">
 
-          <!-- Left/Main: Filters + Slots Calendar -->
-          <div class="panel">
+          <!-- Calendar & Filters -->
+          <div class="panel reveal-up">
             <div class="panel-title">
               <div class="panel-title-left">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <span>انتخابگر زنده زمان‌های پذیرش</span>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>تقویم زنده زمان‌های پذیرش</span>
               </div>
-              <span style="font-size:0.78rem;color:var(--text-muted)">منبع داده: data/availability.json</span>
+              <span class="panel-subtitle-badge">به‌روزرسانی لحظه‌ای ظرفیت صندلی‌ها</span>
             </div>
 
             <!-- Line Filter -->
             <div class="filter-block">
               <div class="filter-label">
                 <span>۱. فیلتر بر اساس لاین تخصصی</span>
-                <span class="form-hint" id="filtered-count-hint">نمایش ۲۴ اسلات</span>
+                <span class="form-hint" id="filtered-count-hint">نمایش ۲۴ نوبت</span>
               </div>
               <div class="filter-row" id="line-filters" role="group" aria-label="فیلتر لاین تخصصی"></div>
             </div>
@@ -1267,12 +1336,12 @@
               <div class="filter-row" id="day-filters" role="group" aria-label="فیلتر روز هفته"></div>
             </div>
 
-            <!-- Legend & Demo Controls -->
+            <!-- Legend & Toolbar -->
             <div class="slots-toolbar">
               <div class="legend-group">
                 <span class="legend-item"><span class="legend-dot dot-available"></span> خالی (قابل انتخاب)</span>
                 <span class="legend-item"><span class="legend-dot dot-selected"></span> انتخاب‌شده</span>
-                <span class="legend-item"><span class="legend-dot dot-booked"></span> رزروشده (غیرفعال)</span>
+                <span class="legend-item"><span class="legend-dot dot-booked"></span> رزروشده</span>
               </div>
               <div class="toolbar-actions">
                 <label class="toggle-label">
@@ -1280,7 +1349,7 @@
                   <span>فقط نوبت‌های خالی</span>
                 </label>
                 <button type="button" class="copy-mini-btn" id="reset-demo-btn" style="display:none;">
-                  بازنشانی رزروهای آزمایشی
+                  بازنشانی رزروهای ثبت‌شده در مرورگر
                 </button>
               </div>
             </div>
@@ -1289,23 +1358,23 @@
             <div class="days-list" id="days-list"></div>
           </div>
 
-          <!-- Right Sticky: Selected Slot + Telegram + Browser Demo Booking -->
-          <aside class="panel booking-panel" aria-live="polite">
+          <!-- Right Sticky Panel -->
+          <aside class="panel booking-panel reveal-up reveal-delay-1" aria-live="polite">
             <div class="panel-title">
               <div class="panel-title-left">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 <span>تثبیت و ارسال درخواست نوبت</span>
               </div>
             </div>
 
             <div class="selected-box">
               <div class="selected-empty" id="selected-empty">
-                هنوز نوبتی انتخاب نکرده‌اید. از فهرست روبه‌رو روی یکی از اسلات‌های «خالی» با حاشیه طلایی کلیک کنید.
+                هنوز نوبتی انتخاب نکرده‌اید. از تقویم روبه‌رو یکی از زمان‌های «خالی» را انتخاب نمایید.
               </div>
 
               <div class="selected-details" id="selected-details">
                 <div class="selected-head">
-                  <span style="font-size:0.82rem;color:var(--text-secondary)">نوبت انتخاب‌شده شما</span>
+                  <span style="font-size:0.82rem;color:var(--text-secondary)">زمان انتخاب‌شده شما</span>
                   <span class="code-badge" id="sel-slot-id">—</span>
                 </div>
                 <div class="detail-grid">
@@ -1332,7 +1401,7 @@
             <div class="form-group">
               <label class="form-label" for="booking-client-name">
                 <span>نام و نام خانوادگی مراجعه‌کننده</span>
-                <span class="form-hint">در متن تلگرام درج می‌شود</span>
+                <span class="form-hint">در پیام پذیرش درج می‌شود</span>
               </label>
               <input
                 type="text"
@@ -1357,7 +1426,7 @@
             </div>
 
             <div class="deposit-box">
-              <strong>شرط قفل صندلی:</strong> ثبت قطعی نوبت در کلینیک تخصصی سولار منوط به پرداخت <strong>بیعانه ۳۰٪ تا ۵۰٪</strong> است. قیمت خدمات مو پیش از معاینه حضوری صرفاً <strong>«برآورد اولیه»</strong> اعلام می‌شود.
+              <strong>شرط قفل صندلی:</strong> ثبت قطعی نوبت در کلینیک سولار منوط به پرداخت <strong>بیعانه ۳۰٪ تا ۵۰٪</strong> است. تعرفه خدمات مو پیش از معاینه حضوری صرفاً <strong>«برآورد اولیه»</strong> اعلام می‌شود.
             </div>
 
             <div class="action-stack">
@@ -1369,12 +1438,12 @@
                 class="btn btn-gold is-disabled"
                 aria-disabled="true"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                <span>ثبت و ارسال در تلگرام</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                <span>ارسال درخواست نوبت در تلگرام</span>
               </a>
 
               <button type="button" id="demo-book-btn" class="btn btn-outline" disabled>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 <span>ثبت آزمایشی در مرورگر</span>
               </button>
             </div>
@@ -1383,10 +1452,10 @@
 
             <div class="msg-preview-box">
               <div class="msg-preview-head">
-                <span>پیش‌نمایش متن لینک تلگرام (?text=)</span>
+                <span>پیش‌نمایش پیام آماده تلگرام</span>
                 <button type="button" class="copy-mini-btn" id="copy-telegram-text-btn">کپی متن</button>
               </div>
-              <div class="msg-preview-text" id="telegram-preview-text">پس از انتخاب یک نوبت خالی، متن آماده پیام تلگرام شامل کد اسلات، تاریخ، ساعت، متخصص و شرط بیعانه ۳۰٪ تا ۵۰٪ در این بخش ساخته می‌شود.</div>
+              <div class="msg-preview-text" id="telegram-preview-text">پس از انتخاب یک نوبت خالی، متن آماده پیام پذیرش شامل کد نوبت، تاریخ، ساعت، متخصص و شرط بیعانه در این بخش نمایش داده می‌شود.</div>
             </div>
           </aside>
         </div>
@@ -1394,24 +1463,24 @@
     </section>
 
     <!-- ================= CARE GUIDE ACCORDION (6 SCIENTIFIC Q&As) ================= -->
-    <section class="care-section" id="care-guide">
+    <section class="section section-muted" id="care-guide">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">آموزش علمی و ایمنی مراجعه‌کننده</span>
+        <div class="section-header align-start reveal-up">
+          <span class="eyebrow-label">آموزش علمی و ایمنی مراجعه‌کننده</span>
           <h2 class="section-title">راهنمای مراقبت‌های قبل و بعد از احیا و فشیال</h2>
           <p class="section-subtitle">
             پاسخ‌های کوتاه، علمی و کاربردی متخصصان کلینیک سولار برای حفظ ماندگاری خدمات و مراقبت اصولی از سلامت ساقه مو و پوست.
           </p>
         </div>
 
-        <div class="accordion-list" id="care-accordion">
+        <div class="accordion-list reveal-up reveal-delay-1" id="care-accordion">
           <article class="accordion-item is-open">
             <button type="button" class="accordion-trigger" aria-expanded="true" aria-controls="care-ans-1" id="care-btn-1">
               <span class="accordion-q-wrap">
                 <span class="accordion-num">۱</span>
                 <span>مراقبت‌های حیاتی پس از کراتین و احیای مو چیست؟</span>
               </span>
-              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="accordion-panel" id="care-ans-1" role="region" aria-labelledby="care-btn-1">
               <div class="accordion-body">
@@ -1427,7 +1496,7 @@
                 <span class="accordion-num">۲</span>
                 <span>چرا استفاده از شامپوی بدون سولفات پس از احیا ضروری است؟</span>
               </span>
-              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="accordion-panel" id="care-ans-2" role="region" aria-labelledby="care-btn-2">
               <div class="accordion-body">
@@ -1443,7 +1512,7 @@
                 <span class="accordion-num">۳</span>
                 <span>فاصله استاندارد بین رنگ مو یا دکلره و خدمات احیا چقدر است؟</span>
               </span>
-              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="accordion-panel" id="care-ans-3" role="region" aria-labelledby="care-btn-3">
               <div class="accordion-body">
@@ -1459,7 +1528,7 @@
                 <span class="accordion-num">۴</span>
                 <span>مراقبت‌های کلیدی پس از فشیال و پاکسازی تخصصی پوست کدامند؟</span>
               </span>
-              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="accordion-panel" id="care-ans-4" role="region" aria-labelledby="care-btn-4">
               <div class="accordion-body">
@@ -1475,12 +1544,12 @@
                 <span class="accordion-num">۵</span>
                 <span>چرا برای موهای دکلره و آسیب‌دیده تست کشسانی انجام می‌شود؟</span>
               </span>
-              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="accordion-panel" id="care-ans-5" role="region" aria-labelledby="care-btn-5">
               <div class="accordion-body">
                 موی دکلره‌شده ممکن است دچار شکستگی پروتئینی یا کشسانی بالا (حالت لاستیکی هنگام خیسی) باشد که تحمل حرارت اتوکشی کراتین را ندارد. پیش از شروع هر تکنیک، متخصص روی چند تار خیس تست کشسانی انجام می‌دهد تا در صورت نیاز ابتدا پروتئین‌تراپی و پلکس‌تراپی احیا محور اجرا شود. کلینیک سولار هرگز وعده «۱۰۰٪ صافی بدون آسیب» روی موی دکلره سوخته نمی‌دهد.
-                <div><span class="accordion-tag-note">ترمز ایمنی تخصصی مو</span></div>
+                <div><span class="accordion-tag-note">ارزیابی ایمنی تار مو</span></div>
               </div>
             </div>
           </article>
@@ -1491,11 +1560,11 @@
                 <span class="accordion-num">۶</span>
                 <span>قانون پرداخت بیعانه و جابه‌جایی زمان نوبت چگونه است؟</span>
               </span>
-              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="accordion-panel" id="care-ans-6" role="region" aria-labelledby="care-btn-6">
               <div class="accordion-body">
-                به دلیل اختصاص ۱ تا ۵٫۵ ساعت پیوسته از وقت متخصص و صندلی تخصصی به هر مراجعه‌کننده، قفل نهایی نوبت منوط به واریز بیعانه ۳۰٪ تا ۵۰٪ است. در صورت تغییر برنامه، کافی است پیشاپیش از طریق پذیرش تلگرام کلینیک اطلاع دهید تا نوبت و مبلغ بیعانه شما بدون کسر جریمه به اولین زمان خالی مناسب منتقل شود.
+                به دلیل اختصاص ۱ تا ۵٫۵ ساعت پیوسته از وقت متخصص و صندلی تخصصی به هر مراجعه‌کننده، قفل نهایی نوبت منوط به واریز بیعانه ۳۰٪ تا ۵۰٪ است. در صورت تغییر برنامه، کافی است با اطلاع‌رسانی حداقل ۲۴ ساعت پیش از موعد از طریق پذیرش تلگرام کلینیک هماهنگ کنید تا نوبت و مبلغ بیعانه شما بدون کسر جریمه به اولین زمان خالی مناسب منتقل شود.
                 <div><span class="accordion-tag-note">نظم نوبت‌دهی و احترام به زمان</span></div>
               </div>
             </div>
@@ -1505,42 +1574,94 @@
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
+  <!-- ================= OFFICIAL EDITORIAL FOOTER ================= -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="brand">
-        <div class="brand-logo-wrap">
-          <img
-            src="../assets/logo.png"
-            alt="لوگوی کلینیک سولار"
-            onerror="handleLogoError(this)"
-          />
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <div class="brand-logo-wrap">
+              <img
+                src="../assets/logo.png"
+                alt="لوگوی کلینیک سولار"
+                onerror="handleLogoError(this)"
+              />
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">مرکز تخصصی پوست، مو و احیا سولار</span>
+              <span class="brand-sub">Solar Beauty &amp; Hair Clinic • تهران</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            پذیرش اختصاصی با تعیین وقت قبلی در ۳ لاین تخصصی احیای مو، فشیال مراقبتی پوست و پکیج عروس.
+          </p>
         </div>
-        <div class="brand-text">
-          <span class="brand-title">مرکز تخصصی پوست، مو و احیا سولار</span>
-          <span class="brand-sub">تهران • رزرو آنلاین از طریق @SolarClinic_Booking</span>
+
+        <div>
+          <h4 class="footer-col-title">نشانی و ساعات پذیرش</h4>
+          <ul class="footer-meta-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>تهران، جردن، بلوار ناهید شرقی، پلاک ۴۲، واحد ۳</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+982122048910">تلفن پذیرش: <span class="footer-phone-ltr">۰۲۱-۲۲۰۴۸۹۱۰</span></a>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>شنبه تا پنج‌شنبه ۹:۳۰ تا ۱۹:۳۰ (جمعه‌ها تعطیل)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">دسترسی سریع مراجعه‌کنندگان</h4>
+          <ul class="footer-links-list">
+            <li><a href="index.html#services">لاین‌های تخصصی خدمات</a></li>
+            <li><a href="index.html#estimator">تخمین‌گر هوشمند هزینه</a></li>
+            <li><a href="#track-booking">پیگیری وضعیت کد نوبت</a></li>
+            <li><a href="https://t.me/SolarClinicDemo_bot" target="_blank" rel="noopener noreferrer">پذیرش آنلاین در تلگرام</a></li>
+          </ul>
         </div>
       </div>
-      <p class="footer-note">
-        دیتای زمان‌های خالی این صفحه مطابق با فایل <code style="color:var(--gold-light);direction:ltr;display:inline-block;">data/availability.json</code> در وضعیت کاملاً آفلاین بارگذاری شده است.
-      </p>
+
+      <div class="footer-bottom">
+        <span>© مرکز تخصصی پوست، مو و احیا سولار — تهران</span>
+        <span>تثبیت قطعی نوبت منوط به تأیید پذیرش کلینیک و پرداخت بیعانه است.</span>
+      </div>
     </div>
   </footer>
 
+  <script src="solar-motion.js" defer></script>
   <script>
     // =========================================================================
-    // 1. LOGO FALLBACK & HELPERS
+    // 1. HELPERS & XSS SANITIZATION
     // =========================================================================
-    function handleLogoError(imgEl) {
-      const wrap = imgEl.parentElement;
-      if (!wrap) return;
-      wrap.innerHTML = '<div class="logo-fallback" aria-label="سولار">S</div>';
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
     }
 
     const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
     function toPersianDigits(value) {
       return String(value).replace(/\d/g, d => PERSIAN_DIGITS[Number(d)]);
     }
+
+    function normalizeCodeInput(raw) {
+      return String(raw || '')
+        .replace(/[۰-۹]/g, ch => String(PERSIAN_DIGITS.indexOf(ch)))
+        .replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0) - 0x0660))
+        .trim()
+        .toUpperCase();
+    }
+
+    const TELEGRAM_BOT_URL = 'https://t.me/SolarClinicDemo_bot';
 
     // =========================================================================
     // 2. EMBEDDED LIVE AVAILABILITY DATA (SYNCED WITH data/availability.json)
@@ -1551,8 +1672,8 @@
       "timezone": "Asia/Tehran",
       "period_label": "شنبه ۵ آبان ۱۴۰۵ تا جمعه ۱۱ آبان ۱۴۰۵",
       "deposit_policy": "تثبیت و قفل قطعی نوبت منوط به پرداخت بیعانه ۳۰٪ تا ۵۰٪ است.",
-      "telegram_handle": "@SolarClinic_Booking",
-      "updated_at": "1405-08-04T18:00:00+03:30",
+      "telegram_url": TELEGRAM_BOT_URL,
+      "updated_at": "2026-11-25T04:10:19+03:30",
       "days": [
         { "date": "1405-08-05", "date_fa": "۱۴۰۵/۰۸/۰۵", "day_name": "شنبه", "label": "شنبه ۵ آبان ۱۴۰۵", "short_label": "شنبه ۵ آبان", "is_closed": false, "note": "" },
         { "date": "1405-08-06", "date_fa": "۱۴۰۵/۰۸/۰۶", "day_name": "یکشنبه", "label": "یکشنبه ۶ آبان ۱۴۰۵", "short_label": "یکشنبه ۶ آبان", "is_closed": false, "note": "" },
@@ -1569,7 +1690,7 @@
         { "slot_id": "SLR-0805-1800", "date": "1405-08-05", "date_fa": "۱۴۰۵/۰۸/۰۵", "day_name": "شنبه", "time": "18:00", "time_fa": "۱۸:۰۰", "shift": "عصر", "line": "مشاوره و پکیج ترکیبی", "specialist": "کارشناس ارشد سولار", "status": "booked" },
 
         { "slot_id": "SLR-0806-1000", "date": "1405-08-06", "date_fa": "۱۴۰۵/۰۸/۰۶", "day_name": "یکشنبه", "time": "10:00", "time_fa": "۱۰:۰۰", "shift": "صبح", "line": "فشیال و مراقبت پوست", "specialist": "خانم کریمی", "status": "booked" },
-        { "slot_id": "SLR-0806-1230", "date": "1405-08-06", "date_fa": "۱۴۰۵/۰۸/۰۶", "day_name": "یکشنبه", "time": "12:30", "time_fa": "۱۲:۳۰", "shift": "صبح", "line": "احیا و صافی مو", "specialist": "خانم شریفی", "status": "available" },
+        { "slot_id": "SLR-0806-1230", "date": "1405-08-06", "date_fa": "۱۴۰۵/۰۸/۰۶", "day_name": "یکشنبه", "time": "12:30", "time_fa": "۱۲:۳۰", "shift": "صبح", "line": "احیا و صافی مو", "specialist": "خانم شریفی", "status": "booked" },
         { "slot_id": "SLR-0806-1530", "date": "1405-08-06", "date_fa": "۱۴۰۵/۰۸/۰۶", "day_name": "یکشنبه", "time": "15:30", "time_fa": "۱۵:۳۰", "shift": "عصر", "line": "مشاوره و پکیج ترکیبی", "specialist": "کارشناس ارشد سولار", "status": "available" },
         { "slot_id": "SLR-0806-1800", "date": "1405-08-06", "date_fa": "۱۴۰۵/۰۸/۰۶", "day_name": "یکشنبه", "time": "18:00", "time_fa": "۱۸:۰۰", "shift": "عصر", "line": "فشیال و مراقبت پوست", "specialist": "خانم کریمی", "status": "available" },
 
@@ -1633,7 +1754,6 @@
       });
     }
 
-    // Deep clone into working session state (synced via shared localStorage)
     let slotsState = buildSlotsStateFromStorage();
 
     const bookingState = {
@@ -1657,7 +1777,7 @@
     const elKpiAvailable = document.getElementById('kpi-available');
     const elKpiAvailablePct = document.getElementById('kpi-available-pct');
     const elKpiBooked = document.getElementById('kpi-booked');
-    const elKpiDemoNote = document.getElementById('kpi-demo-note');
+    const elKpiBookedNote = document.getElementById('kpi-booked-note');
     const elLineFilters = document.getElementById('line-filters');
     const elDayFilters = document.getElementById('day-filters');
     const elFilteredCountHint = document.getElementById('filtered-count-hint');
@@ -1681,6 +1801,13 @@
     const elPreviewText = document.getElementById('telegram-preview-text');
     const elCopyTextBtn = document.getElementById('copy-telegram-text-btn');
 
+    // Tracker DOM Elements
+    const elTrackerForm = document.getElementById('tracker-form');
+    const elTrackInput = document.getElementById('track-code-input');
+    const elTrackerResult = document.getElementById('tracker-result');
+    const elUserDemoSamples = document.getElementById('user-demo-samples');
+    let lastTrackedCode = '';
+
     function getDayMeta(date) {
       return AVAILABILITY_DATA.days.find(d => d.date === date);
     }
@@ -1690,6 +1817,126 @@
       return slotsState.find(s => s.slot_id === bookingState.selectedSlotId) || null;
     }
 
+    function renderUserDemoSamples() {
+      const demoSlots = slotsState.filter(s => s.demoBooked);
+      if (!demoSlots.length) {
+        elUserDemoSamples.innerHTML = '';
+        return;
+      }
+      elUserDemoSamples.innerHTML = demoSlots.map(s => `
+        <button type="button" class="sample-chip is-user-demo" data-sample-code="${s.slot_id}" title="پیش‌رزرو موقت (در انتظار تأیید بیعانه)">
+          ${s.slot_id}
+        </button>
+      `).join(' ');
+    }
+
+    function trackBookingCode(rawCode) {
+      const code = normalizeCodeInput(rawCode);
+      lastTrackedCode = code;
+      elTrackInput.value = code;
+
+      if (!code) {
+        elTrackerResult.className = 'tracker-result visible';
+        elTrackerResult.innerHTML = `
+          <div class="tracker-not-found">
+            لطفاً کد نوبت خود (مانند <strong style="direction:ltr;display:inline-block;">SLR-0806-1230</strong>) را وارد کرده و دکمه جستجو را بزنید.
+          </div>
+        `;
+        return null;
+      }
+
+      const found = slotsState.find(s => s.slot_id.toUpperCase() === code);
+      elTrackerResult.className = 'tracker-result visible';
+
+      if (!found) {
+        elTrackerResult.innerHTML = `
+          <div class="tracker-not-found">
+            نوبتی با کد <strong style="direction:ltr;display:inline-block;">${escapeHtml(code)}</strong> در برنامه پذیرش این هفته یافت نشد. لطفاً صحت کد را بررسی فرمایید یا از طریق
+            <a href="${TELEGRAM_BOT_URL}" target="_blank" rel="noopener noreferrer" style="color:var(--gold-light);text-decoration:underline;">پذیرش تلگرام کلینیک</a>
+            پیگیری کنید.
+          </div>
+        `;
+        return null;
+      }
+
+      const dayMeta = getDayMeta(found.date);
+      const dateLabel = dayMeta ? `${dayMeta.label}` : `${found.day_name} ${found.date_fa}`;
+
+      let pillClass = 'confirmed';
+      let pillLabel = 'رزرو قطعی و ثبت‌شده ✓';
+      let depositStatus = 'بیعانه تأیید و صندلی قفل شده است';
+      let footerNote = 'لطفاً ۱۰ دقیقه پیش از ساعت پذیرش در کلینیک (جردن، بلوار ناهید شرقی) حضور داشته باشید.';
+      let footerAction = `<a href="${TELEGRAM_BOT_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">هماهنگی یا جابه‌جایی در تلگرام</a>`;
+
+      if (found.demoBooked) {
+        pillClass = 'pending';
+        pillLabel = 'پیش‌رزرو موقت (در انتظار تأیید بیعانه)';
+        depositStatus = 'در انتظار واریز بیعانه ۳۰٪ تا ۵۰٪ و تأیید پذیرش';
+        footerNote = 'این زمان به‌عنوان پیش‌رزرو موقت (در انتظار تأیید بیعانه) ثبت شده است. برای قفل قطعی صندلی، درخواست خود را به پذیرش تلگرام ارسال کنید.';
+        const tgUrl = `${TELEGRAM_BOT_URL}?text=${encodeURIComponent(buildTelegramSlotMessage(found))}`;
+        footerAction = `<a href="${tgUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">تکمیل و ارسال در تلگرام</a>`;
+      } else if (found.status === 'available') {
+        pillClass = 'open';
+        pillLabel = 'خالی • آماده رزرو';
+        depositStatus = 'هنوز رزرو نشده (نیازمند بیعانه ۳۰٪ تا ۵۰٪ هنگام ثبت)';
+        footerNote = 'این زمان هم‌اکنون در تقویم کلینیک خالی است و می‌توانید آن را برای خود انتخاب کنید.';
+        footerAction = `<button type="button" class="btn btn-gold btn-sm" id="select-tracked-slot-btn">انتخاب این نوبت در تقویم</button>`;
+      }
+
+      elTrackerResult.innerHTML = `
+        <div class="status-result-card">
+          <div class="status-result-head">
+            <div class="status-code-wrap">
+              <span style="font-size:0.82rem;color:var(--text-secondary);">نتیجه استعلام کد نوبت</span>
+              <span class="code-badge">${found.slot_id}</span>
+            </div>
+            <span class="status-pill ${pillClass}">${pillLabel}</span>
+          </div>
+
+          <div class="status-meta-grid">
+            <div class="status-meta-item">
+              <div class="status-meta-label">تاریخ پذیرش</div>
+              <div class="status-meta-val">${dateLabel}</div>
+            </div>
+            <div class="status-meta-item">
+              <div class="status-meta-label">ساعت و نوبت</div>
+              <div class="status-meta-val">${found.time_fa} (${found.shift})</div>
+            </div>
+            <div class="status-meta-item">
+              <div class="status-meta-label">لاین تخصصی</div>
+              <div class="status-meta-val">${found.line}</div>
+            </div>
+            <div class="status-meta-item">
+              <div class="status-meta-label">متخصص</div>
+              <div class="status-meta-val">${found.specialist}</div>
+            </div>
+            <div class="status-meta-item">
+              <div class="status-meta-label">وضعیت بیعانه</div>
+              <div class="status-meta-val">${depositStatus}</div>
+            </div>
+          </div>
+
+          <div class="status-result-foot">
+            <span>${footerNote}</span>
+            ${footerAction}
+          </div>
+        </div>
+      `;
+
+      const selectBtn = document.getElementById('select-tracked-slot-btn');
+      if (selectBtn) {
+        selectBtn.addEventListener('click', () => {
+          bookingState.lineFilter = 'all';
+          bookingState.dayFilter = 'all';
+          bookingState.selectedSlotId = found.slot_id;
+          renderAll();
+          document.getElementById('slot-picker').scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      return found;
+    }
+
     function updateKPIs() {
       const total = slotsState.length;
       const available = slotsState.filter(s => s.status === 'available').length;
@@ -1697,15 +1944,16 @@
       const demoCount = slotsState.filter(s => s.demoBooked).length;
       const pct = total ? Math.round((available / total) * 100) : 0;
 
-      elKpiTotal.innerHTML = `${toPersianDigits(total)} <span style="font-size:0.85rem;font-weight:500;color:var(--text-primary)">اسلات</span>`;
-      elKpiAvailable.innerHTML = `${toPersianDigits(available)} <span style="font-size:0.85rem;font-weight:500;color:var(--text-primary)">اسلات</span>`;
+      elKpiTotal.innerHTML = `${toPersianDigits(total)} <span class="kpi-unit">نوبت</span>`;
+      elKpiAvailable.innerHTML = `${toPersianDigits(available)} <span class="kpi-unit">نوبت</span>`;
       elKpiAvailablePct.textContent = `${toPersianDigits(pct)}٪ ظرفیت هفته آماده انتخاب`;
-      elKpiBooked.innerHTML = `${toPersianDigits(booked)} <span style="font-size:0.85rem;font-weight:500;color:var(--text-primary)">اسلات</span>`;
-      elKpiDemoNote.textContent = demoCount > 0
-        ? `شامل ${toPersianDigits(demoCount)} نوبت ثبت آزمایشی در این مرورگر`
-        : 'شامل ثبت‌های قطعی (آماده تست رزرو آزمایشی)';
+      elKpiBooked.innerHTML = `${toPersianDigits(booked)} <span class="kpi-unit">نوبت</span>`;
+      elKpiBookedNote.textContent = demoCount > 0
+        ? `شامل ${toPersianDigits(demoCount)} پیش‌رزرو موقت (در انتظار تأیید بیعانه)`
+        : 'ظرفیت‌های رزروشده در تقویم هفته';
 
       elResetDemoBtn.style.display = demoCount > 0 ? 'inline-flex' : 'none';
+      renderUserDemoSamples();
     }
 
     function renderLineFilters() {
@@ -1818,7 +2066,7 @@
                   <span class="day-badge closed">تعطیل هفتگی</span>
                 </div>
                 <div class="closed-notice">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
                   <span>کلینیک تخصصی سولار روزهای جمعه تعطیل است. لطفاً یکی از روزهای شنبه تا پنج‌شنبه را انتخاب فرمایید.</span>
                 </div>
               </section>
@@ -1852,12 +2100,12 @@
 
           if (slot.demoBooked) {
             badgeClass = 'pill-demo';
-            badgeLabel = 'رزروشده (آزمایشی)';
-            bottomAction = 'ثبت موقت در مرورگر';
+            badgeLabel = 'پیش‌رزرو موقت';
+            bottomAction = 'قابل استعلام با کد نوبت';
           } else if (isSelected) {
             badgeClass = 'pill-selected';
             badgeLabel = 'انتخاب‌شده ✓';
-            bottomAction = 'آماده ارسال و ثبت';
+            bottomAction = 'آماده ارسال درخواست';
           } else if (isAvailable) {
             badgeClass = 'pill-available';
             badgeLabel = 'خالی • قابل انتخاب';
@@ -1880,9 +2128,7 @@
                 <span class="slot-status-pill ${badgeClass}">${badgeLabel}</span>
               </div>
               <div class="slot-line">${slot.line}</div>
-              <div style="font-size:0.8rem;color:${isAvailable ? 'var(--text-secondary)' : 'var(--text-muted)'};">
-                متخصص: <strong style="color:${isAvailable ? 'var(--text-primary)' : 'var(--text-muted)'};">${slot.specialist}</strong>
-              </div>
+              <div class="slot-specialist">متخصص: <strong>${slot.specialist}</strong></div>
               <div class="slot-bottom">
                 <span class="slot-id-code">${slot.slot_id}</span>
                 <span>${bottomAction}</span>
@@ -1905,7 +2151,7 @@
         `);
       });
 
-      elFilteredCountHint.textContent = `نمایش ${toPersianDigits(totalVisibleSlots)} اسلات منطبق`;
+      elFilteredCountHint.textContent = `نمایش ${toPersianDigits(totalVisibleSlots)} نوبت منطبق`;
 
       if (htmlParts.length === 0) {
         elDaysList.innerHTML = `
@@ -1936,7 +2182,7 @@
 
       const lines = [
         'سلام وقت بخیر، درخواست ثبت نوبت از تقویم زنده کلینیک تخصصی سولار دارم:',
-        `• کد اسلات: ${slot.slot_id}`,
+        `• کد نوبت: ${slot.slot_id}`,
         `• تاریخ: ${fullDateLabel}`,
         `• ساعت: ${slot.time_fa} (${slot.shift})`,
         `• لاین تخصصی: ${slot.line}`,
@@ -1959,11 +2205,11 @@
         bookingState.selectedSlotId = null;
         elSelectedEmpty.style.display = 'block';
         elSelectedDetails.classList.remove('visible');
-        elTelegramBtn.href = 'https://t.me/SolarClinicDemo_bot';
+        elTelegramBtn.href = TELEGRAM_BOT_URL;
         elTelegramBtn.classList.add('is-disabled');
         elTelegramBtn.setAttribute('aria-disabled', 'true');
         elDemoBookBtn.disabled = true;
-        elPreviewText.textContent = 'پس از انتخاب یک نوبت خالی، متن آماده پیام تلگرام شامل کد اسلات، تاریخ، ساعت، متخصص و شرط بیعانه ۳۰٪ تا ۵۰٪ در این بخش ساخته می‌شود.';
+        elPreviewText.textContent = 'پس از انتخاب یک نوبت خالی، متن آماده پیام پذیرش شامل کد نوبت، تاریخ، ساعت، متخصص و شرط بیعانه در این بخش نمایش داده می‌شود.';
         return;
       }
 
@@ -1978,7 +2224,7 @@
       elSelSpecialist.textContent = slot.specialist;
 
       const msgText = buildTelegramSlotMessage(slot);
-      elTelegramBtn.href = `https://t.me/SolarClinicDemo_bot?text=${encodeURIComponent(msgText)}`;
+      elTelegramBtn.href = `${TELEGRAM_BOT_URL}?text=${encodeURIComponent(msgText)}`;
       elTelegramBtn.classList.remove('is-disabled');
       elTelegramBtn.setAttribute('aria-disabled', 'false');
       elDemoBookBtn.disabled = false;
@@ -2001,9 +2247,24 @@
       renderDayFilters();
       renderSlotsList();
       updateBookingPanel();
+      if (lastTrackedCode) {
+        trackBookingCode(lastTrackedCode);
+      }
     }
 
-    // Event Listeners
+    // Tracker Listeners
+    elTrackerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      trackBookingCode(elTrackInput.value);
+    });
+
+    document.getElementById('tracker-samples').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-sample-code]');
+      if (!chip) return;
+      trackBookingCode(chip.dataset.sampleCode);
+    });
+
+    // Slot Picker Listeners
     elOnlyAvailableToggle.addEventListener('change', (e) => {
       bookingState.onlyAvailable = e.target.checked;
       renderSlotsList();
@@ -2023,18 +2284,18 @@
       const slot = getSelectedSlot();
       if (!slot || slot.status !== 'available') {
         e.preventDefault();
-        showFeedback('warn', 'لطفاً ابتدا یکی از نوبت‌های «خالی» با حاشیه طلایی را انتخاب کنید تا لینک تلگرام ساخته شود.');
+        showFeedback('warn', 'لطفاً ابتدا یکی از نوبت‌های «خالی» تقویم را انتخاب نمایید.');
       }
     });
 
     elDemoBookBtn.addEventListener('click', () => {
       const slot = getSelectedSlot();
       if (!slot || slot.status !== 'available') {
-        showFeedback('warn', 'لطفاً ابتدا یک اسلات خالی را انتخاب کنید.');
+        showFeedback('warn', 'لطفاً ابتدا یک زمان خالی را انتخاب کنید.');
         return;
       }
 
-      const bookedName = bookingState.clientName.trim() || 'مراجعه‌کننده آزمایشی';
+      const bookedName = bookingState.clientName.trim() || 'مراجعه‌کننده';
       slot.status = 'booked';
       slot.demoBooked = true;
       const demoIds = slotsState.filter(s => s.demoBooked).map(s => s.slot_id);
@@ -2049,7 +2310,7 @@
 
       showFeedback(
         'success',
-        `<strong>رزرو آزمایشی ثبت شد:</strong> اسلات <code style="direction:ltr;display:inline-block;color:var(--gold-light);">${bookedId}</code> (${bookedDate} ساعت ${bookedTime}) برای <strong>${bookedName}</strong> به‌صورت موقت در وضعیت «رزروشده» قرار گرفت و در پنل مدیریت همگام‌سازی شد. در نسخه عملیاتی، قفل نهایی صندلی پس از تأیید بیعانه ۳۰٪ تا ۵۰٪ انجام می‌شود.`
+        `<strong>پیش‌رزرو موقت (در انتظار تأیید بیعانه):</strong> کد <code style="direction:ltr;display:inline-block;color:var(--gold-light);">${bookedId}</code> (${bookedDate} ساعت ${bookedTime}) برای <strong>${escapeHtml(bookedName)}</strong> ثبت شد و از بخش «پیگیری وضعیت نوبت» قابل استعلام است. قفل قطعی صندلی پس از تأیید بیعانه ۳۰٪ تا ۵۰٪ انجام می‌شود.`
       );
     });
 
@@ -2061,7 +2322,7 @@
       renderAll();
     });
 
-    // Keep synced if user reserves or resets from another tab (e.g. portal.html)
+    // Keep synced with portal.html via shared localStorage
     window.addEventListener('storage', (e) => {
       if (e.key === DEMO_STORAGE_KEY) {
         slotsState = buildSlotsStateFromStorage();
@@ -2110,9 +2371,9 @@
       });
     });
 
-    // Expose cleanly for automated verification / future n8n integration
     window.SOLAR_AVAILABILITY_DATA = AVAILABILITY_DATA;
     window.getSelectedBookingSlot = getSelectedSlot;
+    window.trackBookingCode = trackBookingCode;
 
     // Boot
     renderAll();

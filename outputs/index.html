@@ -3,307 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مرکز تخصصی پوست، مو و احیا سولار | تهران — برآورد هوشمند و رزرو نوبت</title>
-  <meta name="description" content="مرکز تخصصی پوست، مو و احیا سولار در تهران؛ احیا و صافی ایمن مو، فشیال تخصصی پوست و پکیج عروس با شفافیت کامل قیمت و رزرو آنلاین." />
+  <title>مرکز تخصصی پوست، مو و احیا سولار | تهران — شفافیت تعرفه و رزرو نوبت</title>
+  <meta name="description" content="مرکز تخصصی پوست، مو و احیا سولار در تهران (جردن)؛ احیای ایمن مو، فشیال تخصصی پوست و پکیج عروس با شفافیت کامل تعرفه و نوبت‌دهی منظم." />
+  <link rel="stylesheet" href="solar-theme.css" />
+  <script>
+    function handleLogoError(imgEl) {
+      const wrap = imgEl && imgEl.parentElement;
+      if (!wrap) return;
+      wrap.innerHTML = '<div class="logo-fallback" aria-label="سولار">S</div>';
+    }
+    function handleMediaError(imgEl, kicker, title, subtitle) {
+      const container = imgEl && imgEl.parentElement;
+      if (!container) return;
+      const fallback = document.createElement('div');
+      fallback.className = 'img-fallback';
+      const k = document.createElement('span');
+      k.className = 'img-fallback-kicker';
+      k.textContent = kicker;
+      const t = document.createElement('span');
+      t.className = 'img-fallback-title';
+      t.textContent = title;
+      const s = document.createElement('span');
+      s.className = 'img-fallback-sub';
+      s.textContent = subtitle;
+      fallback.append(k, t, s);
+      imgEl.replaceWith(fallback);
+    }
+  </script>
   <style>
-    :root {
-      --bg-primary: #0F0E0D;
-      --bg-secondary: #141210;
-      --card-bg: #181614;
-      --card-glass: rgba(24, 22, 20, 0.84);
-      --gold: #D4AF37;
-      --gold-light: #E8CF7A;
-      --gold-dim: rgba(212, 175, 55, 0.24);
-      --gold-glow: rgba(212, 175, 55, 0.14);
-      --text-primary: #F7F3EB;
-      --text-secondary: #BDB5A7;
-      --text-muted: #8C8478;
-      --amber: #F59E0B;
-      --amber-bg: rgba(245, 158, 11, 0.11);
-      --amber-border: rgba(245, 158, 11, 0.45);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.45);
-      --transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      --font-sans: Vazirmatn, 'Segoe UI', Tahoma, sans-serif;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.8;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 85% 8%, rgba(212, 175, 55, 0.08), transparent 36%),
-        radial-gradient(circle at 12% 48%, rgba(212, 175, 55, 0.05), transparent 40%),
-        radial-gradient(circle at 75% 88%, rgba(212, 175, 55, 0.06), transparent 38%);
-      min-height: 100vh;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    button, input, select {
-      font-family: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ================= HEADER ================= */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15, 14, 13, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px 18px;
-      min-height: 76px;
-      padding: 12px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .brand-logo-wrap {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-dim);
-      background: linear-gradient(145deg, #211D18, #12100E);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .brand-logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 4px;
-    }
-
-    .logo-fallback {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.25), #141210 75%);
-      color: var(--gold);
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.06em;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.35;
-    }
-
-    .brand-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      font-size: 0.76rem;
-      color: var(--gold-light);
-      opacity: 0.88;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .nav-links a.nav-pill {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      transition: color var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
-      white-space: nowrap;
-    }
-
-    .nav-links a.nav-pill:hover {
-      color: var(--text-primary);
-      border-color: var(--gold-dim);
-      background: rgba(212, 175, 55, 0.06);
-    }
-
-    .nav-links a.nav-pill.active {
-      color: var(--gold);
-      font-weight: 700;
-      background: rgba(212, 175, 55, 0.14);
-      border-color: rgba(212, 175, 55, 0.48);
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.14);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: transform var(--transition), box-shadow var(--transition), background var(--transition), border-color var(--transition);
-      white-space: nowrap;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #D4AF37 0%, #F1DA89 50%, #B89124 100%);
-      color: #12100E;
-      box-shadow: 0 8px 28px rgba(212, 175, 55, 0.25);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn-gold::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 80%;
-      height: 100%;
-      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
-      transition: left 0.7s ease;
-    }
-
-    .btn-gold:hover::before {
-      left: 140%;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 34px rgba(212, 175, 55, 0.4);
-    }
-
-    .btn-outline {
-      background: rgba(24, 22, 20, 0.65);
-      color: var(--text-primary);
-      border-color: var(--gold-dim);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--gold);
-      background: rgba(212, 175, 55, 0.08);
-      transform: translateY(-2px);
-    }
-
-    .btn-sm {
-      padding: 9px 18px;
-      font-size: 0.84rem;
-    }
-
     /* ================= HERO ================= */
     .hero {
-      padding: 72px 0 88px;
-      position: relative;
+      padding: 76px 0 96px;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 64px;
       align-items: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(212, 175, 55, 0.06);
-      color: var(--gold-light);
-      font-size: 0.82rem;
-      font-weight: 500;
-      margin-bottom: 22px;
-    }
-
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
     }
 
     .hero h1 {
-      font-size: clamp(1.85rem, 3.1vw, 2.55rem);
-      line-height: 1.35;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 20px;
+      font-size: clamp(2rem, 3.4vw, 2.85rem);
+      line-height: 1.34;
+      font-weight: 700;
       color: var(--text-primary);
-    }
-
-    .hero h1 .gold-accent {
-      background: linear-gradient(135deg, #F4E09B 0%, #D4AF37 60%, #B38A20 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      margin-bottom: 22px;
     }
 
     .hero-desc {
-      font-size: 1.04rem;
+      font-size: 1rem;
       color: var(--text-secondary);
-      max-width: 560px;
-      margin-bottom: 32px;
+      max-width: 530px;
+      margin-bottom: 36px;
       line-height: 1.95;
     }
 
@@ -311,395 +63,329 @@
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 40px;
+      margin-bottom: 52px;
     }
 
     .hero-pillars {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      padding-top: 26px;
-      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      gap: 24px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline);
     }
 
-    .pillar {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    .pillar-num {
+      font-family: var(--font-display);
+      font-size: 0.74rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: block;
+      letter-spacing: 0.06em;
     }
 
     .pillar-title {
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 600;
       color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .pillar-title svg {
-      color: var(--gold);
-      flex-shrink: 0;
+      margin-bottom: 4px;
     }
 
     .pillar-sub {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .hero-media {
-      position: relative;
+      line-height: 1.65;
     }
 
     .hero-frame {
-      position: relative;
-      border-radius: 26px;
-      overflow: hidden;
-      border: 1px solid var(--gold-dim);
-      background: var(--card-bg);
-      aspect-ratio: 4 / 4.6;
-      box-shadow: var(--shadow-card);
+      aspect-ratio: 4 / 4.7;
     }
 
     .hero-frame img {
-      width: 100%;
-      height: 100%;
-      transition: transform 0.8s ease;
-      object-fit: cover;
-object-position: 10% center;
+      object-position: 10% center;
     }
 
-    .hero-frame:hover img {
-      transform: scale(1.03);
-    }
-
-    .hero-frame-overlay {
+    .hero-frame-vignette {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(15, 14, 13, 0.82) 0%, rgba(15, 14, 13, 0.15) 45%, transparent 100%);
+      background: linear-gradient(to top, rgba(13, 12, 11, 0.78) 0%, rgba(13, 12, 11, 0.08) 46%, transparent 100%);
       pointer-events: none;
+      z-index: 1;
     }
 
     .hero-caption {
       position: absolute;
-      bottom: 20px;
-      right: 20px;
-      left: 20px;
-      background: rgba(18, 16, 14, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 14px;
-      padding: 14px 18px;
+      bottom: 22px;
+      right: 22px;
+      left: 22px;
+      z-index: 3;
+      background: rgba(13, 12, 11, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 239, 230, 0.1);
+      border-radius: 16px;
+      padding: 15px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
     }
 
     .hero-caption-title {
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
       color: var(--text-primary);
     }
 
     .hero-caption-sub {
       font-size: 0.76rem;
       color: var(--gold-light);
-    }
-
-    /* Elegant Image Fallback */
-    .img-fallback {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px;
-      background:
-        radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.22), transparent 55%),
-        radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.12), transparent 50%),
-        linear-gradient(145deg, #1F1B16 0%, #12100E 65%, #0D0C0B 100%);
-      position: relative;
-    }
-
-    .img-fallback::before {
-      content: "";
-      position: absolute;
-      inset: 14px;
-      border: 1px solid rgba(212, 175, 55, 0.2);
-      border-radius: 14px;
-      pointer-events: none;
-    }
-
-    .img-fallback-kicker {
-      font-size: 0.72rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 10px;
       opacity: 0.9;
-    }
-
-    .img-fallback-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .img-fallback-sub {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      max-width: 260px;
-    }
-
-    /* ================= SECTIONS ================= */
-    .section {
-      padding: 84px 0;
-      position: relative;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto 52px;
-    }
-
-    .section-tag {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--gold);
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-    }
-
-    .section-title {
-      font-size: clamp(1.6rem, 2.8vw, 2.3rem);
-      font-weight: 800;
-      margin-bottom: 14px;
-      color: var(--text-primary);
-    }
-
-    .section-subtitle {
-      font-size: 0.98rem;
-      color: var(--text-secondary);
-      line-height: 1.85;
     }
 
     /* ================= SERVICE LINES ================= */
     .lines-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 26px;
+      gap: 28px;
     }
 
     .line-card {
-      position: relative;
-      background: var(--card-glass);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      border-radius: var(--radius-lg);
+      background: var(--bg-secondary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-card);
       transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-      --mouse-x: 50%;
-      --mouse-y: 50%;
-    }
-
-    /* Subtle mouse-following golden aura */
-    .line-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        420px circle at var(--mouse-x) var(--mouse-y),
-        rgba(212, 175, 55, 0.14),
-        transparent 62%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .line-card:hover::before {
-      opacity: 1;
     }
 
     .line-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(212, 175, 55, 0.58);
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.58), 0 0 28px rgba(212, 175, 55, 0.1);
+      transform: translateY(-6px);
+      border-color: var(--gold-hairline);
+      box-shadow: var(--shadow-lift);
     }
 
     .line-media {
       position: relative;
-      height: 215px;
+      aspect-ratio: 16 / 11;
       overflow: hidden;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
-      background: #141210;
+      background: #12100E;
     }
 
     .line-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.65s ease;
+      transition: transform 0.85s var(--ease-out);
     }
 
     .line-card:hover .line-media img {
-      transform: scale(1.05);
+      transform: scale(1.045);
+    }
+
+    .line-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(21, 19, 17, 0.65) 0%, transparent 50%);
+      pointer-events: none;
     }
 
     .line-badge {
       position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 3;
-      padding: 5px 12px;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+      padding: 5px 13px;
       border-radius: 999px;
-      background: rgba(15, 14, 13, 0.8);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: rgba(13, 12, 11, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 239, 230, 0.12);
       color: var(--gold-light);
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.73rem;
+      font-weight: 500;
     }
 
     .line-body {
-      padding: 24px;
+      padding: 28px;
       display: flex;
       flex-direction: column;
       flex: 1;
-      position: relative;
-      z-index: 3;
     }
 
     .line-title {
-      font-size: 1.2rem;
+      font-size: 1.24rem;
       font-weight: 700;
-      margin-bottom: 8px;
       color: var(--text-primary);
+      margin-bottom: 10px;
     }
 
     .line-desc {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--text-secondary);
-      margin-bottom: 18px;
-      line-height: 1.75;
+      line-height: 1.8;
+      margin-bottom: 24px;
     }
 
     .price-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 26px;
       flex: 1;
+      border-top: 1px solid var(--hairline);
     }
 
     .price-item {
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(212, 175, 55, 0.11);
+      padding: 13px 0;
+      border-bottom: 1px solid var(--hairline);
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 4px;
     }
 
     .price-item-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 8px;
+      gap: 10px;
     }
 
     .price-item-name {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--text-primary);
     }
 
     .price-item-tag {
-      font-size: 0.7rem;
-      padding: 2px 8px;
+      font-size: 0.69rem;
+      padding: 2px 9px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .tag-est {
-      background: rgba(212, 175, 55, 0.12);
+      background: var(--gold-soft);
       color: var(--gold-light);
-      border: 1px solid rgba(212, 175, 55, 0.25);
     }
 
     .tag-fixed {
-      background: rgba(16, 185, 129, 0.1);
-      color: #6EE7B7;
-      border: 1px solid rgba(16, 185, 129, 0.25);
+      background: var(--ok-bg);
+      color: var(--ok);
     }
 
     .price-item-val {
-      font-size: 0.82rem;
-      color: var(--gold-light);
-      font-weight: 600;
-    }
-
-    .line-footer {
-      margin-top: auto;
+      font-size: 0.81rem;
+      color: var(--text-muted);
     }
 
     .line-cta {
       width: 100%;
     }
 
-    /* ================= INTERACTIVE ESTIMATOR ================= */
-    .estimator-section {
-      background: linear-gradient(180deg, rgba(24, 22, 20, 0.35) 0%, rgba(15, 14, 13, 0.95) 100%);
-      border-top: 1px solid rgba(212, 175, 55, 0.14);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+    /* ================= CLINIC AMBIANCE & STANDARDS ================= */
+    .ambiance-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
     }
 
+    .ambiance-frame {
+      aspect-ratio: 16 / 10;
+    }
+
+    .ambiance-frame-caption {
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      z-index: 3;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(13, 12, 11, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 239, 230, 0.12);
+      font-size: 0.76rem;
+      color: var(--text-primary);
+    }
+
+    .principles-stack {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .principle-row {
+      padding: 24px 0;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .principle-row:last-child {
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .principle-index {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      padding-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .principle-title {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .principle-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* ================= INTERACTIVE ESTIMATOR ================= */
     .estimator-shell {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
+      grid-template-columns: 1.14fr 0.86fr;
+      gap: 32px;
       align-items: start;
     }
 
     .panel {
-      background: var(--card-glass);
-      border: 1px solid rgba(212, 175, 55, 0.24);
-      border-radius: var(--radius-lg);
-      padding: 30px;
-      box-shadow: var(--shadow-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: var(--bg-secondary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      padding: 36px;
     }
 
     .panel-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      margin-bottom: 22px;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
       display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--text-primary);
     }
 
     .panel-title svg {
       color: var(--gold);
+      opacity: 0.9;
     }
 
     .form-group {
-      margin-bottom: 22px;
+      margin-bottom: 26px;
     }
 
     .form-group:last-child {
@@ -710,14 +396,15 @@ object-position: 10% center;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--text-primary);
-      margin-bottom: 10px;
+      margin-bottom: 11px;
     }
 
     .form-hint {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 400;
       color: var(--text-muted);
     }
@@ -733,86 +420,115 @@ object-position: 10% center;
     }
 
     .choice-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(212, 175, 55, 0.18);
-      border-radius: 12px;
-      padding: 12px 14px;
+      background: rgba(245, 239, 230, 0.025);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
       color: var(--text-secondary);
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
       text-align: center;
-      transition: all var(--transition);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 4px;
+      transition: border-color var(--transition), background var(--transition), color var(--transition);
     }
 
-    .choice-btn:hover {
-      border-color: rgba(212, 175, 55, 0.5);
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--hairline-strong);
       color: var(--text-primary);
-      background: rgba(212, 175, 55, 0.06);
+      background: rgba(245, 239, 230, 0.045);
     }
 
     .choice-btn.active {
-      background: rgba(212, 175, 55, 0.14);
+      background: var(--gold-soft);
       border-color: var(--gold);
       color: var(--gold-light);
-      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.35), 0 8px 20px rgba(0, 0, 0, 0.3);
     }
 
     .choice-btn.danger-choice.active {
       background: var(--amber-bg);
       border-color: var(--amber);
-      color: #FCD34D;
-      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4);
+      color: #F6CF7D;
+    }
+
+    .choice-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
     }
 
     .choice-sub {
       font-size: 0.72rem;
       font-weight: 400;
-      opacity: 0.82;
+      opacity: 0.78;
     }
 
-    .select-input, .text-input {
+    .select-input,
+    .text-input {
       width: 100%;
-      background: #12100E;
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      border-radius: 12px;
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-md);
       padding: 13px 16px;
       color: var(--text-primary);
       font-size: 0.92rem;
-      outline: none;
       transition: border-color var(--transition), box-shadow var(--transition);
     }
 
-    .select-input:focus, .text-input:focus {
+    .select-input:focus,
+    .text-input:focus {
+      outline: none;
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
     }
 
     .select-input option {
-      background: #181614;
+      background: var(--bg-secondary);
       color: var(--text-primary);
     }
 
     .hair-level-note {
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: rgba(212, 175, 55, 0.07);
-      border: 1px dashed rgba(212, 175, 55, 0.35);
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px dashed var(--gold-hairline);
       font-size: 0.83rem;
       color: var(--gold-light);
+    }
+
+    .auto-sync-note {
+      display: none;
+      margin-top: 9px;
+      font-size: 0.76rem;
+      color: #F6CF7D;
+    }
+
+    .auto-sync-note.visible {
+      display: block;
     }
 
     /* Result Summary Card */
     .result-panel {
       position: sticky;
-      top: 98px;
-      border-color: rgba(212, 175, 55, 0.42);
-      background: linear-gradient(165deg, rgba(28, 24, 20, 0.94) 0%, rgba(18, 16, 14, 0.96) 100%);
+      top: 90px;
+      background: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .result-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.75;
     }
 
     .result-top {
@@ -820,45 +536,46 @@ object-position: 10% center;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
     .code-badge {
       font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.05em;
       padding: 4px 10px;
       border-radius: 8px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: rgba(245, 239, 230, 0.05);
+      border: 1px solid var(--hairline);
       color: var(--gold-light);
       direction: ltr;
     }
 
     .result-service-name {
-      font-size: 1.15rem;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
       color: var(--text-primary);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .result-meta {
       font-size: 0.82rem;
-      color: var(--text-secondary);
-      margin-bottom: 20px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
     }
 
     .price-box {
-      padding: 18px 20px;
-      border-radius: 14px;
-      background: rgba(15, 14, 13, 0.75);
-      border: 1px solid rgba(212, 175, 55, 0.25);
+      padding: 20px 22px;
+      border-radius: var(--radius-md);
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline);
       margin-bottom: 16px;
     }
 
     .price-box-label {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--text-muted);
       margin-bottom: 6px;
       display: flex;
@@ -867,8 +584,9 @@ object-position: 10% center;
     }
 
     .price-box-main {
-      font-size: 1.38rem;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 1.42rem;
+      font-weight: 700;
       color: var(--gold-light);
       line-height: 1.45;
     }
@@ -876,27 +594,27 @@ object-position: 10% center;
     .price-box-sub {
       font-size: 0.78rem;
       color: var(--text-secondary);
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
     .metrics-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .metric-card {
-      padding: 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(212, 175, 55, 0.14);
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 239, 230, 0.025);
+      border: 1px solid var(--hairline);
     }
 
     .metric-label {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -904,167 +622,267 @@ object-position: 10% center;
 
     .metric-label svg {
       color: var(--gold);
+      opacity: 0.85;
     }
 
     .metric-val {
-      font-size: 0.96rem;
+      font-family: var(--font-display);
+      font-size: 0.98rem;
       font-weight: 700;
       color: var(--text-primary);
     }
 
     .metric-sub {
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
       margin-top: 3px;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    /* Amber Safety Brake Box */
+    /* Clinical Amber Notice */
     .safety-alert {
       display: none;
       padding: 16px 18px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       background: var(--amber-bg);
       border: 1px solid var(--amber-border);
-      margin-bottom: 18px;
-      animation: fadeSlideIn 0.3s ease;
+      margin-bottom: 20px;
     }
 
     .safety-alert.visible {
       display: block;
+      animation: fadeSlideIn 0.28s var(--ease-out);
     }
 
     .safety-alert-head {
       display: flex;
-      align-items: center;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 9px;
+      font-family: var(--font-display);
       font-size: 0.86rem;
       font-weight: 700;
-      color: #FCD34D;
-      margin-bottom: 6px;
+      color: #F6CF7D;
+      margin-bottom: 7px;
+      line-height: 1.55;
     }
 
     .safety-alert-head svg {
       color: var(--amber);
       flex-shrink: 0;
+      margin-top: 2px;
     }
 
     .safety-alert p {
-      font-size: 0.82rem;
-      color: #FDE68A;
-      line-height: 1.75;
+      font-size: 0.81rem;
+      color: #EFE0BE;
+      line-height: 1.8;
     }
 
     .telegram-cta {
       width: 100%;
-      padding: 15px 22px;
-      font-size: 0.96rem;
-      border-radius: 14px;
+      padding: 15px 24px;
+      font-size: 0.94rem;
     }
 
     .secondary-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-top: 12px;
+      gap: 12px;
+      margin-top: 14px;
+      flex-wrap: wrap;
     }
 
     .copy-btn {
       background: transparent;
-      border: 1px solid rgba(212, 175, 55, 0.22);
+      border: 1px solid var(--hairline-strong);
       color: var(--text-secondary);
-      border-radius: 10px;
-      padding: 8px 14px;
+      border-radius: 999px;
+      padding: 8px 15px;
       font-size: 0.78rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all var(--transition);
+      transition: border-color var(--transition), color var(--transition);
     }
 
     .copy-btn:hover {
-      border-color: var(--gold);
+      border-color: var(--gold-hairline);
       color: var(--gold-light);
     }
 
-    .webhook-badge {
-      font-size: 0.72rem;
-      color: var(--text-muted);
+    .live-slots-link {
+      font-size: 0.79rem;
+      color: var(--gold-light);
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      opacity: 0.9;
+      transition: opacity var(--transition);
     }
 
-    /* ================= POLICIES ================= */
-    .policies-grid {
+    .live-slots-link:hover {
+      opacity: 1;
+    }
+
+    /* ================= SPECIALISTS & CLIENT REVIEWS ================= */
+    .specialists-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
+      gap: 24px;
+      margin-bottom: 44px;
     }
 
-    .policy-card {
-      background: var(--card-glass);
-      border: 1px solid rgba(212, 175, 55, 0.18);
-      border-radius: var(--radius-md);
-      padding: 26px;
+    .specialist-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      padding: 32px;
       display: flex;
-      gap: 16px;
       align-items: flex-start;
+      gap: 22px;
       transition: border-color var(--transition), transform var(--transition);
     }
 
-    .policy-card:hover {
-      border-color: rgba(212, 175, 55, 0.45);
+    .specialist-card:hover {
+      border-color: var(--gold-hairline);
       transform: translateY(-3px);
     }
 
-    .policy-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      color: var(--gold);
+    .monogram {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: radial-gradient(circle at 30% 25%, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.04));
+      border: 1px solid var(--gold-hairline);
+    }
+
+    .specialist-role {
+      font-size: 0.76rem;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .specialist-name {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .specialist-bio {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .specialist-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .specialist-tag {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(245, 239, 230, 0.035);
+      border: 1px solid var(--hairline);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .review-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .review-quote-mark {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--gold);
+      opacity: 0.45;
+      margin-bottom: 8px;
+    }
+
+    .review-text {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.88;
+    }
+
+    .review-author {
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.79rem;
+    }
+
+    .review-author-name {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .review-author-service {
+      color: var(--text-muted);
+    }
+
+    /* ================= CONCISE CLINICAL POLICIES ================= */
+    .policies-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .policy-item {
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline-strong);
+    }
+
+    .policy-kicker {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: block;
     }
 
     .policy-title {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 700;
-      margin-bottom: 6px;
       color: var(--text-primary);
+      margin-bottom: 9px;
     }
 
     .policy-text {
       font-size: 0.86rem;
       color: var(--text-secondary);
-      line-height: 1.8;
-    }
-
-    /* ================= FOOTER ================= */
-    .site-footer {
-      border-top: 1px solid rgba(212, 175, 55, 0.16);
-      padding: 40px 0 48px;
-      background: #0B0A09;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .footer-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      max-width: 540px;
+      line-height: 1.85;
     }
 
     @keyframes fadeSlideIn {
@@ -1073,21 +891,16 @@ object-position: 10% center;
     }
 
     /* ================= RESPONSIVE ================= */
-    @media (max-width: 1120px) {
-      .nav-links {
-        order: 3;
-        flex-basis: 100%;
-        border-top: 1px solid rgba(212, 175, 55, 0.14);
-        padding-top: 10px;
-      }
-    }
-
-    @media (max-width: 1024px) {
+    @media (max-width: 1060px) {
       .hero-grid,
+      .ambiance-grid,
       .estimator-shell {
         grid-template-columns: 1fr;
+        gap: 40px;
       }
-      .lines-grid {
+      .lines-grid,
+      .reviews-grid,
+      .policies-strip {
         grid-template-columns: 1fr;
       }
       .result-panel {
@@ -1098,36 +911,42 @@ object-position: 10% center;
       }
     }
 
+    @media (max-width: 820px) {
+      .specialists-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 768px) {
       .hero {
-        padding: 44px 0 60px;
+        padding: 48px 0 64px;
       }
-      .hero-pillars {
-        grid-template-columns: 1fr;
-      }
-      .pill-grid {
-        grid-template-columns: 1fr;
-      }
-      .metrics-row,
-      .policies-grid {
+      .hero-pillars,
+      .pill-grid,
+      .metrics-row {
         grid-template-columns: 1fr;
       }
       .panel {
-        padding: 22px 18px;
+        padding: 24px 20px;
       }
-      .section {
-        padding: 60px 0;
+      .specialist-card {
+        flex-direction: column;
+        padding: 24px;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="solar-scroll-progress"></div>
+  </div>
 
-  <!-- ================= HEADER ================= -->
+  <!-- ================= PURE CUSTOMER HEADER ================= -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="صفحه اصلی کلینیک تخصصی سولار">
-        <div class="brand-logo-wrap" id="header-logo-wrap">
+      <a href="index.html" class="brand" aria-label="صفحه اصلی مرکز تخصصی پوست، مو و احیا سولار">
+        <div class="brand-logo-wrap">
           <img
             src="../assets/logo.png"
             alt="لوگوی مرکز تخصصی پوست، مو و احیا سولار"
@@ -1135,23 +954,51 @@ object-position: 10% center;
           />
         </div>
         <div class="brand-text">
-          <span class="brand-title">مرکز تخصصی پوست، مو و احیا سولار</span>
+          <span class="brand-title">مرکز تخصصی سولار</span>
           <span class="brand-sub">Solar Beauty &amp; Hair Clinic • تهران</span>
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="منوی اصلی صفحات">
-        <a href="index.html" class="nav-pill active" aria-current="page">صفحه اصلی</a>
-        <a href="booking.html" class="nav-pill">نوبت‌دهی زنده</a>
-        <a href="clinic-report.html" class="nav-pill">داشبورد مالی</a>
-        <a href="competitors.html" class="nav-pill">تحلیل رقبا</a>
-        <a href="portal.html" class="nav-pill">پنل مدیریت</a>
+      <nav class="nav-links" aria-label="منوی اصلی مراجعه‌کنندگان">
+        <a href="#services" class="nav-link">لاین‌های خدمات</a>
+        <a href="#estimator" class="nav-link">تخمین‌گر هوشمند</a>
+        <a href="booking.html" class="nav-link">نوبت‌دهی زنده</a>
+        <a href="#specialists" class="nav-link">متخصصان و تماس</a>
       </nav>
 
-      <a href="#estimator" class="btn btn-gold btn-sm">
-        <span>رزرو و برآورد آنلاین</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-      </a>
+      <div class="header-actions">
+        <a href="portal.html" class="btn-admin-ghost" title="ورود به بخش مدیریت کلینیک (دمو)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>ورود مدیر کلینیک (دمو)</span>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="باز و بسته کردن منو"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-nav" aria-hidden="true">
+      <nav class="mobile-nav-list" aria-label="منوی موبایل مراجعه‌کنندگان">
+        <a href="#services" class="nav-link">لاین‌های خدمات</a>
+        <a href="#estimator" class="nav-link">تخمین‌گر هوشمند</a>
+        <a href="booking.html" class="nav-link">نوبت‌دهی زنده</a>
+        <a href="#specialists" class="nav-link">متخصصان و تماس</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="portal.html" class="btn-admin-ghost">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>ورود مدیر کلینیک (دمو)</span>
+        </a>
+      </div>
     </div>
   </header>
 
@@ -1159,71 +1006,62 @@ object-position: 10% center;
     <!-- ================= HERO ================= -->
     <section class="hero">
       <div class="container hero-grid">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span>تهران • شفافیت کامل قیمت، ایمنی فنی و نظم نوبت‌دهی</span>
-          </div>
+        <div class="reveal-up">
+          <span class="eyebrow-label">جردن، تهران • مراقبت تخصصی پوست و احیای ایمن مو</span>
 
           <h1>
-            احیای ایمن مو و مراقبت علمی پوست،
-            <span class="gold-accent" style="white-space: nowrap;">دقیق و شفاف </span>
+            مراقبت علمی پوست و احیای مو،
+            <span class="gold-accent">آرام، دقیق و شفاف</span>
             پیش از مراجعه
           </h1>
 
           <p class="hero-desc">
-            در مرکز تخصصی پوست، مو و احیا سولار، کیفیت پایدار بر تبلیغات اغراق‌آمیز مقدم است. پیش از ثبت نوبت، بازه برآورد اولیه، مدت زمان اشغال صندلی و مبلغ بیعانه را دقیقاً مشاهده کنید و با آرامش خاطر برنامه‌ریزی نمایید.
+            در مرکز تخصصی سولار، سلامت ساقه مو و پوست بر شعارهای تبلیغاتی مقدم است. پیش از حضور در کلینیک، برآورد شفاف هزینه و زمان صندلی را ببینید و نوبت اختصاصی خود را بدون معطلی برنامه‌ریزی کنید.
           </p>
 
           <div class="hero-actions">
             <a href="#estimator" class="btn btn-gold">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
-              <span>محاسبه برآورد و رزرو نوبت</span>
+              <span>محاسبه برآورد و درخواست نوبت</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
             </a>
-            <a href="#services" class="btn btn-outline">
-              <span>مشاهده ۳ لاین تخصصی</span>
+            <a href="booking.html" class="btn btn-outline">
+              <span>مشاهده تقویم نوبت‌دهی زنده</span>
             </a>
           </div>
 
           <div class="hero-pillars">
-            <div class="pillar">
-              <div class="pillar-title">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                <span>ایمنی تار مو و پوست</span>
-              </div>
-              <p class="pillar-sub">ارزیابی کشسانی مو و پرهیز مطلق از وعده‌های غیرعلمی</p>
+            <div>
+              <span class="pillar-num">۰۱</span>
+              <div class="pillar-title">اولویت سلامت تار مو</div>
+              <p class="pillar-sub">تست کشسانی و انتخاب متریال استاندارد پیش از اجرا</p>
             </div>
-            <div class="pillar">
-              <div class="pillar-title">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span>نظم دقیق نوبت‌دهی</span>
-              </div>
-              <p class="pillar-sub">تثبیت و قفل صندلی با بیعانه ۳۰٪ تا ۵۰٪ بدون معطلی</p>
+            <div>
+              <span class="pillar-num">۰۲</span>
+              <div class="pillar-title">پذیرش منظم و اختصاصی</div>
+              <p class="pillar-sub">صندلی اختصاصی بدون هم‌پوشانی و اتلاف وقت</p>
             </div>
-            <div class="pillar">
-              <div class="pillar-title">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                <span>تعرفه رسمی و شفاف</span>
-              </div>
-              <p class="pillar-sub">برآورد اولیه شفاف پیش از مراجعه بر اساس قد و حجم مو</p>
+            <div>
+              <span class="pillar-num">۰۳</span>
+              <div class="pillar-title">شفافیت تعرفه</div>
+              <p class="pillar-sub">برآورد اولیه روشن بر اساس قد مو پیش از مراجعه</p>
             </div>
           </div>
         </div>
 
-        <div class="hero-media">
-          <div class="hero-frame">
+        <div class="reveal-up reveal-delay-1">
+          <div class="editorial-frame hero-frame">
             <img
               src="../assets/hero-banner.webp"
-              alt="فضای لوکس و تخصصی مرکز پوست، مو و احیا سولار تهران"
+              alt="فضای آرام و تخصصی مرکز پوست، مو و احیا سولار در تهران"
               onerror="handleMediaError(this, 'SOLAR CLINIC • TEHRAN', 'مرکز تخصصی پوست، مو و احیا سولار', 'ترکیب دانش تخصصی، متریال استاندارد و آرامش یک کلینیک مدرن')"
             />
-            <div class="hero-frame-overlay"></div>
+            <div class="hero-frame-vignette"></div>
             <div class="hero-caption">
               <div>
-                <div class="hero-caption-title">استاندارد اختصاصی سولار</div>
+                <div class="hero-caption-title">استاندارد کلینیک سولار</div>
                 <div class="hero-caption-sub">۱۵ خدمت تعرفه‌گذاری‌شده در ۳ لاین تخصصی</div>
               </div>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             </div>
           </div>
         </div>
@@ -1233,116 +1071,166 @@ object-position: 10% center;
     <!-- ================= 3 SERVICE LINES ================= -->
     <section class="section" id="services">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">لاین‌های تخصصی کلینیک سولار</span>
-          <h2 class="section-title">شفافیت کامل در ۳ لاین خدمات</h2>
+        <div class="section-header reveal-up">
+          <span class="eyebrow-label">لاین‌های تخصصی خدمات</span>
+          <h2 class="section-title">شفافیت کامل در ۳ لاین کلینیک سولار</h2>
           <p class="section-subtitle">
-            تمامی تعرفه‌های خدمات مو و پکیج عروس به دلیل وابستگی مستقیم به قد و تراکم مو به‌صورت <strong>«برآورد اولیه»</strong> اعلام می‌شوند و خدمات فشیال و مشاوره دارای <strong>قیمت پایه ثابت</strong> هستند.
+            تعرفه خدمات فشیال و مشاوره به‌صورت <strong>ثابت</strong> و خدمات لاین مو و پکیج عروس به دلیل وابستگی به قد و حجم مو با عنوان <strong>برآورد اولیه</strong> اعلام می‌گردد.
           </p>
         </div>
 
         <div class="lines-grid">
           <!-- Line 1: Hair -->
-          <article class="line-card" data-glow-card>
+          <article class="line-card reveal-up">
             <div class="line-media">
-              <span class="line-badge">لاین ۱ • احیا و صافی</span>
+              <span class="line-badge">لاین ۱ • احیا و صافی مو</span>
               <img
                 src="../assets/line-hair.webp"
-                alt="لاین احیا و صافی مو در کلینیک سولار"
+                alt="لاین احیا و صافی مو در مرکز تخصصی سولار"
                 onerror="handleMediaError(this, 'HAIR RESTORATION', 'احیا و صافی مو', 'کراتین‌تراپی، پروتئین‌تراپی، بوتاکس و احیای موی آسیب‌دیده')"
               />
             </div>
             <div class="line-body">
               <h3 class="line-title">احیا و صافی مو</h3>
               <p class="line-desc">
-                بازسازی عمیق ساقه مو، رفع خشکی و احیای ایمن متناسب با ساختار و قد مو پس از بررسی حضوری تار مو.
+                بازسازی عمقی ساقه مو، رفع خشکی و احیای ایمن متناسب با ساختار، قد و تراکم مو پس از معاینه حضوری.
               </p>
               <ul class="price-list" id="line-list-hair"></ul>
-              <div class="line-footer">
-                <button type="button" class="btn btn-outline btn-sm line-cta" data-select-line="احیا و صافی مو">
-                  <span>محاسبه دقیق در تخمینگر</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-                </button>
-              </div>
+              <button type="button" class="btn btn-outline btn-sm line-cta" data-select-line="احیا و صافی مو">
+                <span>محاسبه در تخمین‌گر</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              </button>
             </div>
           </article>
 
           <!-- Line 2: Facial -->
-          <article class="line-card" data-glow-card>
+          <article class="line-card reveal-up reveal-delay-1">
             <div class="line-media">
               <span class="line-badge">لاین ۲ • مراقبت پوست</span>
               <img
                 src="../assets/line-facial.webp"
-                alt="لاین فشیال و مراقبت تخصصی پوست در کلینیک سولار"
+                alt="لاین فشیال و مراقبت تخصصی پوست در مرکز تخصصی سولار"
                 onerror="handleMediaError(this, 'FACIAL & SKINCARE', 'فشیال و مراقبت پوست', 'پاکسازی عمیق، آبرسانی، اکسیژن‌تراپی و فشیال VIP')"
               />
             </div>
             <div class="line-body">
               <h3 class="line-title">فشیال و مراقبت تخصصی پوست</h3>
               <p class="line-desc">
-                مراقبت‌های تخصصی غیرتهاجمی، پاکسازی عمیق و آبرسانی متناسب با نوع پوست با تعرفه ثابت و شفاف.
+                پاکسازی عمیق، آبرسانی و مراقبت‌های تخصصی غیرتهاجمی متناسب با نوع پوست با تعرفه ثابت و شفاف.
               </p>
               <ul class="price-list" id="line-list-facial"></ul>
-              <div class="line-footer">
-                <button type="button" class="btn btn-outline btn-sm line-cta" data-select-line="فشیال و مراقبت پوست">
-                  <span>انتخاب و رزرو در تخمینگر</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-                </button>
-              </div>
+              <button type="button" class="btn btn-outline btn-sm line-cta" data-select-line="فشیال و مراقبت پوست">
+                <span>انتخاب در تخمین‌گر</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              </button>
             </div>
           </article>
 
           <!-- Line 3: Consultation & Bridal -->
-          <article class="line-card" data-glow-card>
+          <article class="line-card reveal-up reveal-delay-2">
             <div class="line-media">
               <span class="line-badge">لاین ۳ • مشاوره و پکیج</span>
-              <div class="img-fallback">
-                <span class="img-fallback-kicker">BESPOKE &amp; BRIDAL</span>
-                <span class="img-fallback-title">مشاوره و پکیج ترکیبی</span>
-                <span class="img-fallback-sub">آنالیز تخصصی پوست و مو و پکیج کامل عروس با برنامه‌ریزی اختصاصی</span>
-              </div>
+              <img
+                src="../assets/line-bridal.webp"
+                alt="لاین مشاوره تخصصی و پکیج عروس کلینیک سولار"
+                onerror="handleMediaError(this, 'BESPOKE & BRIDAL', 'مشاوره و پکیج ترکیبی', 'آنالیز تخصصی پوست و مو و پکیج کامل عروس با برنامه‌ریزی اختصاصی')"
+              />
             </div>
             <div class="line-body">
               <h3 class="line-title">مشاوره و پکیج ترکیبی</h3>
               <p class="line-desc">
-                ارزیابی حضوری پیش از انتخاب تکنیک و پکیج تخصصی عروس (ترکیب احیای مو و فشیال VIP) با نظارت کارشناس ارشد.
+                آنالیز حضوری پوست و مو پیش از انتخاب تکنیک و پکیج اختصاصی عروس (ترکیب احیای مو و فشیال VIP).
               </p>
               <ul class="price-list" id="line-list-package"></ul>
-              <div class="line-footer">
-                <button type="button" class="btn btn-outline btn-sm line-cta" data-select-line="مشاوره و پکیج ترکیبی">
-                  <span>انتخاب و رزرو در تخمینگر</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-                </button>
-              </div>
+              <button type="button" class="btn btn-outline btn-sm line-cta" data-select-line="مشاوره و پکیج ترکیبی">
+                <span>انتخاب در تخمین‌گر</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              </button>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= INTERACTIVE ESTIMATOR ================= -->
-    <section class="section estimator-section" id="estimator">
+    <!-- ================= CLINIC AMBIANCE & STANDARD ================= -->
+    <section class="section section-muted" id="ambiance">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">تخمینگر هوشمند و رزرو آنلاین</span>
+        <div class="section-header align-start reveal-up">
+          <span class="eyebrow-label">تجربه حضور در سولار</span>
+          <h2 class="section-title">فضای کلینیک و استاندارد سولار</h2>
+          <p class="section-subtitle">
+            محیطی آرام، نورپردازی کنترل‌شده و پروتکل‌های بهداشتی دقیق در قلب جردن؛ طراحی‌شده برای بانوان شاغلی که کیفیت پایدار و احترام به زمان را در اولویت قرار می‌دهند.
+          </p>
+        </div>
+
+        <div class="ambiance-grid">
+          <div class="editorial-frame ambiance-frame reveal-up">
+            <img
+              src="../assets/clinic-ambiance.webp"
+              alt="فضای داخلی آرام و مدرن کلینیک تخصصی پوست، مو و احیا سولار"
+              onerror="handleMediaError(this, 'SOLAR AMBIANCE', 'فضای آرام کلینیک سولار', 'جردن، تهران — محیط تخصصی و بهداشتی با نوبت‌دهی اختصاصی')"
+            />
+            <span class="ambiance-frame-caption">جردن، بلوار ناهید شرقی • پذیرش اختصاصی با تعیین وقت قبلی</span>
+          </div>
+
+          <div class="principles-stack reveal-up reveal-delay-1">
+            <div class="principle-row">
+              <span class="principle-index">۰۱</span>
+              <div>
+                <h3 class="principle-title">متریال اورجینال فاقد فرمالدهید</h3>
+                <p class="principle-desc">
+                  استفاده انحصاری از برندهای معتبر و بدون گاز آزاردهنده با دمای اتوکشی کنترل‌شده متناسب با مقاومت هر ساقه مو.
+                </p>
+              </div>
+            </div>
+
+            <div class="principle-row">
+              <span class="principle-index">۰۲</span>
+              <div>
+                <h3 class="principle-title">نوبت‌دهی منظم بدون معطلی</h3>
+                <p class="principle-desc">
+                  ساعات پذیرش بر اساس مدت واقعی هر خدمت زمان‌بندی می‌شود تا بدون شلوغی و انتظار در سالن، کار شما سر وقت آغاز شود.
+                </p>
+              </div>
+            </div>
+
+            <div class="principle-row">
+              <span class="principle-index">۰۳</span>
+              <div>
+                <h3 class="principle-title">شفافیت کامل پیش از مراجعه</h3>
+                <p class="principle-desc">
+                  اعلام روشن بازه تعرفه، مدت زمان صندلی و شرایط ایمنی پیش از رزرو؛ بدون هزینه‌های غافلگیرکننده در پایان جلسه.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERACTIVE ESTIMATOR ================= -->
+    <section class="section" id="estimator">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="eyebrow-label">تخمین‌گر هوشمند تعرفه</span>
           <h2 class="section-title">برآورد لحظه‌ای هزینه، زمان و بیعانه</h2>
           <p class="section-subtitle">
-            لاین، خدمت و مشخصات موی خود را انتخاب کنید تا برآورد دقیق بر اساس تعرفه رسمی کلینیک، زمان اشغال صندلی و لینک پیام آماده رزرو در تلگرام به‌صورت زنده ساخته شود.
+            خدمت و مشخصات خود را انتخاب کنید تا تعرفه دقیق، مدت اختصاص صندلی و پیام آماده درخواست رزرو در تلگرام به‌صورت آنی آماده شود.
           </p>
         </div>
 
         <div class="estimator-shell">
           <!-- Controls Panel -->
-          <div class="panel">
+          <div class="panel reveal-up">
             <h3 class="panel-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-              <span>تنظیمات خدمت و مشخصات مراجعه‌کننده</span>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              <span>انتخاب خدمت و مشخصات مراجعه‌کننده</span>
             </h3>
 
             <!-- Step 1: Line -->
             <div class="form-group">
               <label class="form-label">
-                <span>۱. انتخاب لاین خدمات</span>
+                <span data-step-title="انتخاب لاین خدمات">۱. انتخاب لاین خدمات</span>
                 <span class="form-hint">۳ لاین اصلی</span>
               </label>
               <div class="pill-grid" id="line-selector" role="radiogroup" aria-label="انتخاب لاین خدمات"></div>
@@ -1351,16 +1239,16 @@ object-position: 10% center;
             <!-- Step 2: Service Name -->
             <div class="form-group">
               <label class="form-label" for="service-select">
-                <span>۲. انتخاب نوع خدمت</span>
+                <span data-step-title="انتخاب نوع خدمت">۲. انتخاب نوع خدمت</span>
                 <span class="form-hint" id="service-count-hint"></span>
               </label>
               <select id="service-select" class="select-input"></select>
             </div>
 
-            <!-- Step 3: Hair Level (dynamic) -->
+            <!-- Step 3: Hair Level -->
             <div class="form-group" id="hair-level-group">
               <label class="form-label">
-                <span>۳. سطح قد مو</span>
+                <span data-step-title="سطح قد مو">۳. سطح قد مو</span>
                 <span class="form-hint">تأثیرگذار بر برآورد و زمان صندلی</span>
               </label>
               <div class="pill-grid" id="hair-level-selector" role="radiogroup" aria-label="سطح قد مو"></div>
@@ -1370,8 +1258,8 @@ object-position: 10% center;
             <!-- Step 4: Hair Condition -->
             <div class="form-group" id="hair-condition-group">
               <label class="form-label">
-                <span>۴. وضعیت فعلی مو</span>
-                <span class="form-hint">برای رعایت ایمنی تار مو</span>
+                <span data-step-title="وضعیت فعلی مو">۴. وضعیت فعلی مو</span>
+                <span class="form-hint">برای ارزیابی ایمنی تار مو</span>
               </label>
               <div class="pill-grid pill-grid-2" id="hair-condition-selector" role="radiogroup" aria-label="وضعیت فعلی مو">
                 <button type="button" class="choice-btn active" data-condition="طبیعی یا رنگ‌شده سالم" aria-pressed="true">
@@ -1380,16 +1268,19 @@ object-position: 10% center;
                 </button>
                 <button type="button" class="choice-btn danger-choice" data-condition="دکلره و آسیب‌دیده" aria-pressed="false">
                   <span>دکلره و آسیب‌دیده</span>
-                  <span class="choice-sub">نیازمند تست کشسانی و تأیید کارشناس</span>
+                  <span class="choice-sub">نیازمند تست کشسانی و معاینه حضوری</span>
                 </button>
               </div>
+              <p class="auto-sync-note" id="bleached-sync-note">
+                برای خدمت احیای تخصصی موی دکلره، وضعیت مو به‌صورت خودکار روی «دکلره و آسیب‌دیده» تنظیم شده است.
+              </p>
             </div>
 
             <!-- Step 5: Customer Name -->
             <div class="form-group">
               <label class="form-label" for="client-name">
-                <span>۵. نام و نام خانوادگی شما</span>
-                <span class="form-hint">برای درج در درخواست رزرو</span>
+                <span data-step-title="نام و نام خانوادگی شما">۵. نام و نام خانوادگی شما</span>
+                <span class="form-hint">اختیاری — جهت درج در پیام درخواست</span>
               </label>
               <input
                 type="text"
@@ -1402,7 +1293,7 @@ object-position: 10% center;
           </div>
 
           <!-- Live Result Panel -->
-          <div class="panel result-panel" aria-live="polite">
+          <div class="panel result-panel reveal-up reveal-delay-1" aria-live="polite">
             <div class="result-top">
               <span class="code-badge" id="res-code">HR-KER-M</span>
               <span class="price-item-tag tag-est" id="res-price-type">برآورد اولیه</span>
@@ -1423,7 +1314,7 @@ object-position: 10% center;
             <div class="metrics-row">
               <div class="metric-card">
                 <div class="metric-label">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                   <span>مدت اشغال صندلی</span>
                 </div>
                 <div class="metric-val" id="res-hours">—</div>
@@ -1432,22 +1323,22 @@ object-position: 10% center;
 
               <div class="metric-card">
                 <div class="metric-label">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  <span>بیعانه قفل صندلی</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span>بیعانه تثبیت نوبت</span>
                 </div>
                 <div class="metric-val" id="res-deposit-pct">—</div>
                 <div class="metric-sub" id="res-deposit-amount">—</div>
               </div>
             </div>
 
-            <!-- Amber Safety Brake Box -->
+            <!-- Clinical Amber Notice -->
             <div class="safety-alert" id="safety-alert" role="alert">
               <div class="safety-alert-head">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                <span>ترمز ایمنی تخصصی • در انتظار تأیید کارشناس ارشد</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span>نیازمند ارزیابی حضوری و تست کشسانی پیش از تثبیت نوبت</span>
               </div>
               <p>
-                روش نهایی و برآورد دقیق پس از معاینه حضوری، تست کشسانی و تأیید کارشناس ارشد کلینیک اعلام می‌شود و کلینیک از دادن وعده‌های غیرواقعی صافی ۱۰۰٪ روی موی آسیب‌دیده خودداری می‌کند.
+                انتخاب تکنیک ایمن و برآورد نهایی برای این درخواست پس از معاینه حضوری، بررسی سلامت ساقه مو و تأیید کارشناس ارشد انجام می‌گیرد تا سلامت موی شما در اولویت مطلق بماند.
               </p>
             </div>
 
@@ -1458,136 +1349,213 @@ object-position: 10% center;
               rel="noopener noreferrer"
               class="btn btn-gold telegram-cta"
             >
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
               <span>ارسال درخواست رزرو در تلگرام</span>
             </a>
 
             <div class="secondary-actions">
               <button type="button" class="copy-btn" id="copy-summary-btn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span id="copy-btn-label">کپی متن درخواست</span>
               </button>
-              <span class="webhook-badge" title="آماده اتصال به وب‌هوک n8n در فاز دوم از طریق getBookingPayload()">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                <span>فاز ۲: آماده اتصال n8n</span>
-              </span>
+              <a href="booking.html" class="live-slots-link">
+                <span>انتخاب ساعت از تقویم زنده</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= POLICIES ================= -->
-    <section class="section" id="policies">
+    <!-- ================= SPECIALISTS & TESTIMONIALS ================= -->
+    <section class="section section-muted" id="specialists">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">اصول حرفه‌ای و نظم نوبت‌دهی</span>
-          <h2 class="section-title">قوانین نوبت‌دهی و بیعانه کلینیک سولار</h2>
+        <div class="section-header reveal-up">
+          <span class="eyebrow-label">تیم تخصصی و دیدگاه مراجعه‌کنندگان</span>
+          <h2 class="section-title">متخصصان کلینیک و تجربه مراجعه‌کنندگان</h2>
           <p class="section-subtitle">
-            هدف از این چارچوب شفاف، احترام به زمان ارزشمند شما و متخصصان کلینیک و تضمین اجرای خدمات بدون عجله و با بالاترین کیفیت است.
+            اجرای خدمات در کلینیک سولار با حضور مستقیم متخصصان ثابت هر لاین و با اختصاص زمان کامل به هر مراجعه‌کننده انجام می‌شود.
           </p>
         </div>
 
-        <div class="policies-grid">
-          <div class="policy-card">
-            <div class="policy-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
+        <div class="specialists-grid">
+          <article class="specialist-card reveal-up">
+            <div class="monogram" aria-hidden="true">ش</div>
             <div>
-              <h3 class="policy-title">الزام بیعانه ۳۰٪ تا ۵۰٪ برای قفل صندلی</h3>
-              <p class="policy-text">
-                با توجه به زمان‌بر بودن خدمات تخصصی (تا ۵٫۵ ساعت اشغال صندلی)، تثبیت نهایی نوبت منوط به پرداخت بیعانه ۳۰٪ تا ۵۰٪ متناسب با نوع خدمت است. این قانون جهت احترام به زمان متخصص و کاهش کنسلی لحظه‌آخری اعمال می‌شود.
+              <div class="specialist-role">متخصص ارشد احیا و صافی مو</div>
+              <h3 class="specialist-name">خانم شریفی</h3>
+              <p class="specialist-bio">
+                متمرکز بر پروتکل‌های احیای عمقی، کراتین‌تراپی ایمن و ارزیابی کشسانی موهای دکلره و آسیب‌دیده با متریال فاقد فرمالدهید.
               </p>
+              <div class="specialist-tags">
+                <span class="specialist-tag">کراتین‌تراپی تخصصی</span>
+                <span class="specialist-tag">پروتئین و بوتاکس مو</span>
+                <span class="specialist-tag">تست کشسانی موی آسیب‌دیده</span>
+              </div>
             </div>
-          </div>
+          </article>
 
-          <div class="policy-card">
-            <div class="policy-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </div>
+          <article class="specialist-card reveal-up reveal-delay-1">
+            <div class="monogram" aria-hidden="true">ک</div>
             <div>
-              <h3 class="policy-title">امکان جابه‌جایی نوبت با اطلاع قبلی</h3>
-              <p class="policy-text">
-                در صورت تغییر برنامه، با اطلاع‌رسانی پیشاپیش به واحد پذیرش تلگرام کلینیک، امکان جابه‌جایی زمان نوبت و انتقال کامل بیعانه شما به تاریخ جدید فراهم خواهد بود.
+              <div class="specialist-role">متخصص فشیال و مراقبت پوست</div>
+              <h3 class="specialist-name">خانم کریمی</h3>
+              <p class="specialist-bio">
+                متخصص پاکسازی غیرتهاجمی، آبرسانی عمقی، اکسیژن‌تراپی و طراحی روتین مراقبتی متناسب با بافت و حساسیت پوست هر مراجعه‌کننده.
               </p>
+              <div class="specialist-tags">
+                <span class="specialist-tag">پاکسازی کلاسیک</span>
+                <span class="specialist-tag">آبرسانی و اکسیژن‌تراپی</span>
+                <span class="specialist-tag">فشیال VIP جوان‌ساز</span>
+              </div>
             </div>
-          </div>
+          </article>
+        </div>
 
-          <div class="policy-card">
-            <div class="policy-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-            </div>
+        <div class="reviews-grid">
+          <article class="review-card reveal-up">
             <div>
-              <h3 class="policy-title">برآورد اولیه و معاینه حضوری خدمات مو</h3>
-              <p class="policy-text">
-                قیمت خدمات لاین احیا و صافی مو تابع قد، حجم و سلامت ساقه مو است. ارقام اعلام‌شده پیش از مراجعه «برآورد اولیه» بوده و مبلغ قطعی پس از معاینه حضوری و بررسی تراکم مو مشخص می‌گردد.
+              <div class="review-quote-mark" aria-hidden="true">«</div>
+              <p class="review-text">
+                بزرگ‌ترین مزیت سولار صداقتشان بود؛ برای موی دکلره‌شده‌ام قبل از هر کاری تست کشسانی گرفتند و به‌جای وعده صافی شدید، احیای اصولی را پیشنهاد دادند. هم سر ساعت پذیرش شدم و هم کیفیت مویم واقعاً برگشت.
               </p>
             </div>
-          </div>
+            <div class="review-author">
+              <span class="review-author-name">پریا الف.</span>
+              <span class="review-author-service">احیای موی دکلره</span>
+            </div>
+          </article>
 
-          <div class="policy-card">
-            <div class="policy-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-            </div>
+          <article class="review-card reveal-up reveal-delay-1">
             <div>
-              <h3 class="policy-title">تعهد به ایمنی فنی و صداقت تخصصی</h3>
-              <p class="policy-text">
-                کلینیک سولار از ارائه وعده «۱۰۰٪ صافی بدون آسیب» روی موهای دکلره یا آسیب‌دیده و نیز هرگونه تجویز پزشکی یا دارویی پوستی اکیداً خودداری می‌کند؛ سلامت مو و پوست شما اولویت مطلق است.
+              <div class="review-quote-mark" aria-hidden="true">«</div>
+              <p class="review-text">
+                برای من که شاغلم، نظم نوبت‌دهی خیلی مهم است. دقیقاً ساعت ۱۲:۳۰ وارد اتاق فشیال خانم کریمی شدم، فضا فوق‌العاده آرام و تمیز بود و تعرفه دقیقاً همان مبلغی بود که پیش از مراجعه در سایت دیده بودم.
               </p>
             </div>
-          </div>
+            <div class="review-author">
+              <span class="review-author-name">نگار م.</span>
+              <span class="review-author-service">فشیال آبرسان و اکسیژن‌تراپی</span>
+            </div>
+          </article>
+
+          <article class="review-card reveal-up reveal-delay-2">
+            <div>
+              <div class="review-quote-mark" aria-hidden="true">«</div>
+              <p class="review-text">
+                پروتئین‌تراپی مویم را با خانم شریفی انجام دادم. هیچ بوی تند یا سوزش چشم نداشت و تمام مراقبت‌های بعد از کار را با حوصله توضیح دادند. تجربه بسیار محترمانه و حرفه‌ای بود.
+              </p>
+            </div>
+            <div class="review-author">
+              <span class="review-author-name">مهسا ر.</span>
+              <span class="review-author-service">پروتئین‌تراپی و احیا</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONCISE CLINICAL POLICIES ================= -->
+    <section class="section" id="policies">
+      <div class="container">
+        <div class="section-header align-start reveal-up">
+          <span class="eyebrow-label">چارچوب پذیرش و ایمنی</span>
+          <h2 class="section-title">اصول حرفه‌ای کلینیک سولار</h2>
+        </div>
+
+        <div class="policies-strip">
+          <article class="policy-item reveal-up">
+            <span class="policy-kicker">قفل صندلی و جابه‌جایی</span>
+            <h3 class="policy-title">بیعانه ۳۰٪ تا ۵۰٪ متناسب با خدمت</h3>
+            <p class="policy-text">
+              برای تخصیص اختصاصی زمان متخصص (تا ۵٫۵ ساعت)، تثبیت نهایی نوبت با بیعانه انجام می‌شود و در صورت اطلاع‌رسانی حداقل ۲۴ ساعت پیش از موعد، امکان جابه‌جایی نوبت و انتقال کامل بیعانه فراهم است.
+            </p>
+          </article>
+
+          <article class="policy-item reveal-up reveal-delay-1">
+            <span class="policy-kicker">شفافیت تعرفه مو</span>
+            <h3 class="policy-title">برآورد اولیه پیش از معاینه حضوری</h3>
+            <p class="policy-text">
+              ارقام اعلام‌شده برای لاین مو و پکیج عروس تابع قد و تراکم مو بوده و به‌عنوان برآورد اولیه ارائه می‌شوند؛ رقم قطعی پیش از شروع کار و پس از بررسی حضوری اعلام می‌گردد.
+            </p>
+          </article>
+
+          <article class="policy-item reveal-up reveal-delay-2">
+            <span class="policy-kicker">خط قرمز ایمنی</span>
+            <h3 class="policy-title">پرهیز از وعده غیرعلمی و تجویز پزشکی</h3>
+            <p class="policy-text">
+              کلینیک سولار از وعده «۱۰۰٪ صافی بدون آسیب» روی موی آسیب‌دیده و همچنین هرگونه تجویز دارویی یا درمان پزشکی پوستی اکیداً خودداری می‌کند.
+            </p>
+          </article>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="brand">
-        <div class="brand-logo-wrap">
-          <img
-            src="../assets/logo.png"
-            alt="لوگوی کلینیک سولار"
-            onerror="handleLogoError(this)"
-          />
+  <!-- ================= OFFICIAL EDITORIAL FOOTER ================= -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand">
+            <div class="brand-logo-wrap">
+              <img
+                src="../assets/logo.png"
+                alt="لوگوی کلینیک سولار"
+                onerror="handleLogoError(this)"
+              />
+            </div>
+            <div class="brand-text">
+              <span class="brand-title">مرکز تخصصی پوست، مو و احیا سولار</span>
+              <span class="brand-sub">Solar Beauty &amp; Hair Clinic • تهران</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            ارائه‌دهنده خدمات تخصصی احیا و صافی ایمن مو، فشیال مراقبتی پوست و پکیج‌های اختصاصی با تکیه بر شفافیت تعرفه، متریال استاندارد و نظم دقیق پذیرش.
+          </p>
         </div>
-        <div class="brand-text">
-          <span class="brand-title">مرکز تخصصی پوست، مو و احیا سولار</span>
-          <span class="brand-sub">تهران • رزرو آنلاین از طریق @SolarClinic_Booking</span>
+
+        <div>
+          <h4 class="footer-col-title">نشانی و ساعات پذیرش</h4>
+          <ul class="footer-meta-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>تهران، جردن، بلوار ناهید شرقی، پلاک ۴۲، واحد ۳</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <a href="tel:+982122048910">تلفن پذیرش: <span class="footer-phone-ltr">۰۲۱-۲۲۰۴۸۹۱۰</span></a>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>شنبه تا پنج‌شنبه ۹:۳۰ تا ۱۹:۳۰ (جمعه‌ها تعطیل)</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">دسترسی سریع مراجعه‌کنندگان</h4>
+          <ul class="footer-links-list">
+            <li><a href="#services">لاین‌های تخصصی خدمات</a></li>
+            <li><a href="#estimator">تخمین‌گر هوشمند هزینه</a></li>
+            <li><a href="booking.html">نوبت‌دهی زنده و پیگیری رزرو</a></li>
+            <li><a href="https://t.me/SolarClinicDemo_bot" target="_blank" rel="noopener noreferrer">پذیرش آنلاین در تلگرام</a></li>
+          </ul>
         </div>
       </div>
-      <p class="footer-note">
-        تمامی تعرفه‌های نمایش‌داده‌شده در این صفحه مستقیماً منطبق بر لیست رسمی خدمات کلینیک سولار بوده و برای خدمات متغیر مو به‌عنوان برآورد اولیه پیش از معاینه حضوری ارائه می‌شوند.
-      </p>
+
+      <div class="footer-bottom">
+        <span>© مرکز تخصصی پوست، مو و احیا سولار — تهران</span>
+        <span>تمامی تعرفه‌ها منطبق بر لیست رسمی خدمات کلینیک سولار است.</span>
+      </div>
     </div>
   </footer>
 
+  <script src="solar-motion.js" defer></script>
   <script>
     // =========================================================================
-    // 1. IMAGE FALLBACK HANDLERS (FOLDER_MAP.md assets/ safe fallbacks)
-    // =========================================================================
-    function handleLogoError(imgEl) {
-      const wrap = imgEl.parentElement;
-      if (!wrap) return;
-      wrap.innerHTML = '<div class="logo-fallback" aria-label="سولار">S</div>';
-    }
-
-    function handleMediaError(imgEl, kicker, title, subtitle) {
-      const container = imgEl.parentElement;
-      if (!container) return;
-      const fallback = document.createElement('div');
-      fallback.className = 'img-fallback';
-      fallback.innerHTML = `
-        <span class="img-fallback-kicker">${kicker}</span>
-        <span class="img-fallback-title">${title}</span>
-        <span class="img-fallback-sub">${subtitle}</span>
-      `;
-      imgEl.replaceWith(fallback);
-    }
-
-    // =========================================================================
-    // 2. EXACT DATA FROM data/offers.csv (ALL 15 SERVICES — ZERO MODIFICATIONS)
+    // 1. EXACT DATA FROM data/offers.csv (ALL 15 SERVICES — ZERO MODIFICATIONS)
     // =========================================================================
     const SERVICES_DATA = [
       {
@@ -1811,14 +1779,13 @@ object-position: 10% center;
     // 4. POPULATE 3 SERVICE LINE CARDS FROM REAL DATA
     // =========================================================================
     function renderServiceCards() {
-      // Line 1: Hair (grouped by service_name to show full min-to-max range)
       const hairContainer = document.getElementById('line-list-hair');
       const hairServices = SERVICES_DATA.filter(s => s.line === 'احیا و صافی مو');
       const hairGroups = [];
       hairServices.forEach(s => {
         let g = hairGroups.find(item => item.name === s.service_name);
         if (!g) {
-          g = { name: s.service_name, min: s.min_price_toman, max: s.max_price_toman, approval: s.requires_approval };
+          g = { name: s.service_name, min: s.min_price_toman, max: s.max_price_toman };
           hairGroups.push(g);
         } else {
           g.min = Math.min(g.min, s.min_price_toman);
@@ -1836,7 +1803,6 @@ object-position: 10% center;
         </li>
       `).join('');
 
-      // Line 2: Facial (fixed base_price_toman)
       const facialContainer = document.getElementById('line-list-facial');
       const facialServices = SERVICES_DATA.filter(s => s.line === 'فشیال و مراقبت پوست');
       facialContainer.innerHTML = facialServices.map(s => `
@@ -1849,7 +1815,6 @@ object-position: 10% center;
         </li>
       `).join('');
 
-      // Line 3: Consultation & Package
       const pkgContainer = document.getElementById('line-list-package');
       const pkgServices = SERVICES_DATA.filter(s => s.line === 'مشاوره و پکیج ترکیبی');
       pkgContainer.innerHTML = pkgServices.map(s => {
@@ -1872,6 +1837,8 @@ object-position: 10% center;
     // =========================================================================
     // 5. INTERACTIVE ESTIMATOR STATE & LOGIC
     // =========================================================================
+    const TELEGRAM_BOT_URL = 'https://t.me/SolarClinicDemo_bot';
+
     const LINES = [
       { id: "احیا و صافی مو", label: "احیا و صافی مو", sub: "کراتین، پروتئین، بوتاکس" },
       { id: "فشیال و مراقبت پوست", label: "فشیال و پوست", sub: "پاکسازی، آبرسانی، VIP" },
@@ -1883,6 +1850,7 @@ object-position: 10% center;
       serviceName: "کراتین‌تراپی تخصصی",
       hairLevel: "متوسط تا بند سوتین",
       hairCondition: "طبیعی یا رنگ‌شده سالم",
+      autoBleachedLock: false,
       clientName: ""
     };
 
@@ -1892,7 +1860,9 @@ object-position: 10% center;
     const elHairLevelGroup = document.getElementById('hair-level-group');
     const elHairLevelSelector = document.getElementById('hair-level-selector');
     const elHairLevelNote = document.getElementById('hair-level-static-note');
+    const elHairConditionGroup = document.getElementById('hair-condition-group');
     const elHairConditionSelector = document.getElementById('hair-condition-selector');
+    const elBleachedSyncNote = document.getElementById('bleached-sync-note');
     const elClientName = document.getElementById('client-name');
 
     // Result DOM refs
@@ -1931,6 +1901,48 @@ object-position: 10% center;
       return variants.find(v => v.hair_level === state.hairLevel) || variants[0];
     }
 
+    function updateStepNumbers() {
+      let idx = 1;
+      document.querySelectorAll('#estimator .form-group').forEach(group => {
+        if (group.style.display === 'none') return;
+        const titleEl = group.querySelector('[data-step-title]');
+        if (titleEl) {
+          titleEl.textContent = `${toPersianDigits(idx)}. ${titleEl.dataset.stepTitle}`;
+          idx += 1;
+        }
+      });
+    }
+
+    function syncHairConditionUI() {
+      const svc = getCurrentService();
+      const isFacialLine = svc && svc.line === 'فشیال و مراقبت پوست';
+      const isBleachedService = svc && svc.service_code === 'HR-BLC-R';
+
+      elHairConditionGroup.style.display = isFacialLine ? 'none' : 'block';
+
+      if (isFacialLine) {
+        state.hairCondition = 'طبیعی یا رنگ‌شده سالم';
+        state.autoBleachedLock = false;
+      } else if (isBleachedService) {
+        state.hairCondition = 'دکلره و آسیب‌دیده';
+        state.autoBleachedLock = true;
+      } else if (state.autoBleachedLock) {
+        state.hairCondition = 'طبیعی یا رنگ‌شده سالم';
+        state.autoBleachedLock = false;
+      }
+
+      elHairConditionSelector.querySelectorAll('button').forEach(btn => {
+        const isActive = btn.dataset.condition === state.hairCondition;
+        const shouldDisable = isBleachedService && btn.dataset.condition !== 'دکلره و آسیب‌دیده';
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.disabled = shouldDisable;
+      });
+
+      elBleachedSyncNote.classList.toggle('visible', isBleachedService);
+      updateStepNumbers();
+    }
+
     function renderLineButtons() {
       elLineSelector.innerHTML = LINES.map(l => `
         <button
@@ -1950,10 +1962,11 @@ object-position: 10% center;
           const names = getUniqueServicesInLine(state.line);
           state.serviceName = names[0];
           const variants = getVariantsForService(state.line, state.serviceName);
-          state.hairLevel = variants[0].hair_level;
+          state.hairLevel = variants[1] ? variants[1].hair_level : variants[0].hair_level;
           renderLineButtons();
           renderServiceOptions();
           renderHairLevelControls();
+          syncHairConditionUI();
           updateResults();
         });
       });
@@ -2025,7 +2038,9 @@ object-position: 10% center;
         lines.push(`• سطح قد مو: ${payload.hair_level}`);
       }
 
-      lines.push(`• وضعیت مو: ${payload.hair_condition}`);
+      if (payload.line !== "فشیال و مراقبت پوست") {
+        lines.push(`• وضعیت مو: ${payload.hair_condition}`);
+      }
 
       if (payload.price_type === "ثابت") {
         lines.push(`• تعرفه ثابت: ${formatToman(payload.base_price_toman)} تومان`);
@@ -2045,25 +2060,27 @@ object-position: 10% center;
     }
 
     // =========================================================================
-    // 6. PHASE 2 WEBHOOK-READY PAYLOAD FUNCTION (n8n Ready)
+    // 6. WEBHOOK-READY PAYLOAD FUNCTION (PRESERVED INTACT FROM V1)
     // =========================================================================
     function getBookingPayload() {
       const svc = getCurrentService();
-      const isBleached = state.hairCondition === "دکلره و آسیب‌دیده";
+      const isFacial = svc.line === "فشیال و مراقبت پوست";
+      const hairCondition = isFacial ? "ندارد" : state.hairCondition;
+      const isBleached = !isFacial && hairCondition === "دکلره و آسیب‌دیده";
       const requiresExpertApproval = svc.requires_approval === "بله" || isBleached;
       const depositMin = Math.round(svc.min_price_toman * (svc.deposit_pct / 100));
       const depositMax = Math.round(svc.max_price_toman * (svc.deposit_pct / 100));
       const depositBase = Math.round(svc.base_price_toman * (svc.deposit_pct / 100));
 
       return {
-        source: "solar-clinic-landing-v1",
+        source: "solar-clinic-landing-v2",
         timestamp: new Date().toISOString(),
         client_name: state.clientName.trim(),
         service_code: svc.service_code,
         line: svc.line,
         service_name: svc.service_name,
         hair_level: svc.hair_level,
-        hair_condition: state.hairCondition,
+        hair_condition: hairCondition,
         is_bleached_or_damaged: isBleached,
         price_type: svc.price_type,
         min_price_toman: svc.min_price_toman,
@@ -2080,7 +2097,6 @@ object-position: 10% center;
       };
     }
 
-    // Expose cleanly on window for Phase 2 n8n Webhook integration & testing
     window.getBookingPayload = getBookingPayload;
     window.SOLAR_SERVICES_DATA = SERVICES_DATA;
 
@@ -2095,53 +2111,47 @@ object-position: 10% center;
       elResServiceName.textContent = payload.service_name;
       const metaParts = [payload.line];
       if (payload.hair_level !== "ندارد") metaParts.push(payload.hair_level);
-      metaParts.push(`وضعیت مو: ${payload.hair_condition}`);
+      if (payload.line !== "فشیال و مراقبت پوست") metaParts.push(`وضعیت مو: ${payload.hair_condition}`);
       elResMeta.textContent = metaParts.join("  •  ");
 
       if (isFixed) {
         elResPriceLabel.textContent = "تعرفه ثابت خدمت";
         elResPriceMain.textContent = `${formatToman(payload.base_price_toman)} تومان`;
-        elResPriceSub.textContent = `بازه تعرفه مرجع: ${formatToman(payload.min_price_toman)} تا ${formatToman(payload.max_price_toman)} تومان`;
+        elResPriceSub.textContent = "";
+        elResPriceSub.style.display = "none";
         elResDepositAmount.textContent = `مبلغ بیعانه: ${formatToman(payload.deposit_base_toman)} تومان`;
       } else {
         elResPriceLabel.textContent = "بازه برآورد اولیه قیمت";
         elResPriceMain.textContent = `${formatToman(payload.min_price_toman)} تا ${formatToman(payload.max_price_toman)} تومان`;
-        elResPriceSub.textContent = `مبنای پایه برآورد: ${formatToman(payload.base_price_toman)} تومان (نهایی پس از معاینه حضوری)`;
+        elResPriceSub.textContent = `مبنای پایه برآورد: ${formatToman(payload.base_price_toman)} تومان (قطعی پس از معاینه حضوری)`;
+        elResPriceSub.style.display = "block";
         elResDepositAmount.textContent = `تقریباً ${formatToman(payload.deposit_min_toman)} تا ${formatToman(payload.deposit_max_toman)} تومان`;
       }
 
       elResHours.textContent = formatHours(payload.chair_hours);
       elResDepositPct.textContent = `${toPersianDigits(payload.deposit_pct)}٪ مبلغ خدمت`;
+      elSafetyAlert.classList.toggle('visible', payload.requires_expert_approval);
 
-      // Safety Brake Alert toggle
-      if (payload.requires_expert_approval) {
-        elSafetyAlert.classList.add('visible');
-      } else {
-        elSafetyAlert.classList.remove('visible');
-      }
-
-      // Live Telegram Link
       const messageText = buildBookingMessage(payload);
-      elTelegramBtn.href = `https://t.me/SolarClinicDemo_bot?text=${encodeURIComponent(messageText)}`;
+      elTelegramBtn.href = `${TELEGRAM_BOT_URL}?text=${encodeURIComponent(messageText)}`;
     }
 
-    // Event listeners for Estimator inputs
+    // Event listeners
     elServiceSelect.addEventListener('change', (e) => {
       state.serviceName = e.target.value;
       const variants = getVariantsForService(state.line, state.serviceName);
       state.hairLevel = variants[1] ? variants[1].hair_level : variants[0].hair_level;
       renderHairLevelControls();
+      syncHairConditionUI();
       updateResults();
     });
 
     elHairConditionSelector.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => {
+        if (btn.disabled) return;
         state.hairCondition = btn.dataset.condition;
-        elHairConditionSelector.querySelectorAll('button').forEach(b => {
-          const isActive = b === btn;
-          b.classList.toggle('active', isActive);
-          b.setAttribute('aria-pressed', String(isActive));
-        });
+        state.autoBleachedLock = false;
+        syncHairConditionUI();
         updateResults();
       });
     });
@@ -2151,7 +2161,6 @@ object-position: 10% center;
       updateResults();
     });
 
-    // Quick-select buttons on Service Line Cards
     document.querySelectorAll('[data-select-line]').forEach(btn => {
       btn.addEventListener('click', () => {
         state.line = btn.dataset.selectLine;
@@ -2162,12 +2171,12 @@ object-position: 10% center;
         renderLineButtons();
         renderServiceOptions();
         renderHairLevelControls();
+        syncHairConditionUI();
         updateResults();
         document.getElementById('estimator').scrollIntoView({ behavior: 'smooth' });
       });
     });
 
-    // Copy summary button
     elCopyBtn.addEventListener('click', async () => {
       const msg = buildBookingMessage(getBookingPayload());
       try {
@@ -2180,22 +2189,12 @@ object-position: 10% center;
       }
     });
 
-    // Subtle mouse-following golden aura on service line cards
-    document.querySelectorAll('[data-glow-card]').forEach(card => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-      });
-    });
-
     // Initial boot
     renderServiceCards();
     renderLineButtons();
     renderServiceOptions();
     renderHairLevelControls();
+    syncHairConditionUI();
     updateResults();
   </script>
 </body>

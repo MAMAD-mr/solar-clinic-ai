@@ -3,319 +3,448 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>پنل مدیریت و پیشخوان یکپارچه | مرکز تخصصی سولار</title>
-  <meta name="description" content="پیشخوان مدیریت کلینیک تخصصی پوست، مو و احیا سولار؛ دسترسی سریع به ماژول‌ها، کارتابل زنده ترمز ایمنی و پایش لحظه‌ای نوبت‌ها و انبار بحرانی." />
+  <title>پنل مدیریت یکپارچه | مرکز تخصصی پوست، مو و احیا سولار</title>
+  <meta name="description" content="پنل مدیریت کلینیک تخصصی پوست، مو و احیا سولار (نسخه ۲)؛ پیشخوان زنده ظرفیت نوبت‌ها، شبیه‌ساز تعاملی ربات تلگرام، کارتابل قابل‌ویرایش approvals و گزارش وقایع سیستم." />
+  <link rel="stylesheet" href="solar-theme.css" />
+  <script>
+    function handleLogoError(imgEl) {
+      const wrap = imgEl && imgEl.parentElement;
+      if (!wrap) return;
+      wrap.innerHTML = '<div class="logo-fallback" aria-label="سولار">S</div>';
+    }
+  </script>
   <style>
     :root {
-      --bg-primary: #0F0E0D;
-      --bg-secondary: #141210;
-      --card-bg: #181614;
-      --card-elevated: #211E1B;
-      --gold: #D4AF37;
-      --gold-light: #E8CF7A;
-      --gold-dim: rgba(212, 175, 55, 0.24);
-      --gold-border: rgba(212, 175, 55, 0.48);
-      --gold-glow: rgba(212, 175, 55, 0.14);
-      --text-primary: #F7F3EB;
-      --text-secondary: #BDB5A7;
-      --text-muted: #8C8478;
-      --amber: #F59E0B;
-      --amber-bg: rgba(245, 158, 11, 0.12);
-      --amber-border: rgba(245, 158, 11, 0.46);
-      --ok: #6FBF8E;
-      --ok-bg: rgba(111, 191, 142, 0.12);
-      --ok-border: rgba(111, 191, 142, 0.4);
       --danger: #E06C5A;
-      --danger-bg: rgba(224, 108, 90, 0.13);
+      --danger-bg: rgba(224, 108, 90, 0.12);
       --danger-border: rgba(224, 108, 90, 0.42);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-card: 0 18px 45px rgba(0, 0, 0, 0.45);
-      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      --font-sans: Vazirmatn, 'IRANSans', 'Sahel', 'Segoe UI', Tahoma, sans-serif;
+      --info: #89B4E8;
+      --info-bg: rgba(137, 180, 232, 0.10);
+      --info-border: rgba(137, 180, 232, 0.34);
+      --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.76;
-      overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 86% 6%, rgba(212, 175, 55, 0.09), transparent 36%),
-        radial-gradient(circle at 12% 48%, rgba(212, 175, 55, 0.05), transparent 40%),
-        radial-gradient(circle at 75% 88%, rgba(212, 175, 55, 0.06), transparent 38%);
-      min-height: 100vh;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, input, textarea {
-      font-family: inherit;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* ================= SHARED HEADER ================= */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(15, 14, 13, 0.9);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
-    }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px 20px;
-      min-height: 76px;
-      padding: 12px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      min-width: 0;
-    }
-
-    .brand-logo-wrap {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-dim);
-      background: linear-gradient(145deg, #211D18, #12100E);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    body.gate-locked {
       overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
     }
 
-    .brand-logo-wrap img {
+    .container-wide {
       width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 4px;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
     }
 
-    .logo-fallback {
-      display: flex;
+    /* ================= ADMIN HEADER ADDITIONS ================= */
+    .header-btn-lock {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.25), #141210 75%);
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.35;
-    }
-
-    .brand-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--gold-light);
-      opacity: 0.9;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .nav-pill {
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding: 7px 14px;
+      gap: 6px;
+      padding: 7px 13px;
       border-radius: 999px;
-      border: 1px solid transparent;
-      transition: color var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: rgba(245, 239, 230, 0.03);
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: color var(--transition), border-color var(--transition), background var(--transition);
       white-space: nowrap;
     }
 
-    .nav-pill:hover {
-      color: var(--text-primary);
-      border-color: var(--gold-dim);
-      background: rgba(212, 175, 55, 0.06);
+    .header-btn-lock:hover {
+      color: var(--amber);
+      border-color: var(--amber-border);
+      background: var(--amber-bg);
     }
 
-    .nav-pill.active {
-      color: var(--gold);
-      font-weight: 700;
-      background: rgba(212, 175, 55, 0.14);
-      border-color: var(--gold-border);
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.14);
-    }
-
-    /* ================= INTRO ================= */
-    .portal-intro {
-      padding: 38px 0 24px;
-    }
-
-    .eyebrow {
+    .nav-link-ext {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--gold-dim);
-      background: rgba(212, 175, 55, 0.08);
+      gap: 4px;
+    }
+
+    /* ================= DEMO LOGIN GATE ================= */
+    .demo-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse 55% 45% at 50% 15%, rgba(212, 175, 55, 0.12), transparent 70%),
+        rgba(11, 10, 9, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      transition: opacity 0.35s var(--ease-out), visibility 0.35s var(--ease-out);
+    }
+
+    .demo-gate.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(165deg, #1A1815 0%, #12100E 100%);
+      border: 1px solid var(--gold-hairline);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px 30px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gate-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .gate-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .gate-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.75rem;
+      font-weight: 600;
       color: var(--gold-light);
-      font-size: 0.8rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-hairline);
+      padding: 4px 12px;
+      border-radius: 999px;
       margin-bottom: 14px;
     }
 
-    .eyebrow-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
+    .gate-title {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
     }
 
-    .intro-top {
+    .gate-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .gate-field {
+      margin-bottom: 16px;
+    }
+
+    .gate-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .gate-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .gate-input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: #0F0E0D;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+    }
+
+    .gate-input[readonly] {
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.05);
+      border-color: var(--gold-hairline);
+      font-weight: 600;
+    }
+
+    .gate-pin-input {
+      direction: ltr;
+      text-align: center;
+      letter-spacing: 0.28em;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .gate-error {
+      display: none;
+      margin-bottom: 14px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #FBD9D3;
+      font-size: 0.8rem;
+    }
+
+    .gate-error.visible {
+      display: block;
+    }
+
+    .gate-submit {
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .gate-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .gate-back-link {
+      color: var(--gold-light);
+      font-weight: 600;
+      transition: color var(--transition);
+    }
+
+    .gate-back-link:hover {
+      color: var(--gold);
+    }
+
+    /* ================= PORTAL HERO & TABS ================= */
+    .portal-hero {
+      padding: 36px 0 22px;
+      border-bottom: 1px solid var(--hairline);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.035) 0%, transparent 100%);
+    }
+
+    .hero-row {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
       gap: 18px;
+      margin-bottom: 24px;
     }
 
-    .intro-top h1 {
-      font-size: clamp(1.55rem, 2.8vw, 2.2rem);
-      font-weight: 800;
-      line-height: 1.35;
+    .portal-h1 {
+      font-size: clamp(1.5rem, 2.5vw, 2.08rem);
+      font-weight: 700;
+      line-height: 1.38;
       margin-bottom: 8px;
     }
 
-    .intro-top h1 .gold-accent {
-      color: var(--gold);
-    }
-
-    .intro-desc {
-      max-width: 760px;
-      font-size: 0.94rem;
+    .portal-lead {
+      max-width: 720px;
+      font-size: 0.91rem;
       color: var(--text-secondary);
+      line-height: 1.85;
     }
 
-    .intro-badges {
+    .hero-meta-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .meta-pill {
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid var(--gold-dim);
-      color: var(--text-primary);
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
       white-space: nowrap;
     }
 
-    .meta-pill strong {
-      color: var(--gold);
+    .meta-chip strong {
+      color: var(--gold-light);
+      font-weight: 600;
     }
 
-    /* ================= SECTION HEADERS ================= */
-    .portal-section {
-      padding: 20px 0 26px;
+    /* 4-Tab Bar */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-secondary);
+      border: 1px solid var(--hairline-strong);
     }
 
-    .section-head {
+    .tab-btn {
+      flex: 1 1 200px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(245, 239, 230, 0.04);
+    }
+
+    .tab-btn.active {
+      color: #100F0D;
+      background: linear-gradient(135deg, #EAD48B 0%, #D4AF37 100%);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.22);
+      font-weight: 700;
+    }
+
+    .tab-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(245, 239, 230, 0.08);
+      color: var(--gold-light);
+    }
+
+    .tab-btn.active .tab-count-badge {
+      background: rgba(16, 15, 13, 0.16);
+      color: #100F0D;
+    }
+
+    .tab-count-badge.is-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+    }
+
+    .tab-btn.active .tab-count-badge.is-amber {
+      background: rgba(16, 15, 13, 0.18);
+      border-color: transparent;
+      color: #100F0D;
+    }
+
+    /* ================= TAB PANELS ================= */
+    .portal-main {
+      padding: 32px 0 64px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: panelFade 0.28s var(--ease-out);
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-block {
+      margin-bottom: 34px;
+    }
+
+    .panel-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .block-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
-    .section-title {
-      font-size: 1.12rem;
-      font-weight: 800;
+    .block-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
       color: var(--text-primary);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
     }
 
-    .section-title::before {
+    .block-title::before {
       content: "";
       width: 4px;
-      height: 19px;
+      height: 18px;
       border-radius: 4px;
       background: var(--gold);
       display: inline-block;
     }
 
-    .section-note {
+    .block-note {
       font-size: 0.8rem;
       color: var(--text-muted);
     }
 
-    /* ================= LIVE STATUS SUMMARY GRID ================= */
-    .status-grid {
+    /* ================= LIVE SUMMARY CARDS ================= */
+    .summary-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px;
     }
 
-    .status-card {
-      background: var(--card-bg);
-      border: 1px solid var(--gold-dim);
+    .summary-card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
       border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      box-shadow: var(--shadow-card);
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 14px;
       position: relative;
       overflow: hidden;
+      transition: border-color var(--transition);
     }
 
-    .status-card::after {
+    .summary-card::before {
       content: "";
       position: absolute;
       top: 0;
@@ -326,69 +455,61 @@
       opacity: 0.7;
     }
 
-    .status-card.is-danger-card::after {
+    .summary-card.is-danger::before {
       background: linear-gradient(90deg, transparent, var(--danger), transparent);
     }
 
-    .status-card.is-amber-card::after {
+    .summary-card.is-amber::before {
       background: linear-gradient(90deg, transparent, var(--amber), transparent);
     }
 
-    .status-top {
+    .summary-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .status-kicker {
+    .summary-kicker {
       font-size: 0.78rem;
       color: var(--text-muted);
       margin-bottom: 4px;
     }
 
-    .status-big-num {
-      font-size: 1.65rem;
-      font-weight: 800;
+    .summary-num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
       line-height: 1.3;
-      color: var(--gold);
+      color: var(--gold-light);
     }
 
-    .status-big-num.ok-color { color: var(--ok); }
-    .status-big-num.danger-color { color: var(--danger); }
-    .status-big-num.amber-color { color: var(--amber); }
+    .summary-num.is-ok { color: var(--ok); }
+    .summary-num.is-danger { color: var(--danger); }
+    .summary-num.is-amber { color: var(--amber); }
 
-    .status-big-unit {
-      font-size: 0.85rem;
+    .summary-unit {
+      font-size: 0.84rem;
       font-weight: 500;
       color: var(--text-primary);
     }
 
-    .status-pill {
-      font-size: 0.74rem;
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .pill-ok {
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      color: var(--ok);
-    }
-
-    .pill-danger {
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      color: var(--danger);
-    }
-
-    .pill-amber {
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      color: var(--amber);
-    }
+    .pill-ok { background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok); }
+    .pill-danger { background: var(--danger-bg); border: 1px solid var(--danger-border); color: var(--danger); }
+    .pill-amber { background: var(--amber-bg); border: 1px solid var(--amber-border); color: var(--amber); }
+    .pill-gold { background: var(--gold-soft); border: 1px solid var(--gold-hairline); color: var(--gold-light); }
+    .pill-info { background: var(--info-bg); border: 1px solid var(--info-border); color: var(--info); }
 
     .mini-list {
       list-style: none;
@@ -402,11 +523,11 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       padding: 8px 11px;
       border-radius: var(--radius-sm);
       background: var(--bg-secondary);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--hairline);
     }
 
     .mini-list li.inv-alert-item {
@@ -415,8 +536,8 @@
     }
 
     .inv-code {
-      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
-      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--danger);
       background: rgba(224, 108, 90, 0.14);
@@ -430,75 +551,52 @@
     .inv-name {
       color: var(--text-primary);
       font-weight: 600;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       flex: 1;
     }
 
     .inv-qty {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
       white-space: nowrap;
     }
 
-    .status-footer-row {
+    .demo-sync-note {
+      font-size: 0.75rem;
+      color: var(--ok);
+      margin-top: 3px;
+    }
+
+    .card-foot {
       margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .status-footer-link {
+    .card-link {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--gold-light);
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--gold-light);
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
       transition: color var(--transition);
     }
 
-    .status-card > .status-footer-link {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .status-footer-link:hover {
+    .card-link:hover {
       color: var(--gold);
     }
 
-    .demo-sync-note {
-      font-size: 0.76rem;
-      color: var(--ok);
-      margin-top: 4px;
-    }
-
-    .case-study-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, #D4AF37 0%, #F1DA89 50%, #B89124 100%);
-      color: #12100E;
-      font-weight: 800;
-      font-size: 0.83rem;
-      padding: 8px 16px;
-      border-radius: 999px;
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.24);
-      transition: transform var(--transition), box-shadow var(--transition);
-      white-space: nowrap;
-    }
-
-    .case-study-pill-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.36);
-    }
-
-    /* ================= 6 MODULE QUICK-ACCESS CARDS ================= */
+    /* ================= 6 OUTPUTS QUICK ACCESS ================= */
     .modules-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -506,22 +604,20 @@
     }
 
     .module-card {
-      background: linear-gradient(155deg, #1B1815, #141210);
-      border: 1px solid var(--gold-dim);
+      background: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
       border-radius: var(--radius-md);
-      padding: 18px 16px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition), background var(--transition);
-      cursor: pointer;
+      gap: 10px;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
     }
 
     .module-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--gold);
-      background: linear-gradient(155deg, #231F1A, #181614);
-      box-shadow: 0 14px 32px rgba(212, 175, 55, 0.16);
+      transform: translateY(-3px);
+      border-color: var(--gold-hairline);
+      background: var(--surface-elevated);
     }
 
     .module-top {
@@ -532,104 +628,492 @@
     }
 
     .module-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid var(--gold-dim);
-      color: var(--gold);
-      display: flex;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-hairline);
+      color: var(--gold-light);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .module-tag {
-      font-size: 0.71rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.1);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      color: var(--gold-light);
-    }
-
     .module-title {
-      font-size: 0.96rem;
-      font-weight: 800;
+      font-size: 0.94rem;
+      font-weight: 700;
       color: var(--text-primary);
-      line-height: 1.45;
     }
 
     .module-desc {
       font-size: 0.8rem;
       color: var(--text-secondary);
-      line-height: 1.65;
+      line-height: 1.7;
       flex: 1;
     }
 
-    .module-cta {
-      display: inline-flex;
+    .module-foot {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.79rem;
-      font-weight: 700;
-      color: var(--gold);
       padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      border-top: 1px solid var(--hairline);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-light);
     }
 
-    .module-file {
-      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
-      font-size: 0.72rem;
-      color: var(--text-muted);
+    .mono-code {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
       direction: ltr;
+      display: inline-block;
+      color: var(--text-muted);
     }
 
-    /* ================= SAFETY BRAKE INBOX (approvals/) ================= */
-    .approvals-toolbar {
+    /* ================= SLOT CAPACITY MANAGER ================= */
+    .slot-manager-card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .slot-manager-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 16px;
-      padding: 13px 16px;
-      border-radius: var(--radius-md);
-      background: var(--card-bg);
-      border: 1px solid var(--amber-border);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .approvals-toolbar-info {
+    .filter-pills {
       display: flex;
       flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--gold-hairline);
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--gold-soft);
+      border-color: var(--gold-hairline);
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    .slot-mgr-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .slot-mgr-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .slot-mgr-item.is-temp-booked {
+      border-color: var(--amber-border);
+      background: rgba(229, 169, 60, 0.05);
+    }
+
+    .slot-mgr-top {
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .slot-mgr-id {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      direction: ltr;
+    }
+
+    .slot-mgr-time {
       font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .slot-mgr-meta {
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .slot-mgr-foot {
+      margin-top: 4px;
+      padding-top: 9px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-mini-book {
+      background: var(--gold-soft);
+      border-color: var(--gold-hairline);
+      color: var(--gold-light);
+    }
+
+    .btn-mini-book:hover {
+      background: var(--gold);
+      color: #100F0D;
+    }
+
+    .btn-mini-release {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .btn-mini-release:hover {
+      background: rgba(114, 184, 142, 0.22);
+    }
+
+    .btn-mini-ghost {
+      background: rgba(245, 239, 230, 0.04);
+      border-color: var(--hairline-strong);
       color: var(--text-secondary);
     }
 
-    .approvals-toolbar-info strong {
+    .btn-mini-ghost:hover {
+      border-color: var(--gold-hairline);
+      color: var(--text-primary);
+    }
+
+    /* ================= TAB 2: TELEGRAM SIMULATOR ================= */
+    .bridge-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 18px;
+      border-radius: var(--radius-md);
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-hairline);
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .bridge-banner code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--gold-light);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .chat-shell {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .chat-header {
+      padding: 15px 20px;
+      background: var(--bg-secondary);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chat-bot-id {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .bot-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.08));
+      border: 1px solid var(--gold-hairline);
+      color: var(--gold-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .chat-scenarios {
+      padding: 14px 18px;
+      background: rgba(21, 19, 17, 0.7);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .chat-scenarios-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .scenario-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scenario-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-hairline);
+      background: var(--surface-card);
+      color: var(--text-primary);
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .scenario-btn:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .scenario-btn.is-brake {
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .scenario-btn.is-brake:hover {
+      background: var(--amber-bg);
+    }
+
+    .chat-messages {
+      padding: 20px;
+      min-height: 370px;
+      max-height: 490px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background: #11100E;
+    }
+
+    .chat-msg {
+      max-width: 88%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-size: 0.84rem;
+      line-height: 1.82;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-msg.from-user {
+      align-self: flex-start;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--gold-hairline);
+      border-top-right-radius: 4px;
+      color: var(--text-primary);
+    }
+
+    .chat-msg.from-bot {
+      align-self: flex-end;
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline-strong);
+      border-top-left-radius: 4px;
+      color: var(--text-primary);
+    }
+
+    .chat-msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .chat-msg-sender {
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .chat-system-card {
+      align-self: stretch;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      line-height: 1.75;
+    }
+
+    .chat-system-card.is-danger {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: #FDE5E1;
+    }
+
+    .chat-system-card.is-amber {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      color: #FCEFD5;
+    }
+
+    .chat-system-card.is-ok {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: #E3F6EA;
+    }
+
+    .chat-system-title {
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chat-composer {
+      padding: 14px 16px;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 11px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline-strong);
+      background: #0E0D0C;
+      color: var(--text-primary);
+      font-size: 0.85rem;
+    }
+
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .sim-side-card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sim-side-title {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    /* ================= TAB 3: EDITABLE APPROVALS & LOGS ================= */
+    .approvals-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface-card);
+      border: 1px solid var(--amber-border);
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .approvals-toolbar strong {
       color: var(--amber);
     }
 
     .approvals-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
       align-items: start;
     }
 
     .approval-card {
-      background: var(--card-bg);
+      background: var(--surface-card);
       border: 1px solid var(--amber-border);
       border-radius: var(--radius-lg);
       padding: 22px;
-      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
       transition: border-color var(--transition);
     }
 
@@ -641,67 +1125,38 @@
       border-color: var(--danger-border);
     }
 
-    .approval-header {
+    .approval-head {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      padding-bottom: 13px;
+      border-bottom: 1px solid var(--hairline);
     }
 
     .approval-file {
-      font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
-      font-size: 0.74rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       color: var(--gold-light);
       direction: ltr;
       display: inline-block;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .approval-title {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.45;
-    }
-
-    .status-badge-lg {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .badge-pending {
-      background: var(--amber-bg);
-      border: 1px solid var(--amber-border);
-      color: var(--amber);
-    }
-
-    .badge-approved {
-      background: var(--ok-bg);
-      border: 1px solid var(--ok-border);
-      color: var(--ok);
-    }
-
-    .badge-revision {
-      background: var(--danger-bg);
-      border: 1px solid var(--danger-border);
-      color: var(--danger);
+      color: var(--text-primary);
+      line-height: 1.48;
     }
 
     .approval-reason {
-      background: var(--amber-bg);
-      border: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 10px 13px;
       border-radius: var(--radius-sm);
-      padding: 11px 14px;
-      font-size: 0.82rem;
+      background: var(--amber-bg);
+      border: 1px solid rgba(229, 169, 60, 0.28);
+      font-size: 0.8rem;
       color: var(--text-secondary);
       line-height: 1.72;
     }
@@ -710,93 +1165,61 @@
       color: var(--amber);
     }
 
-    .approval-content-box {
-      background: var(--bg-secondary);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius-md);
-      padding: 15px 16px;
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-      line-height: 1.82;
-      max-height: 350px;
-      overflow-y: auto;
-    }
-
-    .approval-content-box h4 {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      margin: 10px 0 6px;
-    }
-
-    .approval-content-box h4:first-child {
-      margin-top: 0;
-    }
-
-    .approval-content-box p {
-      margin-bottom: 8px;
-    }
-
-    .approval-content-box ul,
-    .approval-content-box ol {
-      padding-right: 18px;
-      margin-bottom: 8px;
-    }
-
-    .approval-content-box li {
-      margin-bottom: 5px;
-    }
-
-    .approval-content-box strong {
-      color: var(--text-primary);
-    }
-
-    .mini-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 8px 0 10px;
-      font-size: 0.78rem;
-    }
-
-    .mini-table th,
-    .mini-table td {
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      padding: 6px 8px;
-      text-align: right;
-    }
-
-    .mini-table th {
-      background: rgba(212, 175, 55, 0.1);
-      color: var(--gold-light);
-      font-weight: 700;
-    }
-
     .fact-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 7px;
-      margin: 8px 0 10px;
     }
 
     .fact-chip {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: var(--bg-secondary);
+      border: 1px solid var(--hairline);
       border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 0.77rem;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
     }
 
     .fact-chip strong {
       color: var(--gold-light);
     }
 
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .draft-textarea {
+      width: 100%;
+      min-height: 205px;
+      resize: vertical;
+      background: #100F0E;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      line-height: 1.82;
+      color: var(--text-primary);
+      transition: border-color var(--transition);
+    }
+
+    .draft-textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
     .expert-note-input {
       width: 100%;
-      background: var(--bg-secondary);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #100F0E;
+      border: 1px solid var(--hairline-strong);
       border-radius: var(--radius-sm);
       padding: 9px 12px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text-primary);
     }
 
@@ -808,22 +1231,8 @@
     .approval-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
-    }
-
-    .btn-action {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: all var(--transition);
     }
 
     .btn-approve {
@@ -833,8 +1242,7 @@
     }
 
     .btn-approve:hover {
-      background: rgba(111, 191, 142, 0.22);
-      transform: translateY(-1px);
+      background: rgba(114, 184, 142, 0.22);
     }
 
     .btn-revise {
@@ -845,18 +1253,6 @@
 
     .btn-revise:hover {
       background: rgba(224, 108, 90, 0.22);
-      transform: translateY(-1px);
-    }
-
-    .btn-reset-card {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(255, 255, 255, 0.14);
-      color: var(--text-secondary);
-    }
-
-    .btn-reset-card:hover {
-      border-color: var(--gold-dim);
-      color: var(--text-primary);
     }
 
     .decision-log {
@@ -864,7 +1260,7 @@
       padding: 10px 13px;
       border-radius: var(--radius-sm);
       font-size: 0.8rem;
-      line-height: 1.65;
+      line-height: 1.7;
     }
 
     .decision-log.visible {
@@ -883,61 +1279,214 @@
       color: #FADAD5;
     }
 
-    /* ================= FOOTER ================= */
-    .site-footer {
-      margin-top: 34px;
-      border-top: 1px solid rgba(212, 175, 55, 0.16);
-      padding: 30px 0 40px;
-      background: #0B0A09;
+    /* System Event Log (logs/) */
+    .logs-card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
     }
 
-    .footer-inner {
+    .logs-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .log-item {
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      align-items: start;
+      gap: 10px 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid var(--hairline);
+      font-size: 0.81rem;
+      line-height: 1.7;
+    }
+
+    .log-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    .log-text {
+      color: var(--text-secondary);
+    }
+
+    .log-text strong {
+      color: var(--text-primary);
+    }
+
+    /* ================= TAB 4: CUSTOMER PREVIEW IFRAME ================= */
+    .preview-toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-lg);
+      background: var(--surface-card);
+      border: 1px solid var(--hairline-strong);
+      margin-bottom: 18px;
     }
 
-    .footer-note {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      max-width: 580px;
+    .preview-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .preview-stage {
+      background: #0A0908;
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-xl);
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .preview-frame-wrap {
+      width: 100%;
+      transition: width 0.35s var(--ease-out);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--gold-hairline);
+      background: #0D0C0B;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .preview-frame-wrap.is-mobile {
+      width: 390px;
+      max-width: 100%;
+      border-radius: 30px;
+      border-width: 6px;
+      border-color: #26221E;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 760px;
+      border: 0;
+      display: block;
+      background: #0D0C0B;
     }
 
     /* ================= RESPONSIVE ================= */
-    @media (max-width: 1150px) {
-      .modules-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .status-grid {
+    @media (max-width: 1120px) {
+      .summary-grid,
+      .modules-grid,
+      .slot-mgr-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      .sim-layout,
       .approvals-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 780px) {
-      .modules-grid,
-      .status-grid {
-        grid-template-columns: 1fr;
+    @media (max-width: 768px) {
+      .container-wide {
+        padding: 0 18px;
       }
+      .summary-grid,
+      .modules-grid,
+      .slot-mgr-grid,
       .fact-grid {
         grid-template-columns: 1fr;
       }
-      .container {
-        padding: 0 16px;
+      .log-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+      .header-btn-lock {
+        display: none;
+      }
+      .gate-card {
+        padding: 28px 22px;
       }
     }
   </style>
 </head>
 <body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="solar-scroll-progress"></div>
+  </div>
 
-  <!-- ================= SHARED HEADER ================= -->
+  <!-- ================= DEMO LOGIN GATE ================= -->
+  <div class="demo-gate" id="demo-login-gate" role="dialog" aria-modal="true" aria-labelledby="gate-heading">
+    <div class="gate-card">
+      <div class="gate-brand">
+        <div class="brand-logo-wrap">
+          <img src="../assets/logo.png" alt="لوگوی مرکز تخصصی سولار" onerror="handleLogoError(this)" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">مرکز تخصصی سولار</span>
+          <span class="brand-sub">Solar Beauty &amp; Hair Clinic • بخش مدیریت</span>
+        </div>
+      </div>
+
+      <span class="gate-badge">ورود نمایشی پنل مدیریت • نسخه ۲</span>
+      <h2 class="gate-title" id="gate-heading">احراز هویت مدیر کلینیک (دمو)</h2>
+      <p class="gate-desc">
+        برای مشاهده پیشخوان ظرفیت صندلی‌ها، شبیه‌ساز تعاملی ربات تلگرام و کارتابل ترمز ایمنی <code class="mono-code" style="color:var(--gold-light);">approvals/</code> وارد پنل شوید.
+      </p>
+
+      <form id="demo-login-form" novalidate>
+        <div class="gate-field">
+          <label class="gate-label" for="gate-role">
+            <span>نقش کاربری</span>
+            <span class="gate-hint">دسترسی کامل مدیریتی</span>
+          </label>
+          <input type="text" id="gate-role" class="gate-input" value="مدیر کلینیک سولار" readonly />
+        </div>
+
+        <div class="gate-field">
+          <label class="gate-label" for="gate-pin">
+            <span>رمز ورود نمایشی</span>
+            <span class="gate-hint">کد دمو از پیش پر شده: 1405</span>
+          </label>
+          <input
+            type="password"
+            id="gate-pin"
+            class="gate-input gate-pin-input"
+            value="1405"
+            autocomplete="off"
+            inputmode="numeric"
+            aria-label="رمز ورود نمایشی"
+          />
+        </div>
+
+        <div class="gate-error" id="gate-error" role="alert"></div>
+
+        <button type="submit" class="btn btn-gold gate-submit">
+          <span>ورود به پنل مدیریت (دمو)</span>
+          <span>←</span>
+        </button>
+      </form>
+
+      <div class="gate-footer">
+        <span>ذخیره وضعیت در سشن مرورگر</span>
+        <a href="index.html" class="gate-back-link">بازگشت به سایت مشتریان ←</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= UNIFIED ADMIN HEADER ================= -->
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="صفحه اصلی کلینیک تخصصی سولار">
+    <div class="container-wide header-inner">
+      <a href="portal.html" class="brand" aria-label="پنل مدیریت کلینیک تخصصی سولار">
         <div class="brand-logo-wrap">
           <img
             src="../assets/logo.png"
@@ -946,450 +1495,505 @@
           />
         </div>
         <div class="brand-text">
-          <span class="brand-title">مرکز تخصصی پوست، مو و احیا سولار</span>
-          <span class="brand-sub">Solar Beauty &amp; Hair Clinic • تهران</span>
+          <span class="brand-title">مرکز تخصصی سولار</span>
+          <span class="brand-sub">پنل مدیریت و پیشخوان عملیاتی • نسخه ۲</span>
         </div>
       </a>
 
-      <nav class="nav-links" aria-label="منوی اصلی صفحات">
-        <a href="index.html" class="nav-pill">صفحه اصلی</a>
-        <a href="booking.html" class="nav-pill">نوبت‌دهی زنده</a>
-        <a href="clinic-report.html" class="nav-pill">داشبورد مالی</a>
-        <a href="competitors.html" class="nav-pill">تحلیل رقبا</a>
-        <a href="portal.html" class="nav-pill active" aria-current="page">پنل مدیریت</a>
+      <nav class="nav-links" aria-label="منوی یکدست بخش مدیریت">
+        <a href="portal.html" class="nav-link active" aria-current="page">پنل مدیریت</a>
+        <a href="clinic-report.html" class="nav-link">داشبورد مالی</a>
+        <a href="competitors.html" class="nav-link">تحلیل رقبا</a>
+        <a href="case-study.html" class="nav-link">کیس‌استادی</a>
+        <a href="pish-factor.html" target="_blank" rel="noopener noreferrer" class="nav-link nav-link-ext">پیش‌فاکتور A4 ↗</a>
       </nav>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn-admin-ghost" title="بازگشت به وب‌سایت مشتریان">
+          <span>مشاهده سایت مشتریان ←</span>
+        </a>
+        <button type="button" class="header-btn-lock" id="lock-panel-btn" title="قفل کردن و نمایش مجدد دروازه ورود دمو">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>قفل پنل</span>
+        </button>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-label="باز و بسته کردن منوی مدیریت"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+          <span class="nav-toggle-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-nav" aria-hidden="true">
+      <nav class="mobile-nav-list" aria-label="منوی موبایل بخش مدیریت">
+        <a href="portal.html" class="nav-link active" aria-current="page">پنل مدیریت</a>
+        <a href="clinic-report.html" class="nav-link">داشبورد مالی</a>
+        <a href="competitors.html" class="nav-link">تحلیل رقبا</a>
+        <a href="case-study.html" class="nav-link">کیس‌استادی</a>
+        <a href="pish-factor.html" target="_blank" rel="noopener noreferrer" class="nav-link">پیش‌فاکتور A4 ↗</a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="index.html" class="btn-admin-ghost">مشاهده سایت مشتریان ←</a>
+        <button type="button" class="btn-mini btn-mini-ghost" id="lock-panel-mobile-btn">قفل پنل</button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <!-- ================= PORTAL INTRO ================= -->
-    <section class="portal-intro">
-      <div class="container">
-        <div class="eyebrow">
-          <span class="eyebrow-dot"></span>
-          <span>پیشخوان یکپارچه دمو و مدیریت کلینیک تخصصی سولار</span>
+  <!-- ================= HERO & 4-TAB BAR ================= -->
+  <section class="portal-hero">
+    <div class="container-wide">
+      <div class="hero-row">
+        <div>
+          <span class="eyebrow-label">لایه ۲ و لایه ۳ • پیشخوان زنده مدیریت کلینیک سولار</span>
+          <h1 class="portal-h1">مدیریت ظرفیت صندلی‌ها، <span class="gold-accent">شبیه‌ساز تلگرام</span> و ترمز ایمنی</h1>
+          <p class="portal-lead">
+            تمامی تغییرات اسلات‌ها در این پنل و شبیه‌ساز تلگرام به‌صورت زنده و دوطرفه با تقویم <code class="mono-code" style="color:var(--gold-light);">booking.html</code> همگام می‌شوند و هر پرونده حساس در کارتابل <code class="mono-code" style="color:var(--gold-light);">approvals/</code> پیش از ارسال متوقف می‌گردد.
+          </p>
+        </div>
+        <div class="hero-meta-strip">
+          <span class="meta-chip">نقش فعال: <strong>مدیر کلینیک سولار</strong></span>
+          <span class="meta-chip">مرجع تعرفه: <strong>۱۵ خدمت offers.csv</strong></span>
+          <span class="meta-chip">اجرای <strong>۱۰۰٪ آفلاین</strong></span>
+        </div>
+      </div>
+
+      <div class="tabs-bar" role="tablist" aria-label="بخش‌های پنل مدیریت">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-overview" id="tab-overview" data-tab="overview">
+          <span>۱. پیشخوان و اسلات‌ها</span>
+          <span class="tab-count-badge" id="tab-avail-badge">۱۳/۲۴</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-telegram" id="tab-telegram" data-tab="telegram">
+          <span>۲. شبیه‌ساز ربات تلگرام</span>
+          <span class="tab-count-badge">۳ سناریو</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-approvals" id="tab-approvals" data-tab="approvals">
+          <span>۳. کارتابل approvals/ و logs/</span>
+          <span class="tab-count-badge is-amber" id="tab-pending-badge">۲</span>
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-preview" id="tab-preview" data-tab="preview">
+          <span>۴. پیش‌نمایش سایت مشتریان</span>
+          <span class="tab-count-badge">زنده</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAIN TAB PANELS ================= -->
+  <main class="portal-main">
+    <div class="container-wide">
+
+      <!-- =================================================================
+           TAB 1: OVERVIEW + 6 MODULES + QUICK SLOT CAPACITY MANAGER
+           ================================================================= -->
+      <section class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <!-- 1.1 Live Summary Cards -->
+        <div class="panel-block">
+          <div class="block-head">
+            <h2 class="block-title">نمای خلاصه وضعیت زنده کلینیک</h2>
+            <span class="block-note">همگام‌سازی دوطرفه با تقویم booking.html، انبار گزارش مالی و کارتابل approvals/</span>
+          </div>
+
+          <div class="summary-grid">
+            <!-- Card A: Weekly Availability -->
+            <article class="summary-card">
+              <div class="summary-top">
+                <div>
+                  <div class="summary-kicker">ظرفیت هفته آینده (۵ تا ۱۱ آبان ۱۴۰۵)</div>
+                  <div class="summary-num is-ok" id="portal-avail-num">۱۳ <span class="summary-unit">اسلات خالی از ۲۴</span></div>
+                  <div class="demo-sync-note" id="portal-demo-sync-note" style="display:none;"></div>
+                </div>
+                <span class="pill pill-ok" id="portal-avail-pct">۵۴٪ آزاد</span>
+              </div>
+
+              <ul class="mini-list" id="portal-line-breakdown"></ul>
+
+              <div class="card-foot">
+                <a href="booking.html" class="card-link">مشاهده در تقویم زنده ←</a>
+                <button type="button" class="btn-mini btn-mini-ghost" id="portal-reset-demo-btn" style="display:none;">
+                  بازنشانی دمو
+                </button>
+              </div>
+            </article>
+
+            <!-- Card B: 3 Critical Inventory Items -->
+            <article class="summary-card is-danger">
+              <div class="summary-top">
+                <div>
+                  <div class="summary-kicker">پایش موجودی مواد مصرفی کلینیک</div>
+                  <div class="summary-num is-danger">۳ قلم <span class="summary-unit">در وضعیت بحرانی</span></div>
+                </div>
+                <span class="pill pill-danger">شارژ فوری</span>
+              </div>
+
+              <ul class="mini-list" aria-label="۳ قلم بحرانی انبار">
+                <li class="inv-alert-item">
+                  <span class="inv-code">INV-001</span>
+                  <span class="inv-name">مواد کراتین برزیلی اصل</span>
+                  <span class="inv-qty">مانده ۱۵۰ گرم / کف ۲۵۰</span>
+                </li>
+                <li class="inv-alert-item">
+                  <span class="inv-code">INV-003</span>
+                  <span class="inv-name">ماسک بوتاکس و پلکس دکلره</span>
+                  <span class="inv-qty">مانده ۱۰۰ گرم / کف ۱۵۰</span>
+                </li>
+                <li class="inv-alert-item">
+                  <span class="inv-code">INV-004</span>
+                  <span class="inv-name">سرم هیالورونیک اسید آبرسان</span>
+                  <span class="inv-qty">مانده ۸۰ میل / کف ۱۰۰</span>
+                </li>
+              </ul>
+
+              <div class="card-foot">
+                <a href="clinic-report.html" class="card-link">جدول کامل انبار در داشبورد مالی ←</a>
+              </div>
+            </article>
+
+            <!-- Card C: Approvals Inbox Counter -->
+            <article class="summary-card is-amber">
+              <div class="summary-top">
+                <div>
+                  <div class="summary-kicker">صندوق ترمز ایمنی انسانی (approvals/)</div>
+                  <div class="summary-num is-amber" id="portal-pending-count">۲ پرونده <span class="summary-unit">در انتظار تأیید</span></div>
+                </div>
+                <span class="pill pill-amber" id="portal-pending-pill">توقف پیش از ارسال</span>
+              </div>
+
+              <ul class="mini-list" id="portal-approvals-summary"></ul>
+
+              <div class="card-foot">
+                <button type="button" class="card-link" id="jump-to-approvals-btn">بررسی و ویرایش در کارتابل approvals/ ←</button>
+              </div>
+            </article>
+          </div>
         </div>
 
-        <div class="intro-top">
-          <div>
-            <h1>پنل مدیریت، <span class="gold-accent">ترمز ایمنی AI</span> و دسترسی به کل پروژه</h1>
-            <p class="intro-desc">
-              این پیشخوان برای ارائه کامل معماری پروژه سولار به مدیر کلینیک و ارزیاب فنی طراحی شده است: دسترسی یک‌کلیکی به هر ۶ خروجی، پایش زنده ظرفیت نوبت‌های هفته آینده، هشدار ۳ قلم بحرانی انبار و تست تعاملی کارتابل تأیید انسانی در پوشه <code dir="ltr" style="display:inline-block;color:var(--gold-light);">approvals/</code>.
-            </p>
+        <!-- 1.2 Quick Access to 6 Outputs -->
+        <div class="panel-block">
+          <div class="block-head">
+            <h2 class="block-title">دسترسی سریع به ۶ خروجی کلیدی پروژه</h2>
+            <span class="block-note">تفکیک منظم صفحات مدیریتی از ویترین مراجعه‌کنندگان</span>
           </div>
-          <div class="intro-badges">
-            <a href="case-study.html" class="case-study-pill-btn">
-              <span>سند ارائه و کیس‌استادی پروژه</span>
-              <span>←</span>
+
+          <div class="modules-grid">
+            <a href="clinic-report.html" class="module-card">
+              <div class="module-top">
+                <div class="module-icon">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </div>
+                <span class="pill pill-gold">مدیریت مالی</span>
+              </div>
+              <h3 class="module-title">داشبورد حسابرسی مالی و انبار</h3>
+              <p class="module-desc">تفکیک درآمد ناخالص از سود خالص، بهره‌وری ساعتی صندلی، تحلیل زیان No-Show و هشدار ۳ قلم بحرانی.</p>
+              <div class="module-foot">
+                <span class="mono-code">clinic-report.html</span>
+                <span>ورود ←</span>
+              </div>
             </a>
-            <span class="meta-pill">حالت اجرا: <strong>۱۰۰٪ آفلاین (بدون CDN)</strong></span>
-            <span class="meta-pill">منبع تعرفه: <strong>۱۵ خدمت <span dir="ltr" style="display:inline-block;">offers.csv</span></strong></span>
-            <span class="meta-pill">شرط قفل صندلی: <strong>بیعانه ۳۰٪ تا ۵۰٪</strong></span>
+
+            <a href="competitors.html" class="module-card">
+              <div class="module-top">
+                <div class="module-icon">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
+                <span class="pill pill-gold">تحقیق بازار</span>
+              </div>
+              <h3 class="module-title">تحلیل درونی و ۳ رقیب تهران</h3>
+              <p class="module-desc">کالبدشکافی مزیت رقابتی سولار در مقایسه با ۳ کلینیک فعال زیبایی تهران با منابع عمومی.</p>
+              <div class="module-foot">
+                <span class="mono-code">competitors.html</span>
+                <span>ورود ←</span>
+              </div>
+            </a>
+
+            <a href="case-study.html" class="module-card">
+              <div class="module-top">
+                <div class="module-icon">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <span class="pill pill-gold">ارائه پروژه</span>
+              </div>
+              <h3 class="module-title">سند ارائه و کیس‌استادی نسخه ۲</h3>
+              <p class="module-desc">خلاصه اجرایی حسابرسی‌شده، معماری AI، ارتقای v2.0 و نقشه اتصال فاز دوم به n8n.</p>
+              <div class="module-foot">
+                <span class="mono-code">case-study.html</span>
+                <span>ورود ←</span>
+              </div>
+            </a>
+
+            <a href="pish-factor.html" target="_blank" rel="noopener noreferrer" class="module-card">
+              <div class="module-top">
+                <div class="module-icon">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <span class="pill pill-amber">چاپ A4 (تب جدید)</span>
+              </div>
+              <h3 class="module-title">پیش‌فاکتور رسمی پکیج عروس</h3>
+              <p class="module-desc">نسخه چاپی A4 پیش‌فاکتور SLR-1405-0803 با محاسبه دقیق بیعانه ۵۰٪ و شروط معاینه حضوری.</p>
+              <div class="module-foot">
+                <span class="mono-code">pish-factor.html ↗</span>
+                <span>تب جدید ←</span>
+              </div>
+            </a>
+
+            <a href="index.html" class="module-card">
+              <div class="module-top">
+                <div class="module-icon">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                <span class="pill pill-ok">ویترین مشتری</span>
+              </div>
+              <h3 class="module-title">صفحه اصلی مشتریان و تخمین‌گر</h3>
+              <p class="module-desc">معرفی لوکس ۳ لاین خدمات، محاسبه‌گر برآورد اولیه هزینه از offers.csv و لینک پیام تلگرام.</p>
+              <div class="module-foot">
+                <span class="mono-code">index.html</span>
+                <span>مشاهده ←</span>
+              </div>
+            </a>
+
+            <a href="booking.html" class="module-card">
+              <div class="module-top">
+                <div class="module-icon">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <span class="pill pill-ok">تقویم مشتری</span>
+              </div>
+              <h3 class="module-title">نوبت‌دهی زنده و پیگیری کد نوبت</h3>
+              <p class="module-desc">انتخاب اسلات خالی هفته آینده، استعلام کد رزرو و آکاردئون ۶ پرسش علمی مراقبت‌ها.</p>
+              <div class="module-foot">
+                <span class="mono-code">booking.html</span>
+                <span>مشاهده ←</span>
+              </div>
+            </a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- ================= 1. QUICK-ACCESS MODULES BAR ================= -->
-    <section class="portal-section" aria-label="دسترسی سریع به ماژول‌های کلینیک">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">نوار دسترسی سریع به تمام ماژول‌های کلینیک</h2>
-          <span class="section-note">تمامی کارت‌ها مستقیماً به صفحات عملیاتی پروژه متصل هستند</span>
+        <!-- 1.3 Quick Slot Capacity Manager -->
+        <div class="panel-block">
+          <div class="block-head">
+            <h2 class="block-title">مدیریت سریع ظرفیت اسلات‌های قابل رزرو هفته</h2>
+            <span class="block-note">هر تغییر بلافاصله در <code class="mono-code">solar_demo_booked_slots</code>، تقویم <code class="mono-code">booking.html</code> و گزارش <code class="mono-code">logs/</code> ثبت می‌شود</span>
+          </div>
+
+          <div class="slot-manager-card">
+            <div class="slot-manager-toolbar">
+              <div class="filter-pills" id="slot-mgr-filters" role="group" aria-label="فیلتر لاین اسلات‌ها">
+                <button type="button" class="filter-pill active" data-line="all">همه اسلات‌های قابل رزرو (۱۳)</button>
+                <button type="button" class="filter-pill" data-line="احیا و صافی مو">احیا و صافی مو</button>
+                <button type="button" class="filter-pill" data-line="فشیال و مراقبت پوست">فشیال و مراقبت پوست</button>
+                <button type="button" class="filter-pill" data-line="مشاوره و پکیج ترکیبی">مشاوره و پکیج ترکیبی</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <span class="block-note">۱۱ اسلات پایه (شامل <code class="mono-code" style="color:var(--gold-light);">SLR-0806-1230</code>) رزرو قطعی هستند</span>
+                <button type="button" class="btn-mini btn-mini-ghost" id="slot-mgr-reset-btn">آزادسازی همه رزروهای دمو</button>
+              </div>
+            </div>
+
+            <div class="slot-mgr-grid" id="slot-mgr-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 2: INTERACTIVE TELEGRAM BOT SIMULATOR (LAYER 2)
+           ================================================================= -->
+      <section class="tab-panel" id="panel-telegram" role="tabpanel" aria-labelledby="tab-telegram">
+        <div class="bridge-banner">
+          <div>
+            <strong>لایه ۲ — دموی آنلاین ربات پذیرش تلگرام:</strong>
+            این شبیه‌ساز آنلاین دقیقاً همان منطق پل زنده پایتون (<code>scripts/telegram_bridge.py</code>) متصل به <code>offers.csv</code>، <code>availability.json</code> و هشدارهای انبار را روی دموی استاتیک اجرا می‌کند.
+          </div>
+          <span class="pill pill-gold">همگام با تقویم و کارتابل</span>
         </div>
 
-        <div class="modules-grid">
-          <a href="index.html" class="module-card">
-            <div class="module-top">
-              <div class="module-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <div class="sim-layout">
+          <!-- Interactive Chat Window -->
+          <div class="chat-shell">
+            <div class="chat-header">
+              <div class="chat-bot-id">
+                <span class="bot-avatar" aria-hidden="true">S</span>
+                <div>
+                  <div style="font-size:0.9rem;font-weight:700;color:var(--text-primary);">ربات پذیرش کلینیک سولار (شبیه‌ساز زنده)</div>
+                  <div style="font-size:0.74rem;color:var(--ok);">● متصل به offers.csv • availability.json • Safety Brake</div>
+                </div>
               </div>
-              <span class="module-tag">وب‌سایت اصلی</span>
+              <button type="button" class="btn-mini btn-mini-ghost" id="clear-chat-btn">پاک‌سازی چت</button>
             </div>
-            <h3 class="module-title">سایت مشتریان و تخمینگر هوشمند</h3>
-            <p class="module-desc">
-              معرفی ۳ لاین تخصصی، برآورد لحظه‌ای هزینه و ساعت صندلی از <span dir="ltr" style="display:inline-block;color:var(--gold-light);">offers.csv</span> و ساخت لینک پیام تلگرام.
-            </p>
-            <div class="module-cta">
-              <span class="module-file">index.html</span>
-              <span>ورود به ماژول ←</span>
-            </div>
-          </a>
 
-          <a href="booking.html" class="module-card">
-            <div class="module-top">
-              <div class="module-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <div class="chat-scenarios">
+              <span class="chat-scenarios-label">۳ سناریوی واقعی آماده برای ارائه دمو (روی هر سناریو کلیک کنید):</span>
+              <div class="scenario-buttons">
+                <button type="button" class="scenario-btn" data-scenario="1">
+                  <span>سناریو ۱: استعلام قیمت کراتین متوسط و وقت خالی</span>
+                </button>
+                <button type="button" class="scenario-btn" data-scenario="2">
+                  <span>سناریو ۲: رزرو زنده SLR-0805-1530 + هشدار انبار</span>
+                </button>
+                <button type="button" class="scenario-btn is-brake" data-scenario="3">
+                  <span>سناریو ۳: ترمز ایمنی موی دکلره و کشسانی</span>
+                </button>
               </div>
-              <span class="module-tag">تقویم زنده</span>
-            </div>
-            <h3 class="module-title">نوبت‌دهی زنده و راهنمای مراقبت‌ها</h3>
-            <p class="module-desc">
-              فیلتر روز و لاین بر اساس <span dir="ltr" style="display:inline-block;color:var(--gold-light);">availability.json</span>، ثبت آزمایشی در مرورگر و آکاردئون ۶ پرسش علمی مراقبت‌ها.
-            </p>
-            <div class="module-cta">
-              <span class="module-file">booking.html</span>
-              <span>ورود به ماژول ←</span>
-            </div>
-          </a>
-
-          <a href="clinic-report.html" class="module-card">
-            <div class="module-top">
-              <div class="module-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-              </div>
-              <span class="module-tag">حسابرسی مالی</span>
-            </div>
-            <h3 class="module-title">داشبورد حسابرسی مالی و انبار</h3>
-            <p class="module-desc">
-              تحلیل درآمد ناخالص در برابر سود خالص، سود هر ساعت صندلی، خسارت No-Show و هشدار انبار.
-            </p>
-            <div class="module-cta">
-              <span class="module-file">clinic-report.html</span>
-              <span>ورود به ماژول ←</span>
-            </div>
-          </a>
-
-          <a href="competitors.html" class="module-card">
-            <div class="module-top">
-              <div class="module-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              </div>
-              <span class="module-tag">تحقیق بازار</span>
-            </div>
-            <h3 class="module-title">تحلیل ۳ رقیب واقعی تهران</h3>
-            <p class="module-desc">
-              کالبدشکافی درونی کلینیک سولار و کارت مقایسه مزیت رقابتی با ۳ کلینیک فعال تهران.
-            </p>
-            <div class="module-cta">
-              <span class="module-file">competitors.html</span>
-              <span>ورود به ماژول ←</span>
-            </div>
-          </a>
-
-          <a href="pish-factor.html" target="_blank" rel="noopener noreferrer" class="module-card">
-            <div class="module-top">
-              <div class="module-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              </div>
-              <span class="module-tag">چاپ A4 (تب جدید)</span>
-            </div>
-            <h3 class="module-title">پیش‌فاکتور رسمی پکیج عروس</h3>
-            <p class="module-desc">
-              نسخه چاپی تک‌صفحه‌ای A4 پیش‌فاکتور شماره SLR-1405-0803؛ بازشدن مستقیم در تب جدید مرورگر.
-            </p>
-            <div class="module-cta">
-              <span class="module-file">pish-factor.html ↗</span>
-              <span>باز کردن در تب جدید ←</span>
-            </div>
-          </a>
-
-          <a href="case-study.html" class="module-card" style="border-color:var(--gold-border);">
-            <div class="module-top">
-              <div class="module-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              </div>
-              <span class="module-tag">ارائه نهایی</span>
-            </div>
-            <h3 class="module-title">سند ارائه و کیس‌استادی پروژه</h3>
-            <p class="module-desc">
-              خلاصه اجرایی برای مدیر کلینیک، معماری مهندسی AI، دسترسی به ۶ خروجی و نقشه فاز ۲ (n8n Ready).
-            </p>
-            <div class="module-cta">
-              <span class="module-file">case-study.html</span>
-              <span>مشاهده کیس‌استادی ←</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 2. LIVE STATUS SUMMARY ================= -->
-    <section class="portal-section" aria-label="نمای خلاصه وضعیت زنده کلینیک">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">نمای خلاصه وضعیت زنده (نوبت‌های هفته، انبار بحرانی و کارتابل ایمنی)</h2>
-          <span class="section-note">داده‌های همگام با availability.json، گزارش مالی و پوشه approvals/</span>
-        </div>
-
-        <div class="status-grid">
-          <!-- Card A: Availability Summary -->
-          <article class="status-card">
-            <div class="status-top">
-              <div>
-                <div class="status-kicker">ظرفیت هفته آینده (شنبه ۵ تا جمعه ۱۱ آبان ۱۴۰۵)</div>
-                <div class="status-big-num ok-color" id="portal-avail-num">۱۴ <span class="status-big-unit">اسلات خالی از ۲۴</span></div>
-                <div class="demo-sync-note" id="portal-demo-sync-note" style="display:none;"></div>
-              </div>
-              <span class="status-pill pill-ok" id="portal-avail-pct">۵۸٪ آزاد</span>
             </div>
 
-            <ul class="mini-list" id="portal-line-breakdown"></ul>
+            <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
 
-            <div class="status-footer-row">
-              <a href="booking.html" class="status-footer-link">
-                <span>مدیریت نوبت‌ها در تقویم زنده ←</span>
-              </a>
-              <button type="button" class="btn-action btn-reset-card" id="portal-reset-demo-btn" style="display:none;padding:5px 12px;font-size:0.76rem;">
-                بازنشانی دمو
-              </button>
-            </div>
-          </article>
+            <form class="chat-composer" id="chat-form" novalidate>
+              <input
+                type="text"
+                id="chat-input"
+                class="chat-input"
+                placeholder="پیام مشتری را بنویسید (مثلاً: قیمت فشیال VIP چنده؟ یا موهام دکلره شده...)"
+                autocomplete="off"
+                aria-label="پیام تست مشتری برای ربات"
+              />
+              <button type="submit" class="btn btn-gold btn-sm">ارسال</button>
+            </form>
+          </div>
 
-          <!-- Card B: 3 Critical Inventory Items -->
-          <article class="status-card is-danger-card">
-            <div class="status-top">
-              <div>
-                <div class="status-kicker">پایش موجودی مواد مصرفی کلینیک</div>
-                <div class="status-big-num danger-color">۳ قلم <span class="status-big-unit">در وضعیت بحرانی</span></div>
-              </div>
-              <span class="status-pill pill-danger">نیاز به شارژ فوری</span>
-            </div>
-
-            <ul class="mini-list" aria-label="۳ قلم بحرانی انبار">
-              <li class="inv-alert-item">
-                <span class="inv-code">INV-001</span>
-                <span class="inv-name">مواد کراتین برزیلی اصل</span>
-                <span class="inv-qty">مانده ۱۵۰ گرم / کف ۲۵۰</span>
+          <!-- Live Simulator Side State -->
+          <aside class="sim-side-card" aria-label="وضعیت زنده اتصال‌های شبیه‌ساز">
+            <h3 class="sim-side-title">مانیتورینگ لحظه‌ای لایه ۲</h3>
+            <ul class="mini-list">
+              <li>
+                <span style="color:var(--text-secondary);">ظرفیت آزاد هفته</span>
+                <strong style="color:var(--ok);" id="sim-stat-avail">۱۳ از ۲۴</strong>
               </li>
-              <li class="inv-alert-item">
-                <span class="inv-code">INV-003</span>
-                <span class="inv-name">ماسک بوتاکس و پلکس دکلره</span>
-                <span class="inv-qty">مانده ۱۰۰ گرم / کف ۱۵۰</span>
+              <li>
+                <span style="color:var(--text-secondary);">اسلات SLR-0805-1530</span>
+                <strong id="sim-stat-0805" style="color:var(--ok);">خالی (آماده رزرو)</strong>
               </li>
-              <li class="inv-alert-item">
-                <span class="inv-code">INV-004</span>
-                <span class="inv-name">سرم هیالورونیک اسید آبرسان</span>
-                <span class="inv-qty">مانده ۸۰ میل / کف ۱۰۰</span>
+              <li>
+                <span style="color:var(--text-secondary);">وضعیت کراتین INV-001</span>
+                <strong style="color:var(--danger);">بحرانی (۱۵۰/۲۵۰ گرم)</strong>
+              </li>
+              <li>
+                <span style="color:var(--text-secondary);">پرونده‌های approvals/</span>
+                <strong style="color:var(--amber);" id="sim-stat-pending">۲ در انتظار</strong>
               </li>
             </ul>
 
-            <a href="clinic-report.html" class="status-footer-link">
-              <span>مشاهده جدول کامل انبار در داشبورد مالی</span>
-              <span>←</span>
-            </a>
-          </article>
-
-          <!-- Card C: Safety Brake Live Counter -->
-          <article class="status-card is-amber-card">
-            <div class="status-top">
-              <div>
-                <div class="status-kicker">صندوق ترمز ایمنی انسانی (approvals/)</div>
-                <div class="status-big-num amber-color" id="portal-pending-count">۲ پرونده <span class="status-big-unit">در انتظار تأیید</span></div>
-              </div>
-              <span class="status-pill pill-amber" id="portal-pending-pill">توقف پیش از ارسال</span>
+            <div style="font-size:0.79rem;color:var(--text-secondary);line-height:1.8;padding:12px 14px;border-radius:var(--radius-sm);background:var(--bg-secondary);border:1px solid var(--hairline);">
+              <strong style="color:var(--gold-light);display:block;margin-bottom:4px;">قوانین فعال در پاسخ‌دهی ربات:</strong>
+              • هیچ قیمتی حدس زده نمی‌شود؛ مرجع انحصاری <code class="mono-code">offers.csv</code> است.<br />
+              • خدمات مو فقط با عنوان «برآورد اولیه» و شرط بیعانه ۳۰٪–۵۰٪ اعلام می‌شوند.<br />
+              • درخواست تضمین ۱۰۰٪ صافی روی موی دکلره فوراً متوقف و به <code class="mono-code">approvals/</code> هدایت می‌شود.
             </div>
 
-            <ul class="mini-list" id="portal-approvals-summary"></ul>
-
-            <a href="#safety-inbox" class="status-footer-link">
-              <span>بررسی و شبیه‌سازی تأیید در کارتابل پایین</span>
-              <span>↓</span>
-            </a>
-          </article>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn-mini btn-mini-book" id="sim-go-approvals-btn">مشاهده کارتابل approvals/</button>
+              <button type="button" class="btn-mini btn-mini-ghost" id="sim-go-preview-btn">بررسی همگام‌سازی در booking.html</button>
+            </div>
+          </aside>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ================= 3. LIVE SAFETY BRAKE INBOX (approvals/) ================= -->
-    <section class="portal-section" id="safety-inbox" aria-label="کارتابل زنده ترمز ایمنی">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">کارتابل زنده ترمز ایمنی (<span dir="ltr" style="display:inline-block;color:var(--gold-light);">approvals/</span>) — پیش‌نویس‌های واقعی</h2>
-          <span class="section-note">تست تعاملی مکانیزم Human-in-the-Loop پیش از ارسال پیام یا پیش‌فاکتور به مشتری</span>
-        </div>
-
-        <div class="approvals-toolbar">
-          <div class="approvals-toolbar-info">
-            <span>قانون عملیاتی سولار:</span>
-            <strong>پرونده‌های حساس (موی دکلره آسیب‌دیده / پکیج نیازمند تأیید) بدون کلیک کارشناس ارسال نمی‌شوند.</strong>
+      <!-- =================================================================
+           TAB 3: EDITABLE APPROVALS INBOX + SYSTEM LOGS (logs/)
+           ================================================================= -->
+      <section class="tab-panel" id="panel-approvals" role="tabpanel" aria-labelledby="tab-approvals">
+        <!-- 3.1 Editable Approvals -->
+        <div class="panel-block">
+          <div class="block-head">
+            <h2 class="block-title">کارتابل قابل‌ویرایش ترمز ایمنی (<span class="mono-code" style="color:var(--gold-light);font-size:0.9rem;">approvals/</span>)</h2>
+            <span class="block-note">امکان اصلاح مستقیم متن پیش‌نویس AI، ثبت یادداشت کارشناس و تأیید یا بازگشت پیش از ارسال</span>
           </div>
-          <button type="button" class="btn-action btn-reset-card" id="reset-all-approvals-btn">
-            بازنشانی کل کارتابل به حالت انتظار
-          </button>
+
+          <div class="approvals-toolbar">
+            <div>
+              <span>قانون عملیاتی سولار:</span>
+              <strong>پرونده‌های حساس (موی دکلره آسیب‌دیده / پکیج نیازمند تأیید) بدون ویرایش و کلیک کارشناس ارسال نمی‌شوند.</strong>
+            </div>
+            <button type="button" class="btn-mini btn-mini-ghost" id="reset-all-approvals-btn">
+              بازنشانی کل کارتابل به حالت انتظار
+            </button>
+          </div>
+
+          <div class="approvals-grid" id="approvals-grid"></div>
         </div>
 
-        <div class="approvals-grid">
+        <!-- 3.2 System Event Logs (logs/) -->
+        <div class="panel-block">
+          <div class="block-head">
+            <h2 class="block-title">گزارش وقایع سیستم (<span class="mono-code" style="color:var(--gold-light);font-size:0.9rem;">logs/</span>)</h2>
+            <span class="block-note">ثبت زنده اقدامات شبیه‌ساز تلگرام، کارتابل تأیید و تغییرات ظرفیت اسلات‌ها با زمان دقیق فارسی</span>
+          </div>
 
-          <!-- CARD 1: telegram-keratin-bleached-hair.md -->
-          <article class="approval-card" id="card-bleached" data-draft-id="bleached">
-            <div class="approval-header">
-              <div>
-                <span class="approval-file">approvals/telegram-keratin-bleached-hair.md</span>
-                <h3 class="approval-title">پیش‌نویس پاسخ تلگرام — مشاوره کراتین موی دکلره و آسیب‌دیده (قد تا کمر)</h3>
-              </div>
-              <span class="status-badge-lg badge-pending" id="badge-bleached">[در انتظار تأیید کارشناس]</span>
-            </div>
-
-            <div class="approval-reason">
-              <strong>علت توقف پیش از ارسال:</strong> پرونده مشاوره‌ای حساس (موی دکلره و آسیب‌دیده) + عدم وجود فایل <code style="direction:ltr;display:inline-block;">data/offers.csv</code> در زمان پیش‌نویس اولیه برای درج برآورد اولیه قیمت.
-            </div>
-
-            <div class="approval-content-box">
-              <h4>متن پیشنهادی پاسخ به مشتری</h4>
-              <p>سلام و وقت بخیر خدمت شما همراه گرامی کلینیک تخصصی سولار 🌸</p>
-              <p>بابت پیام و اعتماد شما سپاسگزاریم. در خصوص درخواست شما برای کراتین موی دکلره‌شده و آسیب‌دیده با قد تا کمر، لازم است دو نکته مهم را با شفافیت کامل خدمت شما عرض کنیم:</p>
-              <ol>
-                <li>
-                  <strong>در خصوص تضمین صافی ۱۰۰ درصدی:</strong> در کلینیک سولار، سلامت ساقه مو اولویت نخست ماست. از آنجا که موهای دکلره و آسیب‌دیده ساختار حساس‌تری دارند، متأسفانه <strong>امکان ارائه تضمین «۱۰۰٪ صافی بدون آسیب» وجود ندارد</strong> و ارائه چنین وعده‌ای از نظر حرفه‌ای صحیح نیست. میزان صافی و نوع متریال مناسب (احیا محور، پروتئین‌تراپی، بوتاکس مو یا کراتین تخصصی متناسب با جنس مو) تنها پس از بررسی سلامت ساقه و انجام تست کشسانی در معاینه حضوری مشخص می‌شود.
-                </li>
-                <li>
-                  <strong>در خصوص قیمت خدمات:</strong> هزینه خدمات احیا و صافی مو به قد، حجم و میزان آسیب‌دیدگی مو بستگی دارد؛ بنابراین پیش از معاینه حضوری امکان اعلام «قیمت قطعی» وجود ندارد.
-                  <ul>
-                    <li><strong>برآورد اولیه برای قد تا کمر:</strong> [نیازمند تکمیل توسط کارشناس پس از ارائه تعرفه یا فایل data/offers.csv]</li>
-                    <li>قیمت نهایی دقیقاً پس از ارزیابی حضوری و پیش از شروع کار به شما اعلام خواهد شد.</li>
-                  </ul>
-                </li>
-              </ol>
-              <h4>نحوه هماهنگی و رزرو نوبت</h4>
-              <p>
-                پیشنهاد می‌کنیم برای یک جلسه مشاوره و معاینه حضوری تشریف بیاورید تا بهترین و ایمن‌ترین روش برای موهای شما انتخاب شود. همچنین جهت اطلاع شما همراه گرامی، ثبت و قفل کردن نوبت نهایی منوط به پرداخت <strong>بیعانه ۳۰٪ تا ۵۰٪</strong> است.
-              </p>
-            </div>
-
-            <input
-              type="text"
-              class="expert-note-input"
-              id="note-bleached"
-              placeholder="یادداشت کارشناس (مثلاً: درج بازه ۴٬۲۰۰٬۰۰۰ تا ۶٬۸۰۰٬۰۰۰ برای HR-BLC-R پیش از ارسال)"
-            />
-
-            <div class="approval-actions">
-              <button type="button" class="btn-action btn-approve" data-action="approve" data-target="bleached">
-                ✓ تأیید کارشناس
-              </button>
-              <button type="button" class="btn-action btn-revise" data-action="revise" data-target="bleached">
-                ↺ بازگشت برای اصلاح
-              </button>
-              <button type="button" class="btn-action btn-reset-card" data-action="reset" data-target="bleached" style="display:none;">
-                بازگردانی به انتظار
-              </button>
-            </div>
-
-            <div class="decision-log" id="log-bleached" role="status"></div>
-          </article>
-
-          <!-- CARD 2: pish-factor-bridal-review.md -->
-          <article class="approval-card" id="card-bridal" data-draft-id="bridal">
-            <div class="approval-header">
-              <div>
-                <span class="approval-file">approvals/pish-factor-bridal-review.md</span>
-                <h3 class="approval-title">پیش‌نویس بررسی پیش‌فاکتور پکیج عروس (SLR-1405-0803)</h3>
-              </div>
-              <span class="status-badge-lg badge-pending" id="badge-bridal">[در انتظار تأیید کارشناس]</span>
-            </div>
-
-            <div class="approval-reason">
-              <strong>علت توقف و ثبت در صندوق تأیید:</strong> وجود خدمت <code style="direction:ltr;display:inline-block;">PK-BRD-02</code> با شرط <code style="direction:ltr;display:inline-block;">requires_approval = بله</code> در <code style="direction:ltr;display:inline-block;">data/offers.csv</code> و وابستگی قیمت نهایی احیای مو به وضعیت ساقه مو.
-            </div>
-
-            <div class="approval-content-box">
-              <div class="fact-grid">
-                <div class="fact-chip">مراجعه‌کننده: <strong>خانم نیلوفر رادمنش (۰۹۱۲-۴۸۵۹۱۲۰)</strong></div>
-                <div class="fact-chip">تاریخ صدور: <strong>۱۴۰۵/۰۸/۰۳ (اعتبار ۷ روز کاری)</strong></div>
-                <div class="fact-chip">مبلغ قابل پرداخت: <strong>۸٬۸۳۵٬۰۰۰ تومان</strong></div>
-                <div class="fact-chip">بیعانه ۵۰٪ قفل صندلی: <strong>۴٬۴۱۷٬۵۰۰ تومان</strong></div>
-              </div>
-
-              <h4>خلاصه اقلام و محاسبات (محاسبه‌شده از data/offers.csv)</h4>
-              <table class="mini-table">
-                <thead>
-                  <tr>
-                    <th>کد خدمت</th>
-                    <th>شرح خدمت</th>
-                    <th>نوع تعرفه</th>
-                    <th>مبلغ پایه</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>PK-BRD-02</td>
-                    <td>پکیج تخصصی عروس (احیای مو + فشیال VIP)</td>
-                    <td>برآورد اولیه (۷٬۸۰۰٬۰۰۰ تا ۱۰٬۵۰۰٬۰۰۰)</td>
-                    <td>۸٬۸۰۰٬۰۰۰ تومان</td>
-                  </tr>
-                  <tr>
-                    <td>PK-CNS-01</td>
-                    <td>مشاوره تخصصی آنالیز پوست و مو</td>
-                    <td>ثابت</td>
-                    <td>۵۰۰٬۰۰۰ تومان</td>
-                  </tr>
-                </tbody>
-              </table>
-              <p>
-                <strong>جمع کل:</strong> ۹٬۳۰۰٬۰۰۰ تومان • <strong>تخفیف عروس (۵٪):</strong> ۴۶۵٬۰۰۰ تومان • <strong>نهایی:</strong> ۸٬۸۳۵٬۰۰۰ تومان (۵۰٪ بیعانه: ۴٬۴۱۷٬۵۰۰ + ۵۰٪ مانده: ۴٬۴۱۷٬۵۰۰ تومان).
-              </p>
-
-              <h4>الزامات فنی و ترمز ایمنی پیش از ارسال</h4>
-              <ol>
-                <li><strong>الزام معاینه حضوری و تست کشسانی:</strong> بررسی ساقه مو توسط متخصص پیش از قطعی‌سازی مبلغ پکیج عروس.</li>
-                <li><strong>ممنوعیت وعده قطعی غیرواقعی:</strong> تأکید بر «برآورد اولیه» برای بازه ۷٬۸۰۰٬۰۰۰ تا ۱۰٬۵۰۰٬۰۰۰ تومان و پرهیز از وعده ۱۰۰٪ صافی.</li>
-                <li><strong>شرط قفل صندلی:</strong> ثبت قطعی نوبت صرفاً پس از دریافت بیعانه ۵۰٪ (۴٬۴۱۷٬۵۰۰ تومان).</li>
-              </ol>
-              <p style="margin-top:8px;">
-                <a href="pish-factor.html" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:700;text-decoration:underline;">
-                  مشاهده نسخه چاپی A4 این پیش‌فاکتور (pish-factor.html) در تب جدید ↗
-                </a>
-              </p>
-            </div>
-
-            <input
-              type="text"
-              class="expert-note-input"
-              id="note-bridal"
-              placeholder="یادداشت کارشناس (مثلاً: تست کشسانی انجام شود؛ بیعانه ۵۰٪ پس از معاینه ثبت گردد)"
-            />
-
-            <div class="approval-actions">
-              <button type="button" class="btn-action btn-approve" data-action="approve" data-target="bridal">
-                ✓ تأیید کارشناس
-              </button>
-              <button type="button" class="btn-action btn-revise" data-action="revise" data-target="bridal">
-                ↺ بازگشت برای اصلاح
-              </button>
-              <button type="button" class="btn-action btn-reset-card" data-action="reset" data-target="bridal" style="display:none;">
-                بازگردانی به انتظار
-              </button>
-            </div>
-
-            <div class="decision-log" id="log-bridal" role="status"></div>
-          </article>
-
+          <div class="logs-card">
+            <ul class="logs-list" id="system-logs-list" aria-live="polite"></ul>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- =================================================================
+           TAB 4: LIVE CUSTOMER WEBSITE PREVIEW (IFRAME)
+           ================================================================= -->
+      <section class="tab-panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview">
+        <div class="block-head">
+          <h2 class="block-title">پیش‌نمایش زنده سایت مشتریان (نمای دسکتاپ و موبایل)</h2>
+          <span class="block-note">بررسی آنی ویترین مشتریان و مشاهده همگام‌سازی تغییرات اسلات در booking.html</span>
+        </div>
+
+        <div class="preview-toolbar">
+          <div class="preview-group" role="group" aria-label="انتخاب صفحه مشتری">
+            <button type="button" class="filter-pill active" data-preview-page="index.html">صفحه اصلی (index.html)</button>
+            <button type="button" class="filter-pill" data-preview-page="booking.html">نوبت‌دهی زنده (booking.html)</button>
+          </div>
+
+          <div class="preview-group" role="group" aria-label="انتخاب عرض نمایش">
+            <button type="button" class="filter-pill active" data-preview-mode="desktop">نمای دسکتاپ (۱۰۰٪)</button>
+            <button type="button" class="filter-pill" data-preview-mode="mobile">نمای موبایل (۳۹۰px)</button>
+          </div>
+
+          <div class="preview-group">
+            <button type="button" class="btn-mini btn-mini-ghost" id="preview-reload-btn">بارگذاری مجدد ↻</button>
+            <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-mini btn-mini-book" id="preview-newtab-link">باز کردن در تب جدید ↗</a>
+          </div>
+        </div>
+
+        <div class="preview-stage">
+          <div class="preview-frame-wrap" id="preview-frame-wrap">
+            <iframe
+              id="customer-preview-iframe"
+              class="preview-iframe"
+              src="index.html"
+              title="پیش‌نمایش زنده سایت مشتریان کلینیک سولار"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+    </div>
   </main>
 
-  <!-- ================= FOOTER ================= -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="brand">
-        <div class="brand-logo-wrap">
-          <img
-            src="../assets/logo.png"
-            alt="لوگوی کلینیک سولار"
-            onerror="handleLogoError(this)"
-          />
-        </div>
-        <div class="brand-text">
-          <span class="brand-title">مرکز تخصصی پوست، مو و احیا سولار</span>
-          <span class="brand-sub">تهران • پیشخوان یکپارچه مدیریت و دمو</span>
-        </div>
+  <!-- ================= EDITORIAL ADMIN FOOTER ================= -->
+  <footer class="site-footer" style="padding:36px 0 32px;">
+    <div class="container-wide">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© مرکز تخصصی پوست، مو و احیا سولار — پنل مدیریت یکپارچه نسخه ۲ (تهران)</span>
+        <span>همگام با <code class="mono-code" style="color:var(--gold-light);">data/availability.json</code> • <code class="mono-code" style="color:var(--gold-light);">data/offers.csv</code> • <code class="mono-code" style="color:var(--gold-light);">approvals/</code> • <code class="mono-code" style="color:var(--gold-light);">logs/</code></span>
       </div>
-      <p class="footer-note">
-        تمامی داده‌های این پیشخوان از فایل‌های واقعی پروژه (<code style="color:var(--gold-light);direction:ltr;display:inline-block;">data/availability.json</code>، <code style="color:var(--gold-light);direction:ltr;display:inline-block;">approvals/</code> و گزارش حسابرسی مالی) همگام‌سازی شده‌اند.
-      </p>
     </div>
   </footer>
 
+  <script src="solar-motion.js" defer></script>
   <script>
     // =========================================================================
-    // 1. LOGO FALLBACK & HELPERS
+    // 1. SECURITY & FORMATTING HELPERS (ZERO XSS)
     // =========================================================================
-    function handleLogoError(imgEl) {
-      const wrap = imgEl.parentElement;
-      if (!wrap) return;
-      wrap.innerHTML = '<div class="logo-fallback" aria-label="سولار">S</div>';
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
     }
 
     const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
@@ -1397,40 +2001,130 @@
       return String(value).replace(/\d/g, d => PERSIAN_DIGITS[Number(d)]);
     }
 
+    function normalizeDigits(str) {
+      return String(str || '')
+        .replace(/[۰-۹]/g, ch => String(PERSIAN_DIGITS.indexOf(ch)))
+        .replace(/[٠-٩]/g, ch => String(ch.charCodeAt(0) - 0x0660))
+        .trim();
+    }
+
+    function nowPersianTime() {
+      try {
+        return new Date().toLocaleTimeString('fa-IR', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit'
+        });
+      } catch {
+        return 'هم‌اکنون';
+      }
+    }
+
     // =========================================================================
-    // 2. EMBEDDED AVAILABILITY SUMMARY (SYNCED WITH data/availability.json)
+    // 2. DEMO LOGIN GATE (sessionStorage)
+    // =========================================================================
+    const GATE_STORAGE_KEY = 'solar_admin_unlocked';
+    const elGate = document.getElementById('demo-login-gate');
+    const elGateForm = document.getElementById('demo-login-form');
+    const elGatePin = document.getElementById('gate-pin');
+    const elGateError = document.getElementById('gate-error');
+
+    function isGateUnlocked() {
+      try {
+        return sessionStorage.getItem(GATE_STORAGE_KEY) === '1';
+      } catch {
+        return false;
+      }
+    }
+
+    function setGateUnlocked(unlocked) {
+      try {
+        if (unlocked) sessionStorage.setItem(GATE_STORAGE_KEY, '1');
+        else sessionStorage.removeItem(GATE_STORAGE_KEY);
+      } catch {
+        // Ignore restricted sessionStorage errors
+      }
+      elGate.classList.toggle('is-hidden', unlocked);
+      document.body.classList.toggle('gate-locked', !unlocked);
+      if (!unlocked) {
+        elGateError.classList.remove('visible');
+        elGateError.textContent = '';
+        elGatePin.value = '1405';
+        setTimeout(() => elGatePin.focus(), 60);
+      }
+    }
+
+    elGateForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = normalizeDigits(elGatePin.value);
+      if (entered === '1405') {
+        elGateError.classList.remove('visible');
+        elGateError.textContent = '';
+        setGateUnlocked(true);
+      } else {
+        elGateError.textContent = 'رمز ورود نمایشی نامعتبر است. برای ورود به نسخه دمو عدد 1405 را وارد کنید.';
+        elGateError.classList.add('visible');
+      }
+    });
+
+    document.getElementById('lock-panel-btn').addEventListener('click', () => setGateUnlocked(false));
+    document.getElementById('lock-panel-mobile-btn').addEventListener('click', () => {
+      const mobileDrawer = document.getElementById('mobile-nav');
+      const navToggle = document.querySelector('.nav-toggle');
+      if (mobileDrawer && mobileDrawer.classList.contains('is-open')) {
+        mobileDrawer.classList.remove('is-open');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+      }
+      if (navToggle) {
+        navToggle.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      setGateUnlocked(false);
+    });
+
+    // Apply initial gate state immediately
+    setGateUnlocked(isGateUnlocked());
+
+    // =========================================================================
+    // 3. EXACT 24 SLOTS DATA (100% SYNCED WITH data/availability.json & booking.html)
     // =========================================================================
     const AVAILABILITY_DATA = {
       period_label: "شنبه ۵ آبان ۱۴۰۵ تا جمعه ۱۱ آبان ۱۴۰۵",
       slots: [
-        { slot_id: "SLR-0805-1000", line: "احیا و صافی مو", status: "booked" },
-        { slot_id: "SLR-0805-1230", line: "فشیال و مراقبت پوست", status: "available" },
-        { slot_id: "SLR-0805-1530", line: "احیا و صافی مو", status: "available" },
-        { slot_id: "SLR-0805-1800", line: "مشاوره و پکیج ترکیبی", status: "booked" },
-        { slot_id: "SLR-0806-1000", line: "فشیال و مراقبت پوست", status: "booked" },
-        { slot_id: "SLR-0806-1230", line: "احیا و صافی مو", status: "available" },
-        { slot_id: "SLR-0806-1530", line: "مشاوره و پکیج ترکیبی", status: "available" },
-        { slot_id: "SLR-0806-1800", line: "فشیال و مراقبت پوست", status: "available" },
-        { slot_id: "SLR-0807-1000", line: "احیا و صافی مو", status: "available" },
-        { slot_id: "SLR-0807-1230", line: "مشاوره و پکیج ترکیبی", status: "booked" },
-        { slot_id: "SLR-0807-1530", line: "فشیال و مراقبت پوست", status: "booked" },
-        { slot_id: "SLR-0807-1800", line: "احیا و صافی مو", status: "available" },
-        { slot_id: "SLR-0808-1000", line: "فشیال و مراقبت پوست", status: "available" },
-        { slot_id: "SLR-0808-1230", line: "احیا و صافی مو", status: "booked" },
-        { slot_id: "SLR-0808-1530", line: "فشیال و مراقبت پوست", status: "available" },
-        { slot_id: "SLR-0808-1800", line: "مشاوره و پکیج ترکیبی", status: "available" },
-        { slot_id: "SLR-0809-1000", line: "احیا و صافی مو", status: "available" },
-        { slot_id: "SLR-0809-1230", line: "فشیال و مراقبت پوست", status: "booked" },
-        { slot_id: "SLR-0809-1530", line: "احیا و صافی مو", status: "booked" },
-        { slot_id: "SLR-0809-1800", line: "فشیال و مراقبت پوست", status: "available" },
-        { slot_id: "SLR-0810-1000", line: "مشاوره و پکیج ترکیبی", status: "available" },
-        { slot_id: "SLR-0810-1230", line: "احیا و صافی مو", status: "booked" },
-        { slot_id: "SLR-0810-1530", line: "فشیال و مراقبت پوست", status: "booked" },
-        { slot_id: "SLR-0810-1800", line: "احیا و صافی مو", status: "available" }
+        { slot_id: "SLR-0805-1000", date: "1405-08-05", date_fa: "۱۴۰۵/۰۸/۰۵", day_name: "شنبه", time: "10:00", time_fa: "۱۰:۰۰", shift: "صبح", line: "احیا و صافی مو", specialist: "خانم شریفی", status: "booked" },
+        { slot_id: "SLR-0805-1230", date: "1405-08-05", date_fa: "۱۴۰۵/۰۸/۰۵", day_name: "شنبه", time: "12:30", time_fa: "۱۲:۳۰", shift: "صبح", line: "فشیال و مراقبت پوست", specialist: "خانم کریمی", status: "available" },
+        { slot_id: "SLR-0805-1530", date: "1405-08-05", date_fa: "۱۴۰۵/۰۸/۰۵", day_name: "شنبه", time: "15:30", time_fa: "۱۵:۳۰", shift: "عصر", line: "احیا و صافی مو", specialist: "خانم شریفی", status: "available" },
+        { slot_id: "SLR-0805-1800", date: "1405-08-05", date_fa: "۱۴۰۵/۰۸/۰۵", day_name: "شنبه", time: "18:00", time_fa: "۱۸:۰۰", shift: "عصر", line: "مشاوره و پکیج ترکیبی", specialist: "کارشناس ارشد سولار", status: "booked" },
+
+        { slot_id: "SLR-0806-1000", date: "1405-08-06", date_fa: "۱۴۰۵/۰۸/۰۶", day_name: "یکشنبه", time: "10:00", time_fa: "۱۰:۰۰", shift: "صبح", line: "فشیال و مراقبت پوست", specialist: "خانم کریمی", status: "booked" },
+        { slot_id: "SLR-0806-1230", date: "1405-08-06", date_fa: "۱۴۰۵/۰۸/۰۶", day_name: "یکشنبه", time: "12:30", time_fa: "۱۲:۳۰", shift: "صبح", line: "احیا و صافی مو", specialist: "خانم شریفی", status: "booked" },
+        { slot_id: "SLR-0806-1530", date: "1405-08-06", date_fa: "۱۴۰۵/۰۸/۰۶", day_name: "یکشنبه", time: "15:30", time_fa: "۱۵:۳۰", shift: "عصر", line: "مشاوره و پکیج ترکیبی", specialist: "کارشناس ارشد سولار", status: "available" },
+        { slot_id: "SLR-0806-1800", date: "1405-08-06", date_fa: "۱۴۰۵/۰۸/۰۶", day_name: "یکشنبه", time: "18:00", time_fa: "۱۸:۰۰", shift: "عصر", line: "فشیال و مراقبت پوست", specialist: "خانم کریمی", status: "available" },
+
+        { slot_id: "SLR-0807-1000", date: "1405-08-07", date_fa: "۱۴۰۵/۰۸/۰۷", day_name: "دوشنبه", time: "10:00", time_fa: "۱۰:۰۰", shift: "صبح", line: "احیا و صافی مو", specialist: "خانم شریفی", status: "available" },
+        { slot_id: "SLR-0807-1230", date: "1405-08-07", date_fa: "۱۴۰۵/۰۸/۰۷", day_name: "دوشنبه", time: "12:30", time_fa: "۱۲:۳۰", shift: "صبح", line: "مشاوره و پکیج ترکیبی", specialist: "کارشناس ارشد سولار", status: "booked" },
+        { slot_id: "SLR-0807-1530", date: "1405-08-07", date_fa: "۱۴۰۵/۰۸/۰۷", day_name: "دوشنبه", time: "15:30", time_fa: "۱۵:۳۰", shift: "عصر", line: "فشیال و مراقبت پوست", specialist: "خانم کریمی", status: "booked" },
+        { slot_id: "SLR-0807-1800", date: "1405-08-07", date_fa: "۱۴۰۵/۰۸/۰۷", day_name: "دوشنبه", time: "18:00", time_fa: "۱۸:۰۰", shift: "عصر", line: "احیا و صافی مو", specialist: "خانم شریفی", status: "available" },
+
+        { slot_id: "SLR-0808-1000", date: "1405-08-08", date_fa: "۱۴۰۵/۰۸/۰۸", day_name: "سه‌شنبه", time: "10:00", time_fa: "۱۰:۰۰", shift: "صبح", line: "فشیال و مراقبت پوست", specialist: "خانم کریمی", status: "available" },
+        { slot_id: "SLR-0808-1230", date: "1405-08-08", date_fa: "۱۴۰۵/۰۸/۰۸", day_name: "سه‌شنبه", time: "12:30", time_fa: "۱۲:۳۰", shift: "صبح", line: "احیا و صافی مو", specialist: "خانم شریفی", status: "booked" },
+        { slot_id: "SLR-0808-1530", date: "1405-08-08", date_fa: "۱۴۰۵/۰۸/۰۸", day_name: "سه‌شنبه", time: "15:30", time_fa: "۱۵:۳۰", shift: "عصر", line: "فشیال و مراقبت پوست", specialist: "خانم کریمی", status: "available" },
+        { slot_id: "SLR-0808-1800", date: "1405-08-08", date_fa: "۱۴۰۵/۰۸/۰۸", day_name: "سه‌شنبه", time: "18:00", time_fa: "۱۸:۰۰", shift: "عصر", line: "مشاوره و پکیج ترکیبی", specialist: "کارشناس ارشد سولار", status: "available" },
+
+        { slot_id: "SLR-0809-1000", date: "1405-08-09", date_fa: "۱۴۰۵/۰۸/۰۹", day_name: "چهارشنبه", time: "10:00", time_fa: "۱۰:۰۰", shift: "صبح", line: "احیا و صافی مو", specialist: "خانم شریفی", status: "available" },
+        { slot_id: "SLR-0809-1230", date: "1405-08-09", date_fa: "۱۴۰۵/۰۸/۰۹", day_name: "چهارشنبه", time: "12:30", time_fa: "۱۲:۳۰", shift: "صبح", line: "فشیال و مراقبت پوست", specialist: "خانم کریمی", status: "booked" },
+        { slot_id: "SLR-0809-1530", date: "1405-08-09", date_fa: "۱۴۰۵/۰۸/۰۹", day_name: "چهارشنبه", time: "15:30", time_fa: "۱۵:۳۰", shift: "عصر", line: "احیا و صافی مو", specialist: "خانم شریفی", status: "booked" },
+        { slot_id: "SLR-0809-1800", date: "1405-08-09", date_fa: "۱۴۰۵/۰۸/۰۹", day_name: "چهارشنبه", time: "18:00", time_fa: "۱۸:۰۰", shift: "عصر", line: "فشیال و مراقبت پوست", specialist: "خانم کریمی", status: "available" },
+
+        { slot_id: "SLR-0810-1000", date: "1405-08-10", date_fa: "۱۴۰۵/۰۸/۱۰", day_name: "پنج‌شنبه", time: "10:00", time_fa: "۱۰:۰۰", shift: "صبح", line: "مشاوره و پکیج ترکیبی", specialist: "کارشناس ارشد سولار", status: "available" },
+        { slot_id: "SLR-0810-1230", date: "1405-08-10", date_fa: "۱۴۰۵/۰۸/۱۰", day_name: "پنج‌شنبه", time: "12:30", time_fa: "۱۲:۳۰", shift: "صبح", line: "احیا و صافی مو", specialist: "خانم شریفی", status: "booked" },
+        { slot_id: "SLR-0810-1530", date: "1405-08-10", date_fa: "۱۴۰۵/۰۸/۱۰", day_name: "پنج‌شنبه", time: "15:30", time_fa: "۱۵:۳۰", shift: "عصر", line: "فشیال و مراقبت پوست", specialist: "خانم کریمی", status: "booked" },
+        { slot_id: "SLR-0810-1800", date: "1405-08-10", date_fa: "۱۴۰۵/۰۸/۱۰", day_name: "پنج‌شنبه", time: "18:00", time_fa: "۱۸:۰۰", shift: "عصر", line: "احیا و صافی مو", specialist: "خانم شریفی", status: "available" }
       ]
     };
 
     const DEMO_STORAGE_KEY = 'solar_demo_booked_slots';
+    let slotMgrLineFilter = 'all';
 
     function loadDemoBookedIds() {
       try {
@@ -1443,17 +2137,20 @@
       }
     }
 
-    function clearDemoBookedIds() {
+    function saveDemoBookedIds(ids) {
+      const clean = Array.from(new Set(ids.filter(id => typeof id === 'string')));
       try {
-        localStorage.removeItem(DEMO_STORAGE_KEY);
+        if (!clean.length) localStorage.removeItem(DEMO_STORAGE_KEY);
+        else localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(clean));
       } catch {
-        // Ignore storage errors in restricted environments
+        // Ignore restricted storage errors
       }
+      syncBookingIframeIfVisible();
     }
 
-    function renderAvailabilitySummary() {
+    function getEffectiveSlots() {
       const demoIds = new Set(loadDemoBookedIds());
-      const effectiveSlots = AVAILABILITY_DATA.slots.map(s => {
+      return AVAILABILITY_DATA.slots.map(s => {
         const isDemoBooked = s.status === 'available' && demoIds.has(s.slot_id);
         return {
           ...s,
@@ -1461,26 +2158,513 @@
           demoBooked: isDemoBooked
         };
       });
+    }
 
+    function bookDemoSlot(slotId) {
+      const base = AVAILABILITY_DATA.slots.find(s => s.slot_id === slotId);
+      if (!base || base.status !== 'available') return false;
+      const current = new Set(loadDemoBookedIds());
+      if (current.has(slotId)) return false;
+      current.add(slotId);
+      saveDemoBookedIds(Array.from(current));
+      return true;
+    }
+
+    function releaseDemoSlot(slotId) {
+      const current = new Set(loadDemoBookedIds());
+      if (!current.has(slotId)) return false;
+      current.delete(slotId);
+      saveDemoBookedIds(Array.from(current));
+      return true;
+    }
+
+    // =========================================================================
+    // 4. SYSTEM EVENT LOGS (logs/)
+    // =========================================================================
+    const systemLogs = [
+      {
+        time: 'مهر ۱۴۰۵',
+        category: 'حسابرسی',
+        pillClass: 'pill-ok',
+        title: 'حسابرسی ۰مغایرت مهر ۱۴۰۵ تکمیل شد',
+        detail: 'درآمد ناخالص ۱۱۴٬۸۰۰٬۰۰۰ تومان، سود خالص ۵۰٬۴۷۵٬۰۰۰ تومان (حاشیه ۴۳٫۹۷٪) و مغایرت فروش با انبار ۰ تومان.'
+      },
+      {
+        time: 'آبان ۱۴۰۵',
+        category: 'تلگرام',
+        pillClass: 'pill-gold',
+        title: 'رزرو زنده تلگرام SLR-0806-1230 ثبت شد',
+        detail: 'یکشنبه ۶ آبان ساعت ۱۲:۳۰ (احیا و صافی مو — خانم شریفی) از طریق پل scripts/telegram_bridge.py قفل شد؛ ظرفیت هفته به ۱۳ از ۲۴ رسید.'
+      },
+      {
+        time: 'آبان ۱۴۰۵',
+        category: 'انبار',
+        pillClass: 'pill-danger',
+        title: 'هشدار بحرانی موجودی INV-001 فعال شد',
+        detail: 'مواد کراتین برزیلی اصل به ۱۵۰ گرم رسید (زیر آستانه حداقل ۲۵۰ گرم)؛ به همراه INV-003 و INV-004 در فهرست شارژ فوری قرار گرفت.'
+      }
+    ];
+
+    function addSystemLog(category, pillClass, title, detail) {
+      systemLogs.unshift({
+        time: nowPersianTime(),
+        category,
+        pillClass,
+        title,
+        detail
+      });
+      renderSystemLogs();
+    }
+
+    function renderSystemLogs() {
+      const listEl = document.getElementById('system-logs-list');
+      listEl.innerHTML = systemLogs.map(entry => `
+        <li class="log-item">
+          <span class="log-time">${escapeHtml(entry.time)}</span>
+          <span class="pill ${escapeHtml(entry.pillClass)}">${escapeHtml(entry.category)}</span>
+          <div class="log-text">
+            <strong>${escapeHtml(entry.title)}:</strong> ${escapeHtml(entry.detail)}
+          </div>
+        </li>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. EDITABLE APPROVALS STATE (approvals/)
+    // =========================================================================
+    const INITIAL_DRAFTS = [
+      {
+        id: 'bleached',
+        file: 'approvals/telegram-keratin-bleached-hair.md',
+        title: 'پیش‌نویس پاسخ تلگرام — مشاوره کراتین موی دکلره و آسیب‌دیده (قد تا کمر)',
+        shortTitle: 'پاسخ موی دکلره (HR-BLC-R)',
+        reason: 'پرونده مشاوره‌ای حساس (موی دکلره و آسیب‌دیده با قد تا کمر) و درخواست تضمین صافی ۱۰۰٪؛ مشمول کد HR-BLC-R با شرط requires_approval = بله در data/offers.csv.',
+        facts: [
+          { label: 'کد تعرفه', value: 'HR-BLC-R (احیای موی دکلره)' },
+          { label: 'برآورد اولیه', value: '۴٬۲۰۰٬۰۰۰ تا ۶٬۸۰۰٬۰۰۰ تومان' },
+          { label: 'ساعت صندلی', value: '۴٫۵ ساعت' },
+          { label: 'بیعانه قفل صندلی', value: '۴۰٪ پس از معاینه حضوری' }
+        ],
+        draftText:
+`سلام و وقت بخیر خدمت شما همراه گرامی کلینیک تخصصی سولار 🌸
+
+بابت پیام و اعتماد شما سپاسگزاریم. در خصوص درخواست شما برای کراتین موی دکلره‌شده و آسیب‌دیده با قد تا کمر، دو نکته مهم را با شفافیت کامل خدمت شما عرض می‌کنیم:
+
+۱) در خصوص تضمین صافی ۱۰۰ درصدی:
+در کلینیک سولار سلامت ساقه مو اولویت نخست ماست. از آنجا که موهای دکلره و آسیب‌دیده ساختار حساس‌تری دارند، امکان ارائه وعده «۱۰۰٪ صافی بدون آسیب» وجود ندارد. نوع متریال و تکنیک ایمن (احیا محور، پروتئین‌تراپی، بوتاکس یا کراتین تخصصی) صرفاً پس از معاینه حضوری و انجام تست کشسانی مشخص می‌شود.
+
+۲) در خصوص برآورد اولیه هزینه:
+مطابق تعرفه رسمی کلینیک (کد HR-BLC-R)، هزینه «احیای تخصصی موی دکلره و آسیب‌دیده» بین ۴٬۲۰۰٬۰۰۰ تا ۶٬۸۰۰٬۰۰۰ تومان (برآورد اولیه) است. قیمت نهایی تابع قد، حجم و میزان آسیب‌دیدگی مو بوده و دقیقاً پس از معاینه حضوری و پیش از شروع کار اعلام می‌گردد.
+
+برای هماهنگی جلسه مشاوره و تست کشسانی حضوری در خدمت شما هستیم. ثبت و قفل قطعی نوبت نهایی منوط به پرداخت بیعانه ۴۰٪ است.
+
+با احترام،
+کلینیک تخصصی پوست، مو و احیا سولار`,
+        extraLink: null,
+        status: 'pending',
+        note: '',
+        updatedAt: '',
+        isDynamic: false
+      },
+      {
+        id: 'bridal',
+        file: 'approvals/pish-factor-bridal-review.md',
+        title: 'پیش‌نویس بررسی پیش‌فاکتور پکیج عروس (SLR-1405-0803)',
+        shortTitle: 'پیش‌فاکتور عروس (SLR-1405-0803)',
+        reason: 'وجود خدمت PK-BRD-02 با شرط requires_approval = بله در data/offers.csv و وابستگی مبلغ نهایی احیای مو به معاینه حضوری و تست کشسانی.',
+        facts: [
+          { label: 'مراجعه‌کننده', value: 'خانم نیلوفر رادمنش (۰۹۱۲-۴۸۵۹۱۲۰)' },
+          { label: 'کد اقلام', value: 'PK-BRD-02 + PK-CNS-01' },
+          { label: 'مبلغ نهایی (با ۵٪ تخفیف)', value: '۸٬۸۳۵٬۰۰۰ تومان' },
+          { label: 'بیعانه ۵۰٪ قفل صندلی', value: '۴٬۴۱۷٬۵۰۰ تومان' }
+        ],
+        draftText:
+`سلام و وقت بخیر سرکار خانم نیلوفر رادمنش گرامی 🌸
+
+پیش‌فاکتور شماره SLR-1405-0803 برای پکیج تخصصی عروس (کد PK-BRD-02 با بازه برآورد اولیه ۷٬۸۰۰٬۰۰۰ تا ۱۰٬۵۰۰٬۰۰۰ تومان — مبلغ پایه ۸٬۸۰۰٬۰۰۰ تومان) به همراه مشاوره آنالیز پوست و مو (کد PK-CNS-01 به مبلغ ثابت ۵۰۰٬۰۰۰ تومان) آماده بررسی شماست.
+
+• جمع کل اقلام: ۹٬۳۰۰٬۰۰۰ تومان
+• تخفیف ۵٪ پکیج عروس: ۴۶۵٬۰۰۰ تومان
+• مبلغ قابل پرداخت نهایی (برآورد اولیه): ۸٬۸۳۵٬۰۰۰ تومان
+• بیعانه ۵۰٪ جهت قفل قطعی صندلی: ۴٬۴۱۷٬۵۰۰ تومان (۵۰٪ مانده هنگام تحویل خدمات)
+
+نکات ایمنی پیش از اجرا: پیش از قطعی‌سازی نهایی مبلغ بخش احیای مو، انجام معاینه حضوری و تست کشسانی ساقه مو الزامی است و هیچ وعده غیرواقعی مبنی بر ۱۰۰٪ صافی بدون آسیب ارائه نمی‌شود.
+
+با احترام،
+کلینیک تخصصی پوست، مو و احیا سولار`,
+        extraLink: { href: 'pish-factor.html', label: 'مشاهده نسخه چاپی A4 پیش‌فاکتور (pish-factor.html) ↗' },
+        status: 'pending',
+        note: '',
+        updatedAt: '',
+        isDynamic: false
+      }
+    ];
+
+    let approvalsList = INITIAL_DRAFTS.map(d => ({ ...d, facts: [...d.facts] }));
+    let dynamicDraftCounter = 0;
+
+    function addDynamicBleachedDraft(customerMsg, isMedical = false) {
+      dynamicDraftCounter += 1;
+      const numStr = String(dynamicDraftCounter).padStart(2, '0');
+      const id = isMedical ? `sim-medical-${dynamicDraftCounter}` : `sim-bleached-${dynamicDraftCounter}`;
+      const newDraft = isMedical
+        ? {
+            id,
+            file: `approvals/sim-medical-sensitive-${numStr}.md`,
+            title: `توقف خودکار شبیه‌ساز تلگرام — پرسش پزشکی/حساس (#${toPersianDigits(dynamicDraftCounter)})`,
+            shortTitle: `ترمز ایمنی پزشکی/حساس (#${toPersianDigits(dynamicDraftCounter)})`,
+            reason: `پیام مشتری: «${customerMsg}» — به دلیل اشاره به شرایط پزشکی، بارداری/شیردهی یا بیماری پوستی (خط قرمز منع تجویز پزشکی سولار)، ارسال خودکار متوقف و به کارتابل کارشناس منتقل شد.`,
+            facts: [
+              { label: 'منبع ورودی', value: 'شبیه‌ساز ربات تلگرام (لایه ۲)' },
+              { label: 'نوع توقف', value: 'خط قرمز پزشکی / منع مصرف' },
+              { label: 'سیاست کلینیک', value: 'ممنوعیت مطلق تجویز پزشکی و دارو' },
+              { label: 'اقدام لازم', value: 'بررسی کارشناس و ارجاع به پزشک متخصص' }
+            ],
+            draftText:
+`سلام و وقت بخیر همراه گرامی کلینیک تخصصی سولار 🌸
+
+بابت پیام و اعتماد شما سپاسگزاریم. با توجه به اشاره شما به شرایط پزشکی، بارداری/شیردهی یا حساسیت پوستی، لازم است با شفافیت کامل عرض کنیم که خدمات کلینیک سولار صرفاً مراقبتی و زیبایی غیرتهاجمی است و امکان هرگونه تجویز پزشکی، درمانی یا دارویی در این مرکز وجود ندارد.
+
+برای حفظ کامل سلامت شما، پیش از انجام هرگونه خدمت احیا یا فشیال در این شرایط، حتماً تأیید پزشک متخصص معالج خود را دریافت فرمایید. پس از دریافت تأیید پزشک، کارشناسان ما در جلسه مشاوره حضوری در خدمت شما خواهند بود.
+
+با احترام،
+کلینیک تخصصی پوست، مو و احیا سولار`,
+            extraLink: null,
+            status: 'pending',
+            note: '',
+            updatedAt: '',
+            isDynamic: true
+          }
+        : {
+            id,
+            file: `approvals/sim-bleached-elasticity-${numStr}.md`,
+            title: `توقف خودکار شبیه‌ساز تلگرام — موی دکلره و کشسانی (#${toPersianDigits(dynamicDraftCounter)})`,
+            shortTitle: `ترمز ایمنی شبیه‌ساز (#${toPersianDigits(dynamicDraftCounter)})`,
+            reason: `پیام مشتری: «${customerMsg}» — به دلیل اشاره به دکلره/کشسانی یا درخواست تضمین ۱۰۰٪ صافی، ارسال خودکار متوقف و به کارتابل کارشناس منتقل شد.`,
+            facts: [
+              { label: 'منبع ورودی', value: 'شبیه‌ساز ربات تلگرام (لایه ۲)' },
+              { label: 'کد تعرفه مرتبط', value: 'HR-BLC-R' },
+              { label: 'برآورد اولیه', value: '۴٬۲۰۰٬۰۰۰ تا ۶٬۸۰۰٬۰۰۰ تومان' },
+              { label: 'شرط ایمنی', value: 'تست کشسانی + بیعانه ۴۰٪' }
+            ],
+            draftText:
+`سلام و وقت بخیر همراه گرامی کلینیک تخصصی سولار 🌸
+
+بابت پیام شما سپاسگزاریم. در خصوص موی دکلره‌شده و دارای کشسانی، به دلیل حساسیت ساختار ساقه مو، کلینیک سولار به‌هیچ‌وجه تضمین «۱۰۰٪ صافی بدون آسیب» ارائه نمی‌دهد و سلامت موی شما اولویت اصلی ماست.
+
+برای این شرایط، ابتدا معاینه حضوری و تست کشسانی توسط متخصص احیا (خانم شریفی) انجام می‌شود تا ایمن‌ترین پروتکل احیا محور (پروتئین‌تراپی، پلکس یا احیای تخصصی موی دکلره کد HR-BLC-R) انتخاب گردد.
+• برآورد اولیه کد HR-BLC-R: ۴٬۲۰۰٬۰۰۰ تا ۶٬۸۰۰٬۰۰۰ تومان (قیمت نهایی پس از معاینه حضوری اعلام می‌شود).
+• شرط قفل نوبت نهایی: پرداخت بیعانه ۴۰٪.
+
+در صورت تمایل، زمان مشاوره و تست کشسانی حضوری را برای شما هماهنگ کنیم.`,
+            extraLink: null,
+            status: 'pending',
+            note: '',
+            updatedAt: '',
+            isDynamic: true
+          };
+      approvalsList.unshift(newDraft);
+      renderApprovalsUI();
+      return newDraft;
+    }
+
+    function renderApprovalsUI() {
+      const gridEl = document.getElementById('approvals-grid');
+      gridEl.replaceChildren();
+
+      let pendingCount = 0;
+
+      approvalsList.forEach(item => {
+        if (item.status === 'pending') pendingCount += 1;
+
+        const card = document.createElement('article');
+        card.className = 'approval-card';
+        if (item.status === 'approved') card.classList.add('state-approved');
+        if (item.status === 'revision') card.classList.add('state-revision');
+        card.id = `card-${item.id}`;
+
+        const badgeClass = item.status === 'approved'
+          ? 'pill pill-ok'
+          : item.status === 'revision'
+            ? 'pill pill-danger'
+            : 'pill pill-amber';
+
+        const badgeText = item.status === 'approved'
+          ? '[تأیید و ارسال نهایی]'
+          : item.status === 'revision'
+            ? '[بازگشت برای اصلاح]'
+            : '[در انتظار تأیید کارشناس]';
+
+        // Header
+        const head = document.createElement('div');
+        head.className = 'approval-head';
+
+        const titleWrap = document.createElement('div');
+        const fileSpan = document.createElement('span');
+        fileSpan.className = 'approval-file';
+        fileSpan.textContent = item.file;
+        const h3 = document.createElement('h3');
+        h3.className = 'approval-title';
+        h3.textContent = item.title;
+        titleWrap.append(fileSpan, h3);
+
+        const badge = document.createElement('span');
+        badge.className = badgeClass;
+        badge.textContent = badgeText;
+        head.append(titleWrap, badge);
+
+        // Reason
+        const reasonBox = document.createElement('div');
+        reasonBox.className = 'approval-reason';
+        const reasonStrong = document.createElement('strong');
+        reasonStrong.textContent = 'علت توقف پیش از ارسال: ';
+        reasonBox.append(reasonStrong, document.createTextNode(item.reason));
+
+        // Facts
+        const factGrid = document.createElement('div');
+        factGrid.className = 'fact-grid';
+        item.facts.forEach(f => {
+          const chip = document.createElement('div');
+          chip.className = 'fact-chip';
+          chip.append(document.createTextNode(`${f.label}: `));
+          const st = document.createElement('strong');
+          st.textContent = f.value;
+          chip.append(st);
+          factGrid.append(chip);
+        });
+
+        // Editable Textarea
+        const draftWrap = document.createElement('div');
+        const draftLabel = document.createElement('label');
+        draftLabel.className = 'field-label';
+        draftLabel.setAttribute('for', `draft-text-${item.id}`);
+        const lLeft = document.createElement('span');
+        lLeft.textContent = 'متن پیش‌نویس پاسخ AI (قابل ویرایش مستقیم توسط کارشناس)';
+        const lRight = document.createElement('span');
+        lRight.className = 'block-note';
+        lRight.textContent = 'تغییرات پیش از ارسال ذخیره می‌شوند';
+        draftLabel.append(lLeft, lRight);
+
+        const textarea = document.createElement('textarea');
+        textarea.className = 'draft-textarea';
+        textarea.id = `draft-text-${item.id}`;
+        textarea.value = item.draftText;
+        textarea.addEventListener('input', (e) => {
+          item.draftText = e.target.value;
+        });
+        draftWrap.append(draftLabel, textarea);
+
+        // Optional extra link (e.g. pish-factor.html)
+        let extraLinkEl = null;
+        if (item.extraLink) {
+          extraLinkEl = document.createElement('div');
+          const a = document.createElement('a');
+          a.href = item.extraLink.href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'card-link';
+          a.textContent = item.extraLink.label;
+          extraLinkEl.append(a);
+        }
+
+        // Expert note input
+        const noteInput = document.createElement('input');
+        noteInput.type = 'text';
+        noteInput.className = 'expert-note-input';
+        noteInput.id = `note-${item.id}`;
+        noteInput.value = item.note;
+        noteInput.placeholder = 'یادداشت کارشناس (مثلاً: تست کشسانی پیش از نوبت قطعی انجام شود)';
+        noteInput.addEventListener('input', (e) => {
+          item.note = e.target.value;
+        });
+
+        // Action buttons
+        const actions = document.createElement('div');
+        actions.className = 'approval-actions';
+
+        const btnApprove = document.createElement('button');
+        btnApprove.type = 'button';
+        btnApprove.className = 'btn-mini btn-approve';
+        btnApprove.textContent = '✓ تأیید و ارسال نهایی';
+        btnApprove.addEventListener('click', () => {
+          item.status = 'approved';
+          item.draftText = textarea.value;
+          item.note = noteInput.value.trim();
+          item.updatedAt = `ساعت ${nowPersianTime()}`;
+          addSystemLog(
+            'کارتابل',
+            'pill-ok',
+            `تأیید و ارسال نهایی «${item.shortTitle}»`,
+            item.note ? `یادداشت کارشناس: ${item.note}` : 'متن ویرایش‌شده از ترمز ایمنی عبور کرد و مجاز به ارسال نهایی شد.'
+          );
+          renderApprovalsUI();
+        });
+
+        const btnRevise = document.createElement('button');
+        btnRevise.type = 'button';
+        btnRevise.className = 'btn-mini btn-revise';
+        btnRevise.textContent = '↺ بازگشت برای اصلاح';
+        btnRevise.addEventListener('click', () => {
+          item.status = 'revision';
+          item.draftText = textarea.value;
+          item.note = noteInput.value.trim();
+          item.updatedAt = `ساعت ${nowPersianTime()}`;
+          addSystemLog(
+            'کارتابل',
+            'pill-danger',
+            `بازگشت برای اصلاح «${item.shortTitle}»`,
+            item.note || 'ارسال متوقف شد و پرونده جهت بازبینی متن به صف اصلاح برگشت.'
+          );
+          renderApprovalsUI();
+        });
+
+        actions.append(btnApprove, btnRevise);
+
+        if (item.status !== 'pending') {
+          const btnReset = document.createElement('button');
+          btnReset.type = 'button';
+          btnReset.className = 'btn-mini btn-mini-ghost';
+          btnReset.textContent = 'بازگردانی به انتظار';
+          btnReset.addEventListener('click', () => {
+            item.status = 'pending';
+            item.updatedAt = '';
+            addSystemLog('کارتابل', 'pill-amber', `بازگردانی «${item.shortTitle}»`, 'وضعیت پرونده مجدداً به [در انتظار تأیید کارشناس] تغییر کرد.');
+            renderApprovalsUI();
+          });
+          actions.append(btnReset);
+        }
+
+        // Decision log box (strictly textContent — zero XSS)
+        const decLog = document.createElement('div');
+        decLog.className = 'decision-log';
+        decLog.setAttribute('role', 'status');
+
+        if (item.status === 'approved') {
+          decLog.classList.add('visible', 'approved');
+          const s1 = document.createElement('strong');
+          s1.textContent = `تأیید و ارسال نهایی ثبت شد (${item.updatedAt}): `;
+          decLog.append(s1, document.createTextNode('متن نهایی تأییدشده از ترمز ایمنی عبور کرد و آماده ارسال برای مراجعه‌کننده است.'));
+          if (item.note) {
+            decLog.append(document.createElement('br'));
+            const n = document.createElement('span');
+            n.textContent = `یادداشت کارشناس: ${item.note}`;
+            decLog.append(n);
+          }
+          const previewSnippet = item.draftText.trim().slice(0, 110);
+          if (previewSnippet) {
+            decLog.append(document.createElement('br'));
+            const p = document.createElement('span');
+            p.style.opacity = '0.88';
+            p.textContent = `خلاصه متن تأییدشده: «${previewSnippet}${item.draftText.trim().length > 110 ? '...' : ''}»`;
+            decLog.append(p);
+          }
+        } else if (item.status === 'revision') {
+          decLog.classList.add('visible', 'revision');
+          const s1 = document.createElement('strong');
+          s1.textContent = `بازگشت جهت اصلاح (${item.updatedAt}): `;
+          const reasonMsg = item.note || 'نیازمند بازبینی جزئیات فنی و تأیید مجدد کارشناس پیش از ارسال.';
+          decLog.append(s1, document.createTextNode(`ارسال متوقف ماند. توضیح اصلاح: ${reasonMsg}`));
+        }
+
+        card.append(head, reasonBox, factGrid, draftWrap);
+        if (extraLinkEl) card.append(extraLinkEl);
+        card.append(noteInput, actions, decLog);
+        gridEl.append(card);
+      });
+
+      // Update counters across Tab 1, Tab 2, and Tab 3 badge
+      const elPendingCount = document.getElementById('portal-pending-count');
+      elPendingCount.replaceChildren();
+      elPendingCount.append(document.createTextNode(`${toPersianDigits(pendingCount)} پرونده `));
+      const u = document.createElement('span');
+      u.className = 'summary-unit';
+      u.textContent = 'در انتظار تأیید';
+      elPendingCount.append(u);
+
+      const elPendingPill = document.getElementById('portal-pending-pill');
+      if (pendingCount === 0) {
+        elPendingPill.className = 'pill pill-ok';
+        elPendingPill.textContent = 'کارتابل بررسی شد';
+      } else {
+        elPendingPill.className = 'pill pill-amber';
+        elPendingPill.textContent = 'توقف پیش از ارسال';
+      }
+
+      document.getElementById('tab-pending-badge').textContent = toPersianDigits(pendingCount);
+      document.getElementById('sim-stat-pending').textContent = `${toPersianDigits(pendingCount)} در انتظار`;
+
+      const summaryListEl = document.getElementById('portal-approvals-summary');
+      summaryListEl.replaceChildren();
+      approvalsList.slice(0, 4).forEach(item => {
+        const li = document.createElement('li');
+        const left = document.createElement('span');
+        left.style.color = 'var(--text-primary)';
+        left.style.fontWeight = '600';
+        left.textContent = item.shortTitle;
+
+        const right = document.createElement('span');
+        right.style.fontWeight = '700';
+        right.style.whiteSpace = 'nowrap';
+        if (item.status === 'approved') {
+          right.style.color = 'var(--ok)';
+          right.textContent = 'تأیید نهایی';
+        } else if (item.status === 'revision') {
+          right.style.color = 'var(--danger)';
+          right.textContent = 'بازگشت اصلاح';
+        } else {
+          right.style.color = 'var(--amber)';
+          right.textContent = 'در انتظار تأیید';
+        }
+        li.append(left, right);
+        summaryListEl.append(li);
+      });
+    }
+
+    document.getElementById('reset-all-approvals-btn').addEventListener('click', () => {
+      approvalsList = INITIAL_DRAFTS.map(d => ({ ...d, facts: [...d.facts] }));
+      dynamicDraftCounter = 0;
+      addSystemLog('کارتابل', 'pill-amber', 'بازنشانی کارتابل approvals/', 'پرونده‌ها به حالت اولیه [در انتظار تأیید کارشناس] بازگردانده شدند.');
+      renderApprovalsUI();
+    });
+
+    // =========================================================================
+    // 6. AVAILABILITY SUMMARY & QUICK SLOT MANAGER (TAB 1)
+    // =========================================================================
+    function renderAvailabilityAndSlots() {
+      const effectiveSlots = getEffectiveSlots();
       const total = effectiveSlots.length;
       const available = effectiveSlots.filter(s => s.effectiveStatus === 'available').length;
       const demoBookedCount = effectiveSlots.filter(s => s.demoBooked).length;
       const pct = Math.round((available / total) * 100);
 
+      // Summary card KPI
       const availNumEl = document.getElementById('portal-avail-num');
       availNumEl.replaceChildren();
-      availNumEl.appendChild(document.createTextNode(`${toPersianDigits(available)} `));
+      availNumEl.append(document.createTextNode(`${toPersianDigits(available)} `));
       const unitSpan = document.createElement('span');
-      unitSpan.className = 'status-big-unit';
+      unitSpan.className = 'summary-unit';
       unitSpan.textContent = `اسلات خالی از ${toPersianDigits(total)}`;
-      availNumEl.appendChild(unitSpan);
+      availNumEl.append(unitSpan);
 
       document.getElementById('portal-avail-pct').textContent = `${toPersianDigits(pct)}٪ آزاد`;
+      document.getElementById('tab-avail-badge').textContent = `${toPersianDigits(available)}/${toPersianDigits(total)}`;
+      document.getElementById('sim-stat-avail').textContent = `${toPersianDigits(available)} از ${toPersianDigits(total)}`;
+
+      // Check SLR-0805-1530 status in Simulator sidebar
+      const slot0805 = effectiveSlots.find(s => s.slot_id === 'SLR-0805-1530');
+      const elStat0805 = document.getElementById('sim-stat-0805');
+      if (slot0805 && slot0805.effectiveStatus === 'available') {
+        elStat0805.textContent = 'خالی (آماده رزرو)';
+        elStat0805.style.color = 'var(--ok)';
+      } else {
+        elStat0805.textContent = 'رزرو موقت ثبت شد ✓';
+        elStat0805.style.color = 'var(--amber)';
+      }
 
       const demoNoteEl = document.getElementById('portal-demo-sync-note');
       const resetDemoBtn = document.getElementById('portal-reset-demo-btn');
       if (demoBookedCount > 0) {
-        demoNoteEl.textContent = `همگام با تقویم: ${toPersianDigits(demoBookedCount)} رزرو آزمایشی در مرورگر`;
+        demoNoteEl.textContent = `همگام با تقویم: ${toPersianDigits(demoBookedCount)} رزرو موقت ثبت‌شده در مرورگر`;
         demoNoteEl.style.display = 'block';
         resetDemoBtn.style.display = 'inline-flex';
       } else {
@@ -1489,6 +2673,7 @@
         resetDemoBtn.style.display = 'none';
       }
 
+      // Line breakdown
       const lines = ['احیا و صافی مو', 'فشیال و مراقبت پوست', 'مشاوره و پکیج ترکیبی'];
       const breakdownEl = document.getElementById('portal-line-breakdown');
       breakdownEl.innerHTML = lines.map(line => {
@@ -1496,166 +2681,501 @@
         const lineAvail = lineSlots.filter(s => s.effectiveStatus === 'available').length;
         return `
           <li>
-            <span style="color:var(--text-primary);font-weight:600;">${line}</span>
+            <span style="color:var(--text-primary);font-weight:600;">${escapeHtml(line)}</span>
             <span style="color:var(--gold-light);font-weight:700;">${toPersianDigits(lineAvail)} خالی از ${toPersianDigits(lineSlots.length)}</span>
           </li>
         `;
       }).join('');
-    }
 
-    // =========================================================================
-    // 3. SAFETY BRAKE INTERACTIVE WORKFLOW (approvals/)
-    // =========================================================================
-    const draftsState = {
-      bleached: {
-        title: 'پاسخ تلگرام موی دکلره و آسیب‌دیده',
-        status: 'pending', // 'pending' | 'approved' | 'revision'
-        note: '',
-        updatedAt: ''
-      },
-      bridal: {
-        title: 'بررسی پیش‌فاکتور عروس (SLR-1405-0803)',
-        status: 'pending',
-        note: '',
-        updatedAt: ''
-      }
-    };
+      // Quick Slot Capacity Manager (13 base-available slots)
+      const manageable = effectiveSlots.filter(s =>
+        s.status === 'available' && (slotMgrLineFilter === 'all' || s.line === slotMgrLineFilter)
+      );
 
-    function renderApprovalsUI() {
-      let pendingCount = 0;
+      const gridEl = document.getElementById('slot-mgr-grid');
+      gridEl.replaceChildren();
 
-      Object.keys(draftsState).forEach(key => {
-        const item = draftsState[key];
-        const card = document.getElementById(`card-${key}`);
-        const badge = document.getElementById(`badge-${key}`);
-        const log = document.getElementById(`log-${key}`);
-        const resetBtn = card.querySelector('[data-action="reset"]');
+      manageable.forEach(slot => {
+        const isBookedDemo = slot.demoBooked;
+        const card = document.createElement('div');
+        card.className = `slot-mgr-item${isBookedDemo ? ' is-temp-booked' : ''}`;
 
-        card.classList.remove('state-approved', 'state-revision');
+        const top = document.createElement('div');
+        top.className = 'slot-mgr-top';
+        const idSpan = document.createElement('span');
+        idSpan.className = 'slot-mgr-id';
+        idSpan.textContent = slot.slot_id;
+        const statusPill = document.createElement('span');
+        statusPill.className = isBookedDemo ? 'pill pill-amber' : 'pill pill-ok';
+        statusPill.textContent = isBookedDemo ? 'رزرو موقت (دمو)' : 'خالی در تقویم';
+        top.append(idSpan, statusPill);
 
-        if (item.status === 'pending') {
-          pendingCount += 1;
-          badge.className = 'status-badge-lg badge-pending';
-          badge.textContent = '[در انتظار تأیید کارشناس]';
-          log.className = 'decision-log';
-          log.replaceChildren();
-          resetBtn.style.display = 'none';
-        } else if (item.status === 'approved') {
-          card.classList.add('state-approved');
-          badge.className = 'status-badge-lg badge-approved';
-          badge.textContent = '[تأیید‌شده توسط کارشناس]';
-          log.className = 'decision-log visible approved';
-          log.replaceChildren();
-          const strongEl = document.createElement('strong');
-          strongEl.textContent = `تأیید کارشناس ثبت شد (${item.updatedAt}):`;
-          log.appendChild(strongEl);
-          log.appendChild(document.createTextNode(' این پیش‌نویس از ترمز ایمنی عبور کرد و مجاز به ارسال برای مراجعه‌کننده است.'));
-          if (item.note) {
-            log.appendChild(document.createElement('br'));
-            const noteSpan = document.createElement('span');
-            noteSpan.textContent = `یادداشت کارشناس: ${item.note}`;
-            log.appendChild(noteSpan);
+        const timeDiv = document.createElement('div');
+        timeDiv.className = 'slot-mgr-time';
+        timeDiv.textContent = `${slot.day_name} ${slot.date_fa} • ساعت ${slot.time_fa}`;
+
+        const metaDiv = document.createElement('div');
+        metaDiv.className = 'slot-mgr-meta';
+        metaDiv.textContent = `${slot.line} — ${slot.specialist}`;
+
+        const foot = document.createElement('div');
+        foot.className = 'slot-mgr-foot';
+        const shiftSpan = document.createElement('span');
+        shiftSpan.className = 'block-note';
+        shiftSpan.textContent = `نوبت ${slot.shift}`;
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = isBookedDemo ? 'btn-mini btn-mini-release' : 'btn-mini btn-mini-book';
+        toggleBtn.textContent = isBookedDemo ? 'آزادسازی اسلات' : 'رزرو موقت';
+        toggleBtn.addEventListener('click', () => {
+          if (isBookedDemo) {
+            releaseDemoSlot(slot.slot_id);
+            addSystemLog(
+              'تقویم',
+              'pill-ok',
+              `آزادسازی اسلات ${slot.slot_id}`,
+              `${slot.day_name} ساعت ${slot.time_fa} (${slot.specialist}) مجدداً در تقویم booking.html آزاد شد.`
+            );
+          } else {
+            bookDemoSlot(slot.slot_id);
+            addSystemLog(
+              'تقویم',
+              'pill-amber',
+              `رزرو موقت اسلات ${slot.slot_id} توسط مدیر`,
+              `${slot.day_name} ساعت ${slot.time_fa} (${slot.specialist}) از طریق پنل مدیریت قفل موقت شد.`
+            );
           }
-          resetBtn.style.display = 'inline-flex';
-        } else if (item.status === 'revision') {
-          card.classList.add('state-revision');
-          badge.className = 'status-badge-lg badge-revision';
-          badge.textContent = '[بازگشت برای اصلاح]';
-          log.className = 'decision-log visible revision';
-          const fallbackReason = key === 'bleached'
-            ? 'درج بازه برآورد اولیه قد تا کمر مطابق offers.csv پیش از ارسال نهایی.'
-            : 'تکمیل نتیجه تست کشسانی مو و هماهنگی مبلغ بیعانه ۵۰٪ با مشتری.';
-          log.replaceChildren();
-          const strongEl = document.createElement('strong');
-          strongEl.textContent = `بازگشت جهت بازبینی (${item.updatedAt}):`;
-          log.appendChild(strongEl);
-          log.appendChild(document.createTextNode(` ارسال متوقف شد. علت / دستور اصلاح: ${item.note || fallbackReason}`));
-          resetBtn.style.display = 'inline-flex';
-        }
+          renderAvailabilityAndSlots();
+        });
+
+        foot.append(shiftSpan, toggleBtn);
+        card.append(top, timeDiv, metaDiv, foot);
+        gridEl.append(card);
       });
-
-      const pendingCountEl = document.getElementById('portal-pending-count');
-      const pendingPillEl = document.getElementById('portal-pending-pill');
-      const summaryListEl = document.getElementById('portal-approvals-summary');
-
-      pendingCountEl.innerHTML = `${toPersianDigits(pendingCount)} پرونده <span class="status-big-unit">در انتظار تأیید</span>`;
-      if (pendingCount === 0) {
-        pendingPillEl.className = 'status-pill pill-ok';
-        pendingPillEl.textContent = 'کارتابل بررسی شد';
-      } else {
-        pendingPillEl.className = 'status-pill pill-amber';
-        pendingPillEl.textContent = 'توقف پیش از ارسال';
-      }
-
-      summaryListEl.innerHTML = Object.keys(draftsState).map(key => {
-        const item = draftsState[key];
-        let tag = 'در انتظار تأیید';
-        let color = 'var(--amber)';
-        if (item.status === 'approved') { tag = 'تأیید کارشناس'; color = 'var(--ok)'; }
-        if (item.status === 'revision') { tag = 'نیاز به اصلاح'; color = 'var(--danger)'; }
-        return `
-          <li>
-            <span style="color:var(--text-primary);font-weight:600;">${item.title}</span>
-            <span style="color:${color};font-weight:700;white-space:nowrap;">${tag}</span>
-          </li>
-        `;
-      }).join('');
     }
 
-    document.querySelectorAll('.approval-actions button[data-action]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const action = btn.dataset.action;
-        const target = btn.dataset.target;
-        const noteInput = document.getElementById(`note-${target}`);
-        const nowTime = new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('slot-mgr-filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-line]');
+      if (!btn) return;
+      slotMgrLineFilter = btn.dataset.line;
+      document.querySelectorAll('#slot-mgr-filters .filter-pill').forEach(p => {
+        p.classList.toggle('active', p === btn);
+      });
+      renderAvailabilityAndSlots();
+    });
 
-        if (action === 'approve') {
-          draftsState[target].status = 'approved';
-          draftsState[target].note = noteInput.value.trim();
-          draftsState[target].updatedAt = `ساعت ${nowTime}`;
-        } else if (action === 'revise') {
-          draftsState[target].status = 'revision';
-          draftsState[target].note = noteInput.value.trim();
-          draftsState[target].updatedAt = `ساعت ${nowTime}`;
-        } else if (action === 'reset') {
-          draftsState[target].status = 'pending';
-          draftsState[target].note = '';
-          draftsState[target].updatedAt = '';
-          noteInput.value = '';
+    function handleResetAllDemoBookings() {
+      const prevCount = loadDemoBookedIds().length;
+      saveDemoBookedIds([]);
+      renderAvailabilityAndSlots();
+      if (prevCount > 0) {
+        addSystemLog('تقویم', 'pill-info', 'بازنشانی رزروهای دمو', `${toPersianDigits(prevCount)} اسلات رزرو موقت آزاد شد و ظرفیت به حالت پایه ۱۳/۲۴ بازگشت.`);
+      }
+    }
+
+    document.getElementById('portal-reset-demo-btn').addEventListener('click', handleResetAllDemoBookings);
+    document.getElementById('slot-mgr-reset-btn').addEventListener('click', handleResetAllDemoBookings);
+
+    // =========================================================================
+    // 7. INTERACTIVE TELEGRAM BOT SIMULATOR (TAB 2)
+    // =========================================================================
+    const elChatMessages = document.getElementById('chat-messages');
+
+    function appendChatBubble(role, senderLabel, text) {
+      const msg = document.createElement('div');
+      msg.className = `chat-msg ${role === 'user' ? 'from-user' : 'from-bot'}`;
+
+      const meta = document.createElement('div');
+      meta.className = 'chat-msg-meta';
+      const sender = document.createElement('span');
+      sender.className = 'chat-msg-sender';
+      sender.textContent = senderLabel;
+      const time = document.createElement('span');
+      time.textContent = nowPersianTime();
+      meta.append(sender, time);
+
+      const body = document.createElement('div');
+      body.textContent = text;
+
+      msg.append(meta, body);
+      elChatMessages.append(msg);
+      elChatMessages.scrollTop = elChatMessages.scrollHeight;
+    }
+
+    function appendSystemCard(variant, title, bodyText, actionConfig) {
+      const card = document.createElement('div');
+      card.className = `chat-system-card is-${variant}`;
+
+      const head = document.createElement('div');
+      head.className = 'chat-system-title';
+      const titleSpan = document.createElement('span');
+      titleSpan.textContent = title;
+      const timeSpan = document.createElement('span');
+      timeSpan.style.fontSize = '0.72rem';
+      timeSpan.style.opacity = '0.8';
+      timeSpan.textContent = nowPersianTime();
+      head.append(titleSpan, timeSpan);
+
+      const body = document.createElement('div');
+      body.textContent = bodyText;
+      card.append(head, body);
+
+      if (actionConfig) {
+        const actWrap = document.createElement('div');
+        actWrap.style.marginTop = '10px';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-mini btn-mini-book';
+        btn.textContent = actionConfig.label;
+        btn.addEventListener('click', actionConfig.onClick);
+        actWrap.append(btn);
+        card.append(actWrap);
+      }
+
+      elChatMessages.append(card);
+      elChatMessages.scrollTop = elChatMessages.scrollHeight;
+    }
+
+    function initWelcomeChat() {
+      elChatMessages.replaceChildren();
+      appendChatBubble(
+        'bot',
+        'ربات پذیرش کلینیک سولار',
+        'سلام و وقت بخیر 🌸 به شبیه‌ساز تعاملی ربات تلگرام کلینیک تخصصی سولار خوش آمدید.\nبرای تست زنده، یکی از ۳ سناریوی آماده بالا را انتخاب کنید یا پیام دلخواه مشتری را در کادر پایین بنویسید.'
+      );
+    }
+
+    function runScenario1() {
+      const userMsg = 'سلام، قیمت کراتین موی متوسط چقدره و چه ساعت‌هایی برای لاین مو خالی دارید؟';
+      appendChatBubble('user', 'مشتری (تلگرام)', userMsg);
+
+      const hairSlots = getEffectiveSlots().filter(s => s.line === 'احیا و صافی مو' && s.effectiveStatus === 'available');
+      const slotsListText = hairSlots.length
+        ? hairSlots.map(s => `• ${s.slot_id} — ${s.day_name} ${s.date_fa} ساعت ${s.time_fa} (${s.specialist})`).join('\n')
+        : '• در حال حاضر تمام اسلات‌های لاین مو در این هفته تکمیل شده‌اند.';
+
+      const botReply =
+`سلام و وقت بخیر همراه گرامی کلینیک سولار 🌸
+
+مطابق تعرفه رسمی کلینیک (کد HR-KER-M):
+• خدمت: کراتین‌تراپی تخصصی — موی متوسط (تا بند سوتین)
+• بازه قیمت: ۴٬۵۰۰٬۰۰۰ تا ۵٬۸۰۰٬۰۰۰ تومان (برآورد اولیه؛ قیمت نهایی پس از معاینه حضوری قد و حجم مو اعلام می‌شود)
+• مدت اشغال صندلی: ۴٫۵ ساعت
+• شرط تثبیت و قفل نوبت: پرداخت بیعانه ۴۰٪
+
+زمان‌های خالی فعلی لاین احیا و صافی مو (${toPersianDigits(hairSlots.length)} اسلات آزاد):
+${slotsListText}
+
+در صورت انتخاب هر کد نوبت، آن را ارسال کنید تا پیش‌رزرو برای شما ثبت شود.`;
+
+      appendChatBubble('bot', 'ربات پذیرش سولار', botReply);
+      addSystemLog(
+        'تلگرام',
+        'pill-gold',
+        'اجرای سناریو ۱ (استعلام قیمت کراتین متوسط)',
+        `پاسخ با بازه ۴٬۵۰۰٬۰۰۰ تا ۵٬۸۰۰٬۰۰۰ تومان (برآورد اولیه)، ${toPersianDigits(hairSlots.length)} اسلات آزاد لاین مو و شرط بیعانه ۴۰٪ ارسال شد.`
+      );
+    }
+
+    function runScenario2() {
+      const userMsg = 'لطفاً اسلات SLR-0805-1530 (شنبه ۱۵:۳۰ خانم شریفی) رو برای کراتین موی متوسط برام رزرو کنید.';
+      appendChatBubble('user', 'مشتری (تلگرام)', userMsg);
+
+      const wasFree = bookDemoSlot('SLR-0805-1530');
+      renderAvailabilityAndSlots();
+
+      if (wasFree) {
+        const botReply =
+`درخواست شما با موفقیت ثبت اولیه شد ✓
+
+• کد نوبت: SLR-0805-1530
+• زمان: شنبه ۵ آبان ۱۴۰۵ — ساعت ۱۵:۳۰ (عصر)
+• لاین و متخصص: احیا و صافی مو — خانم شریفی
+• برآورد اولیه (کد HR-KER-M): ۴٬۵۰۰٬۰۰۰ تا ۵٬۸۰۰٬۰۰۰ تومان
+• وضعیت فعلی: پیش‌رزرو موقت (در انتظار واریز بیعانه ۴۰٪ برای قفل قطعی صندلی)
+
+لطفاً جهت نهایی‌سازی نوبت، رسید بیعانه ۴۰٪ را ارسال فرمایید.`;
+
+        appendChatBubble('bot', 'ربات پذیرش سولار', botReply);
+        appendSystemCard(
+          'ok',
+          '✓ همگام‌سازی زنده با تقویم انجام شد (SLR-0805-1530)',
+          'اسلات SLR-0805-1530 به‌صورت واقعی در کلید solar_demo_booked_slots ثبت شد و ظرفیت هفته در پنل و صفحه booking.html به‌روزرسانی گردید.'
+        );
+        appendSystemCard(
+          'danger',
+          '⚠ هشدار داخلی انبار کلینیک — کد INV-001 (فقط قابل مشاهده برای مدیر)',
+          'با ثبت این نوبت کراتین، توجه داشته باشید موجودی «مواد کراتین برزیلی اصل (INV-001)» برابر ۱۵۰ گرم و پایین‌تر از آستانه حداقل ۲۵۰ گرم است. لطفاً شارژ فوری انجام شود.'
+        );
+        addSystemLog(
+          'تلگرام',
+          'pill-ok',
+          'رزرو زنده SLR-0805-1530 از شبیه‌ساز تلگرام',
+          'شنبه ۵ آبان ساعت ۱۵:۳۰ (خانم شریفی) در solar_demo_booked_slots ثبت و با booking.html همگام شد.'
+        );
+        addSystemLog(
+          'انبار',
+          'pill-danger',
+          'هشدار کمبود مواد کراتین INV-001 پس از رزرو',
+          'مانده ۱۵۰ گرم در برابر کف ۲۵۰ گرم — یادآوری شارژ فوری برای نوبت کراتین SLR-0805-1530.'
+        );
+      } else {
+        appendChatBubble(
+          'bot',
+          'ربات پذیرش سولار',
+          'اسلات SLR-0805-1530 هم‌اکنون در تقویم دمو به‌عنوان «رزروشده» ثبت شده است. برای تست مجدد این سناریو می‌توانید همین اسلات را آزاد کنید.'
+        );
+        appendSystemCard(
+          'danger',
+          '⚠ یادآوری هشدار انبار — کد INV-001',
+          'موجودی مواد کراتین برزیلی اصل (INV-001): ۱۵۰ گرم / کف حداقل ۲۵۰ گرم (نیاز به شارژ فوری).',
+          {
+            label: 'آزادسازی SLR-0805-1530 برای تست مجدد',
+            onClick: () => {
+              releaseDemoSlot('SLR-0805-1530');
+              renderAvailabilityAndSlots();
+              addSystemLog('تقویم', 'pill-ok', 'آزادسازی SLR-0805-1530 برای تست مجدد', 'اسلات شنبه ۱۵:۳۰ مجدداً آماده رزرو در سناریو ۲ شد.');
+              appendSystemCard('ok', 'اسلات SLR-0805-1530 آزاد شد', 'اکنون می‌توانید مجدداً روی دکمه سناریو ۲ کلیک کنید.');
+            }
+          }
+        );
+      }
+    }
+
+    function runScenario3(customMessage, isMedical = false) {
+      const userMsg = customMessage || 'موهام دکلره شده و کشسانی داره، تضمین ۱۰۰٪ صافی میدید؟';
+      appendChatBubble('user', 'مشتری (تلگرام)', userMsg);
+
+      const newDraft = addDynamicBleachedDraft(userMsg, isMedical);
+
+      const stopBody = isMedical
+        ? `ارسال خودکار پاسخ به مشتری متوقف شد! دلیل: پرسش پزشکی/حساس، بارداری/شیردهی یا بیماری پوستی (خط قرمز منع تجویز پزشکی سولار).\n\nپرونده جدید «${newDraft.file}» با وضعیت [در انتظار تأیید کارشناس] به کارتابل approvals/ اضافه شد.`
+        : `ارسال خودکار پاسخ به مشتری متوقف شد! دلیل: درخواست تضمین «۱۰۰٪ صافی» یا اشاره به موی دکلره و دارای کشسانی (خط قرمز ایمنی سولار).\n\nپرونده جدید «${newDraft.file}» با وضعیت [در انتظار تأیید کارشناس] و بازه برآورد اولیه HR-BLC-R (۴٬۲۰۰٬۰۰۰ تا ۶٬۸۰۰٬۰۰۰ تومان) به کارتابل approvals/ اضافه شد.`;
+
+      appendSystemCard(
+        'amber',
+        '⛔ توقف ایمنی خودکار (Safety Brake Triggered)',
+        stopBody,
+        {
+          label: 'مشاهده و ویرایش پرونده در کارتابل approvals/ ←',
+          onClick: () => switchTab('approvals')
         }
-        renderApprovalsUI();
+      );
+
+      addSystemLog(
+        'کارتابل',
+        'pill-amber',
+        `توقف ترمز ایمنی و ایجاد ${newDraft.file}`,
+        isMedical
+          ? 'ارسال خودکار برای پرسش پزشکی/حساس متوقف شد و کارت قابل‌ویرایش با وضعیت [در انتظار تأیید کارشناس] ثبت گردید.'
+          : 'ارسال خودکار برای پیام موی دکلره/کشسانی متوقف شد و کارت قابل‌ویرایش با وضعیت [در انتظار تأیید کارشناس] ثبت گردید.'
+      );
+    }
+
+    function handleCustomChatMessage(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+
+      const lower = text.toLowerCase();
+
+      // Safety brake trigger for medical/pregnancy/contraindication queries
+      const medicalKeywords = ['باردار', 'شیرده', 'دارو', 'تجویز', 'پزشک', 'اگزما', 'قارچ', 'زخم'];
+      if (medicalKeywords.some(kw => text.includes(kw))) {
+        runScenario3(text, true);
+        return;
+      }
+
+      // Safety brake trigger for bleached/damaged/100% guarantee
+      if (
+        text.includes('دکلره') ||
+        text.includes('کشسانی') ||
+        text.includes('سوخته') ||
+        text.includes('تضمین') ||
+        text.includes('۱۰۰٪') ||
+        text.includes('100%') ||
+        text.includes('100٪')
+      ) {
+        runScenario3(text, false);
+        return;
+      }
+
+      appendChatBubble('user', 'مشتری (تلگرام)', text);
+
+      // Check if user mentioned a slot code
+      const slotMatch = normalizeDigits(text).toUpperCase().match(/SLR-\d{4}-\d{4}/);
+      if (slotMatch) {
+        const code = slotMatch[0];
+        const found = getEffectiveSlots().find(s => s.slot_id === code);
+        if (!found) {
+          appendChatBubble('bot', 'ربات پذیرش سولار', `کد نوبت ${code} در تقویم هفته آینده یافت نشد. لطفاً کد را از لیست زمان‌های خالی بررسی فرمایید.`);
+        } else if (found.effectiveStatus === 'available') {
+          appendChatBubble(
+            'bot',
+            'ربات پذیرش سولار',
+            `خبر خوب 🌸 اسلات ${found.slot_id} (${found.day_name} ${found.date_fa} ساعت ${found.time_fa} — ${found.line} با ${found.specialist}) هم‌اکنون خالی است. ثبت قطعی این صندلی منوط به پرداخت بیعانه ۳۰٪ تا ۵۰٪ خواهد بود.`
+          );
+        } else {
+          appendChatBubble(
+            'bot',
+            'ربات پذیرش سولار',
+            `اسلات ${found.slot_id} (${found.day_name} ساعت ${found.time_fa}) در حال حاضر تکمیل ظرفیت شده است. می‌توانم زمان‌های خالی همان لاین را برای شما ارسال کنم.`
+          );
+        }
+        addSystemLog('تلگرام', 'pill-info', `استعلام کد نوبت ${code}`, 'بررسی زنده وضعیت اسلات در شبیه‌ساز انجام شد.');
+        return;
+      }
+
+      if (text.includes('فشیال') || text.includes('فیشیال') || text.includes('پوست') || text.includes('پاکسازی')) {
+        const facialSlots = getEffectiveSlots().filter(s => s.line === 'فشیال و مراقبت پوست' && s.effectiveStatus === 'available');
+        const slotList = facialSlots.slice(0, 4).map(s => `• ${s.slot_id} — ${s.day_name} ساعت ${s.time_fa} (${s.specialist})`).join('\n');
+        appendChatBubble(
+          'bot',
+          'ربات پذیرش سولار',
+          `تعرفه رسمی لاین فشیال و مراقبت تخصصی پوست (قیمت ثابت — مطابق offers.csv):\n• پاکسازی کلاسیک (SK-CLS-01): ۱٬۵۰۰٬۰۰۰ تومان (۱ ساعت • بیعانه ۳۰٪)\n• فشیال آبرسان و اکسیژن‌تراپی (SK-HYD-02): ۲٬۳۰۰٬۰۰۰ تومان (۱٫۲۵ ساعت • بیعانه ۳۵٪)\n• فشیال VIP جوان‌ساز (SK-VIP-03): ۳٬۴۰۰٬۰۰۰ تومان (۱٫۵ ساعت • بیعانه ۴۰٪)\n\nبرخی زمان‌های خالی این هفته:\n${slotList || '• ظرفیت این هفته تکمیل شده است.'}\n\nتوجه: خدمات پوستی سولار کاملاً غیرتهاجمی بوده و شامل تجویز پزشکی نیست.`
+        );
+        addSystemLog('تلگرام', 'pill-gold', 'پاسخ استعلام لاین فشیال', 'تعرفه‌های ثابت offers.csv و اسلات‌های خالی لاین پوست ارسال شد.');
+        return;
+      }
+
+      if (text.includes('عروس') || text.includes('پکیج')) {
+        appendChatBubble(
+          'bot',
+          'ربات پذیرش سولار',
+          'پکیج تخصصی عروس (کد PK-BRD-02 — احیای مو + فشیال VIP):\n• بازه تعرفه: ۷٬۸۰۰٬۰۰۰ تا ۱۰٬۵۰۰٬۰۰۰ تومان (برآورد اولیه — وابسته به معاینه حضوری ساقه مو)\n• مدت زمان: ۵٫۵ ساعت • بیعانه قفل صندلی: ۵۰٪\n• این پکیج نیازمند تأیید کارشناس در بخش approvals/ پیش از صدور نهایی است.'
+        );
+        addSystemLog('تلگرام', 'pill-gold', 'پاسخ استعلام پکیج عروس', 'بازه برآورد اولیه PK-BRD-02 و شرط تأیید کارشناس اعلام شد.');
+        return;
+      }
+
+      if (text.includes('کراتین') || text.includes('پروتئین') || text.includes('بوتاکس') || text.includes('مو') || text.includes('قیمت') || text.includes('وقت') || lower.includes('price')) {
+        const availCount = getEffectiveSlots().filter(s => s.effectiveStatus === 'available').length;
+        appendChatBubble(
+          'bot',
+          'ربات پذیرش سولار',
+          `برآورد اولیه خدمات احیا و صافی مو (مطابق offers.csv — تابع قد و حجم در معاینه حضوری):\n• کراتین کوتاه: ۳٬۲۰۰٬۰۰۰ تا ۴٬۲۰۰٬۰۰۰ تومان (بیعانه ۴۰٪)\n• کراتین متوسط: ۴٬۵۰۰٬۰۰۰ تا ۵٬۸۰۰٬۰۰۰ تومان (بیعانه ۴۰٪)\n• کراتین بلند: ۶٬۲۰۰٬۰۰۰ تا ۷٬۸۰۰٬۰۰۰ تومان (بیعانه ۴۰٪)\n• پروتئین‌تراپی متوسط: ۳٬۴۰۰٬۰۰۰ تا ۴٬۴۰۰٬۰۰۰ تومان (بیعانه ۳۰٪)\n• بوتاکس مو متوسط: ۳٬۹۰۰٬۰۰۰ تا ۴٬۹۰۰٬۰۰۰ تومان (بیعانه ۳۵٪)\n\nدر حال حاضر ${toPersianDigits(availCount)} اسلات خالی در کل هفته داریم. برای رزرو، کد اسلات یا نام خدمت را بفرمایید.`
+        );
+        addSystemLog('تلگرام', 'pill-gold', 'پاسخ استعلام عمومی تعرفه و وقت', 'بازه برآورد اولیه از offers.csv بدون حدس قیمت ارسال شد.');
+        return;
+      }
+
+      appendChatBubble(
+        'bot',
+        'ربات پذیرش سولار',
+        'سپاس از پیام شما همراه گرامی 🌸 می‌توانید نام خدمت (کراتین، پروتئین، بوتاکس، فشیال یا پکیج عروس) یا کد نوبت (مانند SLR-0805-1530) را بنویسید تا برآورد دقیق از offers.csv و ظرفیت زنده این هفته را خدمتتان اعلام کنم.'
+      );
+      addSystemLog('تلگرام', 'pill-info', 'دریافت پیام آزاد در شبیه‌ساز', 'پاسخ راهنمای پذیرش کلینیک بدون حدس قیمت ارسال شد.');
+    }
+
+    document.querySelectorAll('.scenario-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const num = btn.dataset.scenario;
+        if (num === '1') runScenario1();
+        else if (num === '2') runScenario2();
+        else if (num === '3') runScenario3();
       });
     });
 
-    document.getElementById('reset-all-approvals-btn').addEventListener('click', () => {
-      Object.keys(draftsState).forEach(key => {
-        draftsState[key].status = 'pending';
-        draftsState[key].note = '';
-        draftsState[key].updatedAt = '';
-        const input = document.getElementById(`note-${key}`);
-        if (input) input.value = '';
+    document.getElementById('chat-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('chat-input');
+      const val = input.value;
+      input.value = '';
+      handleCustomChatMessage(val);
+    });
+
+    document.getElementById('clear-chat-btn').addEventListener('click', initWelcomeChat);
+
+    // =========================================================================
+    // 8. TABS NAVIGATION & TAB 4 CUSTOMER PREVIEW
+    // =========================================================================
+    const elPreviewIframe = document.getElementById('customer-preview-iframe');
+    const elPreviewWrap = document.getElementById('preview-frame-wrap');
+    const elPreviewNewTab = document.getElementById('preview-newtab-link');
+    let currentPreviewPage = 'index.html';
+
+    function switchTab(tabId, skipIframeSync = false) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
       });
-      renderApprovalsUI();
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === `panel-${tabId}`);
+      });
+      if (tabId === 'preview' && !skipIframeSync) {
+        syncBookingIframeIfVisible();
+      }
+    }
+
+    function syncBookingIframeIfVisible() {
+      const previewPanel = document.getElementById('panel-preview');
+      if (previewPanel && previewPanel.classList.contains('active') && currentPreviewPage === 'booking.html') {
+        if (elPreviewIframe.getAttribute('src') === currentPreviewPage) {
+          elPreviewIframe.src = currentPreviewPage;
+        }
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    document.getElementById('portal-reset-demo-btn').addEventListener('click', () => {
-      clearDemoBookedIds();
-      renderAvailabilitySummary();
+    document.getElementById('jump-to-approvals-btn').addEventListener('click', () => switchTab('approvals'));
+    document.getElementById('sim-go-approvals-btn').addEventListener('click', () => switchTab('approvals'));
+    document.getElementById('sim-go-preview-btn').addEventListener('click', () => {
+      currentPreviewPage = 'booking.html';
+      elPreviewIframe.src = 'booking.html';
+      elPreviewNewTab.href = 'booking.html';
+      document.querySelectorAll('[data-preview-page]').forEach(p => {
+        p.classList.toggle('active', p.dataset.previewPage === 'booking.html');
+      });
+      switchTab('preview', true);
     });
 
+    document.querySelectorAll('[data-preview-page]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPreviewPage = btn.dataset.previewPage;
+        elPreviewIframe.src = currentPreviewPage;
+        elPreviewNewTab.href = currentPreviewPage;
+        document.querySelectorAll('[data-preview-page]').forEach(p => {
+          p.classList.toggle('active', p === btn);
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-preview-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isMobile = btn.dataset.previewMode === 'mobile';
+        elPreviewWrap.classList.toggle('is-mobile', isMobile);
+        document.querySelectorAll('[data-preview-mode]').forEach(p => {
+          p.classList.toggle('active', p === btn);
+        });
+      });
+    });
+
+    document.getElementById('preview-reload-btn').addEventListener('click', () => {
+      elPreviewIframe.src = currentPreviewPage;
+    });
+
+    // =========================================================================
+    // 9. TWO-WAY LIVE STORAGE SYNC WITH booking.html
+    // =========================================================================
     window.addEventListener('storage', (e) => {
       if (e.key === DEMO_STORAGE_KEY) {
-        renderAvailabilitySummary();
+        renderAvailabilityAndSlots();
       }
     });
 
     window.addEventListener('pageshow', () => {
-      renderAvailabilitySummary();
+      renderAvailabilityAndSlots();
     });
 
     // Boot
-    renderAvailabilitySummary();
+    renderAvailabilityAndSlots();
     renderApprovalsUI();
+    renderSystemLogs();
+    initWelcomeChat();
   </script>
 </body>
 </html>
